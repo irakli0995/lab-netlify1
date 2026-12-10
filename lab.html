@@ -1,0 +1,1474 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#zn,#bj,#bx,#cc,#cc,#ce,#sw,#xb,#bz,#bt,#zn,#zc,#rc,#dc,#dd{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}#zn h2,#bj h2,#bx h2,#cc h2,#cc h2,#ce h2,#sw h2,#xb h2,#bz h2,#bt h2,#zn h2,#zc h2,#rc h2,#dc h2,#dd h2{font-size:17px;margin:0 0 6px}#zn h3,#bj h3,#bx h3,#cc h3,#cc h3,#ce h3,#sw h3,#xb h3,#bz h3,#bt h3,#zn h3,#zc h3,#rc h3,#dc h3,#dd h3{font-size:15px;margin:18px 0 6px}
+#zn .bb,#bj .bb,#bx .bb,#cc .bb,#cc .bb,#ce .bb,#sw .bb,#xb .bb,#bz .bb,#bt .bb,#zn .bb,#zc .bb,#rc .bb,#dc .bb,#dd .bb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ccw{display:flex;flex-wrap:wrap;gap:12px}.cc{width:100%;max-width:300px;height:auto;color:var(--fg);direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}.tw table{border-collapse:collapse;font:12px var(--mono);direction:ltr;min-width:100%}.tw th,.tw td{border:1px solid var(--line);padding:3px 6px;text-align:center;white-space:nowrap}.tw th{background:var(--bg);text-align:start}.tw td{min-width:46px}
+.ch{width:100%;max-width:520px;height:auto;display:block;direction:ltr}.ch text{fill:var(--fg);font-size:11px}.ch .gl{stroke:var(--line);stroke-width:1}.zr div{font:13px var(--mono);direction:ltr;text-align:left;padding:2px 0}
+</style></head><body>
+<title>مختبر الدوائر الكهربائية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Share+Tech+Mono&display=swap">
+<style>
+/* Layout: toolbar on top, bench stage (supply A | green board | supply B, multimeter below) as one scalable SVG */
+:root{
+  --bg:#eef0ee; --fg:#1b2420; --muted:#5d6a63; --panel:#ffffff; --line:#cfd6d1;
+  --accent:#0f7a4d; --accent-fg:#ffffff; --bench:#d8ddd9; --bench-edge:#b9c1bb; --danger:#b3261e;
+  --ui:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif; --mono:'Share Tech Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#161a18; --fg:#e6ebe8; --muted:#9aa7a0; --panel:#222825; --line:#38413c;
+  --accent:#3ecf8e; --accent-fg:#06281a; --bench:#2a302d; --bench-edge:#3a423e; --danger:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#161a18; --fg:#e6ebe8; --muted:#9aa7a0; --panel:#222825; --line:#38413c;
+  --accent:#3ecf8e; --accent-fg:#06281a; --bench:#2a302d; --bench-edge:#3a423e; --danger:#ff8a80; color-scheme:dark}
+html,body{height:auto}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 24px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.bar h1{font-size:18px;font-weight:600;margin:0 0 0 8px;white-space:nowrap}
+.sp{flex:1 1 20px}
+button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.sw{flex:0 0 22px;width:22px;height:22px;min-width:22px;aspect-ratio:1;box-sizing:border-box;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}
+.sw.sel{border-color:var(--fg);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+.sws{display:flex;gap:7px;align-items:center;padding:4px 8px}
+.menu{position:relative}
+.menu .list{max-height:70vh;overflow:auto;position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:280px;box-shadow:0 8px 24px #0003}
+.menu .list button{display:block;width:100%;text-align:start;border:0;background:none;padding:8px 10px}
+.menu .list button:hover{background:var(--bg)}
+.menu .list small{display:block;color:var(--muted)}
+.hint{color:var(--muted);margin:0 0 10px;font-size:13px}.hint summary{cursor:pointer;color:var(--fg);padding:4px 0}.hint p{margin:6px 0 0}.zg{display:inline-flex;gap:4px;white-space:nowrap}
+#stage{overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bench);border:1px solid var(--bench-edge);border-radius:14px;touch-action:pan-x pan-y pinch-zoom}
+#lab{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#lab text{font-family:var(--ui)}
+.t{font-size:12px;font-weight:600;fill:#e9f5e9}
+.ts{font-size:10px;fill:#cfe6cf}
+.tp{font-size:11px;font-weight:600;fill:#2b2b2b}
+.dig{font-family:var(--mono)!important;font-size:34px;fill:#ff3b30}
+.lcd{font-family:var(--mono)!important;font-size:58px;fill:#1d2418}
+.jack{cursor:crosshair;touch-action:none}
+.zb{min-width:36px;padding:6px 10px;font-weight:600}
+@media (pointer:coarse){.sw{flex-basis:30px;width:30px;height:30px;min-width:30px;min-height:30px}.jack circle:first-child{stroke:transparent;stroke-width:16px}button:not(.sw){min-height:40px}.menu .list button{padding:12px 10px}}
+@media (max-width:640px){body{font-size:13px}.bar{gap:6px}.bar h1{font-size:16px;flex:1 0 100%;margin:0}.sp{display:none}.hint{font-size:12px}.menu .list{position:fixed;top:auto;inset-inline:12px;min-width:0;max-height:60vh}}
+.jack:hover>circle:first-child{stroke:#fff;stroke-width:3}
+.jack.pend>circle:first-child{stroke:#fff;stroke-width:5}
+.jack.used>circle:first-child{stroke:#ffe27a;stroke-width:2.5}
+.wire{cursor:pointer}
+.wire:hover .wc{stroke-dasharray:3 7}
+.knob{cursor:grab;touch-action:none}.knob:active{cursor:grabbing}
+.clk{cursor:pointer}
+.ins{filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.ins.off,.jack.off{display:none}
+.ins .popwrap{transform-box:fill-box;transform-origin:50% 0}
+.ins.pop-in .popwrap{animation:popin .32s cubic-bezier(.2,1.25,.4,1) both}
+.ins.pop-out .popwrap{animation:popout .2s ease-in both}
+@keyframes popin{from{opacity:0;transform:translateY(-36px) scale(.72)}to{opacity:1;transform:none}}
+@keyframes popout{to{opacity:0;transform:translateY(-24px) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.ins.pop-in .popwrap,.ins.pop-out .popwrap{animation-duration:.01s}}
+.drag{cursor:grab;touch-action:none}.drag:active{cursor:grabbing}
+.menu .list button .chk{display:inline-block;width:18px;color:var(--accent);font-weight:700}
+.mw{font-weight:700;fill:#fff}.lc{fill:#1c2118;font-weight:700}.lcs{fill:#1c2118}.pl{fill:#fff}
+.msg{margin:10px 0 0;min-height:22px;color:var(--danger);font-size:13px}
+#zc,#cd,#cl,#cf,#rc,#dc,#dd,#zn{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}#zc h2,#cd h2,#cl h2,#cf h2,#rc h2,#dc h2,#dd h2,#zn h2{font-size:17px;margin:0 0 6px}#zc h3,#cd h3,#cl h3,#cf h3,#rc h3,#dc h3,#dd h3,#zn h3{font-size:15px;margin:18px 0 6px}#zc .bb,#cd .bb,#cl .bb,#cf .bb,#rc .bb,#dc .bb,#dd .bb,#zn .bb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.zr div{font:13px var(--mono);direction:ltr;text-align:left;padding:2px 0}
+#bjt{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+#bjt h2{font-size:17px;margin:0 0 6px}#bjt h3{font-size:15px;margin:18px 0 6px}
+#bjt .bb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.tw{overflow-x:auto;margin:6px 0}.tw b{display:block;font-size:13px;color:var(--accent)}
+.tw table{border-collapse:collapse;font:12px var(--mono);direction:ltr;min-width:100%}
+.tw th,.tw td{border:1px solid var(--line);padding:3px 6px;text-align:center;white-space:nowrap}.tw th{background:var(--bg);text-align:start}.tw td{min-width:46px}
+.ch{width:100%;max-width:520px;height:auto;display:block;direction:ltr}.ch text{fill:var(--fg);font-size:11px}.ch .gl{stroke:var(--line);stroke-width:1}
+#bres div{font:13px var(--mono);direction:ltr;text-align:left;padding:2px 0}
+</style>
+<div id="authbar" style="display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-bottom:8px;font:13px sans-serif" dir="rtl"><span id="authuser"></span><a id="authadmin" href="/admin" style="display:none;color:#0f7a4d">لوحة المدير</a><button id="authout" style="padding:4px 12px;border:1px solid #888;border-radius:8px;background:transparent;color:inherit;cursor:pointer">تسجيل الخروج</button></div>
+<script>fetch('/api/me').then(r=>r.json()).then(u=>{if(!u.email){location.href='/';return}document.getElementById('authuser').textContent=u.email;if(u.role==='admin')document.getElementById('authadmin').style.display='inline'});document.getElementById('authout').onclick=()=>fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(()=>location.href='/');</script>
+<div class="bar">
+  <h1>مختبر الدوائر</h1>
+  <div class="menu"><button id="expBtn" aria-haspopup="true">تجارب مرحلة ثانية — إلكترونيك ▾</button><div class="list" id="expList" hidden></div></div>
+  <div class="menu"><button id="devBtn" aria-haspopup="true">الأجهزة ▾</button><div class="list" id="devList" hidden></div></div>
+  <div class="sws" id="sws" role="group" aria-label="لون السلك"></div>
+  <span class="sp"></span>
+  <span class="zg"><button id="zout" class="zb" aria-label="تصغير">−</button><button id="zfit" class="zb" aria-label="ملاءمة العرض">ملاءمة</button><button id="zin" class="zb" aria-label="تكبير">+</button></span>
+  <button id="straight">أسلاك مستقيمة</button>
+  <button id="undo">تراجع</button>
+  <button id="redo">إعادة</button>
+  <button id="discharge">تفريغ المتسعات</button>
+  <button id="clear">مسح الأسلاك</button>
+</div>
+<details class="hint" id="help"><summary>تعليمات الاستخدام</summary><p>اضغط مقبساً ثم مقبساً آخر لتوصيل سلك، واضغط السلك لحذفه. أدر المقابض بالسحب أو بعجلة الفأرة. للأوسليسكوب: وصّل CH1 أو CH2 بنقطة القياس ومقبس GND بأرضي الدائرة. مقابض X POS وY POS تزيح الإشارة، والنقر المزدوج على المقبض يعيده للصفر. الملتيميتر: أدر قرص الملتيميتر UT33D+ بالسحب أو بعجلة الفأرة أو بالضغط على النطاق؛ لقياس التيار ضعه بالتوالي، ولتيار أكبر من 200mA اختر النطاق 10 وضع الطرف في مقبس 10A. الزر البرتقالي: ضغطة قصيرة HOLD وضغطة طويلة SELECT (تبديل الدايود/الاستمرارية). لقياس تيار AC اختر النطاقات A~، والأزرق إضاءة الشاشة. الأفومتر AVO (Rm = 2kΩ، Im = 50µA): اختر النطاق بالقرص أو بالنقر على الرقم، ووصّل + وCOM؛ في نمط Ω صِل الطرفين وأدر ZERO Ω حتى يصل المؤشر للصفر. المتسعات تحتفظ بشحنتها حتى تضغط «تفريغ المتسعات».</p></details>
+<div id="stage" dir="ltr"><svg id="lab" viewBox="0 0 1600 1100" role="img" aria-label="لوحة مختبر مع مصدرين للفولطية ومقاومات ودايودات وجهاز قياس"></svg></div>
+<p class="msg" id="msg" role="status"></p>
+<section id="cc" class="zs" dir="rtl">
+<h2>التجربة 16 — مكبّر المجمّع المشترك (Common Collector Amplifier — Emitter Follower)</h2>
+<p class="hint">ملاحظة: الشكل Fig.1 غير ظاهر في صور الورقة، فاعتمدتُ دائرة تابع الباعث القياسية بانحياز مقسّم الجهد وقيم مناسبة (يمكن تعديلها إن كانت ورقتك تختلف). المكونات من البورد: Q = Q3 (BC547)، R1 = R11 (10kΩ)، R2 = R16 (10kΩ)، RE = R6 (1kΩ)، Rs = R15 (1kΩ)، C1 = C7 (0.1µF)، C2 = C1 على البورد (10µF، القطب + على الباعث)، VCC = المصدر B (12V)، المجمّع موصول بـ VCC مباشرة (لا يوجد RC ولا CE)، مولّد الإشارة FG، وحمل الخرج R14 = 100kΩ (الأوسيلسكوب): CH1 على Vout وCH2 على Vin. في القوانين تُستخدم RE بدل Rc في io = Vout/RE. جدول الاستجابة الترددية يُحسب بتحليل إشارة صغيرة AC (هجين-π عند نقطة DC من المحاكاة مع سعات BC547 النموذجية وسعة مسبار 250pF).</p>
+<h3>رسم الدائرة</h3><div class="ccw"><svg viewBox="0 0 370 290" class="cc" style="max-width:420px" role="img" aria-label="Fig.1"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M110 25H230V118M110 25V45M110 95V175M110 225V265M20 140H34M62 140H66M74 140H212M230 162V175M230 215V235M230 168H284M292 168H330"/><polyline points="110,45 116,52 104,59 116,66 104,74 116,81 104,88 110,95"/><polyline points="110,175 116,182 104,189 116,196 104,204 116,211 104,218 110,225"/><polyline points="230,175 236,181 224,186 236,192 224,198 236,204 224,209 230,215"/><polyline points="34,140 40,145 45,135 51,145 56,135 62,140"/><path d="M66 130V150M74 130V150M284 158V178M292 158V178"/><circle cx="110" cy="140" r="2.5" fill="currentColor"/><circle cx="230" cy="168" r="2.5" fill="currentColor"/><line x1="110" y1="265" x2="110" y2="270"/><line x1="101" y1="270" x2="119" y2="270"/><line x1="105" y1="274" x2="115" y2="274"/><line x1="108" y1="278" x2="112" y2="278"/><line x1="230" y1="235" x2="230" y2="240"/><line x1="221" y1="240" x2="239" y2="240"/><line x1="225" y1="244" x2="235" y2="244"/><line x1="228" y1="248" x2="232" y2="248"/><line x1="95" y1="25" x2="125" y2="25"/><line x1="212" y1="126" x2="212" y2="154"/><circle cx="222" cy="140" r="24"/><path d="M230 98V118L212 132M212 148L230 162"/><polygon points="226,158 219,156 223,150" fill="currentColor"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="170" y="15">+VCC = 12V</text><text x="10" y="132">Vs</text><text x="48" y="128">Rs 1kΩ</text><text x="70" y="168">C1 0.1µF</text><text x="85" y="72" text-anchor="end">R1 10kΩ</text><text x="85" y="205" text-anchor="end">R2 10kΩ</text><text x="215" y="205" text-anchor="end">RE 1kΩ</text><text x="288" y="150">C2 10µF</text><text x="340" y="160">Vout</text><text x="262" y="138" text-anchor="start">Q</text><text x="250" y="285">Fig.1 Common Collector Amplifier</text></g></svg></div>
+<h3>جدول DC — قياسات النقطة الساكنة (بدون Vs)</h3>
+<div class="bb"><button data-g="rec-0">تسجيل القياس</button><button data-g="auto">تعبئة تلقائية (كل الجداول)</button><button data-g="clr">مسح</button></div>
+<div id="cct-0"></div>
+<h3>جدول AC — قياسات عند 5kHz (خطوات 3 و4 و5)</h3>
+<div class="bb"><button data-g="rec-1">تسجيل القياس</button><button data-g="auto">تعبئة تلقائية (كل الجداول)</button><button data-g="clr">مسح</button></div>
+<div id="cct-1"></div>
+<h3>جدول 1 — الاستجابة الترددية (Table 1)</h3>
+<div class="bb"><button data-g="rec-2">حساب / تسجيل</button><button data-g="auto">تعبئة تلقائية (كل الجداول)</button><button data-g="clr">مسح</button></div>
+<div id="cct-2"></div><div id="ccc-2"></div>
+<div id="ccmsg" class="msg"></div>
+<div id="ccans" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية وأسئلة التقرير</h3>
+<b>نقطة DC (VCC = 12V):</b> VB = 12 × 10/20 = 6V ؛ VE = VB − 0.7 = 5.3V ؛ IE = VE/RE = 5.3 mA ≈ IC ؛ IB ≈ IE/β ≈ 26 µA ؛ VC = VCC = 12V ؛ VCE = VCC − VE = 6.7V ؛ re = 26mV/5.3mA ≈ 4.9Ω.<br>
+<b>معاملات AC:</b> Av = (RE ∥ RL)/(re + RE ∥ RL) ≈ 0.995 (أقل من 1 وبدون عكس) ؛ Zin = R1 ∥ R2 ∥ β(re + RE ∥ RL) ≈ 4.9kΩ (عالية) ؛ Zout ≈ re + (Rs ∥ R1 ∥ R2)/β ≈ 9Ω (منخفضة) ؛ Ai = io/iin = Av·Zin/RE.<br>
+<b>قوانين الخطوة 4:</b> iin = (Vs − Vin)/Rs ؛ io = Vout/RE ؛ Zin = Vin/iin ؛ Av = Vout/Vin ؛ Ai = io/iin. <b>Zout (خطوة 5):</b> المقاومة التي يهبط عندها Vout إلى نصف قيمته (محسوبة في جدول AC).<br>
+<b>1) منحنى الاستجابة وB.W:</b> يُرسم في جدول 1 على محور f لوغاريتمي؛ الكسب ثابت تقريباً (≈ 1) في معظم النطاق وينخفض عند الترددات المنخفضة بسبب C1 وعند العالية جداً بسبب سعات الترانزستور، فالنطاق واسع جداً.<br>
+<b>2) مقارنة العملي بالنظري:</b> متقاربة (انظر الصفوف النظرية)؛ الفرق من تقريبات re وβ وVBE.<br>
+<b>3) لماذا لا يوجد RC ولا CE؟</b> المجمّع موصول مباشرة بـ VCC (أرضي لإشارة AC) فهو الطرف المشترك، والخرج يؤخذ من الباعث عبر RE نفسها؛ ولا حاجة لـ CE لأن الغرض ليس رفع الكسب بل التغذية العكسية الذاتية التي تجعل Av ≈ 1 وتزيد Zin وتخفض Zout، فلو وُضعت CE لاختفت هذه التغذية.<br>
+<b>4) المزايا والعيوب:</b> المزايا: Zin عالية، Zout منخفضة، Ai عالية، نطاق ترددي واسع، وأقل تشويهاً. العيوب: Av ≤ 1 (لا يكبّر الجهد)، ولا يعكس الإشارة.<br>
+<b>5) مثال لا يصلح:</b> مكبّر جهد للإشارات الضعيفة (مثل مكبّر ميكروفون أو مرحلة استقبال تحتاج كسب جهد عالٍ)؛ يُستخدم بدلاً منه الباعث المشترك. ويُستخدم تابع الباعث كمرحلة عزل/مطابقة مقاومة.</div>
+</section>
+
+
+<section id="ce" class="zs" dir="rtl">
+<h2>التجربة 15 — مكبّر الباعث المشترك (Common Emitter Amplifier)</h2>
+<p class="hint">المكونات من البورد: Q = Q3 (BC547)، R1 = R11 (10kΩ)، R2 = R10 (4.7kΩ)، RC = R6 (1kΩ)، RE = R4 (470Ω)، Rs = R15 (1kΩ)، VCC = المصدر B (12V)، مولّد الإشارة FG. أضفتُ إلى البورد ثلاث متسعات جديدة: C7 = 0.1µF (C1) وC8 = 0.1µF (C3) وC9 = 1µF (C2)، والقطب + هو الطرف a. حمل الخرج R14 = 100kΩ (مدخل الأوسيلسكوب) مع سعة كابل ومسبار الأوسيلسكوب ≈ 250pF في تحليل AC: CH1 على Vout وCH2 على Vin. جدول الاستجابة الترددية يُحسب بتحليل إشارة صغيرة AC (نموذج هجين-π عند نقطة DC من المحاكاة، مع سعات BC547 النموذجية Cπ وCμ)، لأن المحاكاة الزمنية لا تتضمن سعات الترانزستور الداخلية.</p>
+<h3>رسم الدائرة</h3><div class="ccw"><svg viewBox="0 0 370 290" class="cc" style="max-width:420px" role="img" aria-label="Fig.1"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M110 25H230V40M230 85V118M110 25V45M110 95V175M110 225V265M20 140H34M62 140H66M74 140H212M230 100H284M292 100H330M230 162V175M230 215V235M230 168H280V188M280 198V235"/><polyline points="110,45 116,52 104,59 116,66 104,74 116,81 104,88 110,95"/><polyline points="110,175 116,182 104,189 116,196 104,204 116,211 104,218 110,225"/><polyline points="230,40 236,46 224,53 236,59 224,66 236,72 224,79 230,85"/><polyline points="230,175 236,181 224,186 236,192 224,198 236,204 224,209 230,215"/><polyline points="34,140 40,145 45,135 51,145 56,135 62,140"/><path d="M66 130V150M74 130V150M284 90V110M292 90V110M270 188H290M270 196H290"/><circle cx="110" cy="140" r="2.5" fill="currentColor"/><circle cx="230" cy="100" r="2.5" fill="currentColor"/><circle cx="230" cy="168" r="2.5" fill="currentColor"/><line x1="110" y1="265" x2="110" y2="270"/><line x1="101" y1="270" x2="119" y2="270"/><line x1="105" y1="274" x2="115" y2="274"/><line x1="108" y1="278" x2="112" y2="278"/><line x1="230" y1="235" x2="230" y2="240"/><line x1="221" y1="240" x2="239" y2="240"/><line x1="225" y1="244" x2="235" y2="244"/><line x1="228" y1="248" x2="232" y2="248"/><line x1="280" y1="235" x2="280" y2="240"/><line x1="271" y1="240" x2="289" y2="240"/><line x1="275" y1="244" x2="285" y2="244"/><line x1="278" y1="248" x2="282" y2="248"/><line x1="95" y1="25" x2="125" y2="25"/><line x1="212" y1="126" x2="212" y2="154"/><circle cx="222" cy="140" r="24"/><path d="M230 98V118L212 132M212 148L230 162"/><polygon points="226,158 219,156 223,150" fill="currentColor"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="170" y="15">+VCC = 12V</text><text x="10" y="132">Vs</text><text x="48" y="128">Rs 1kΩ</text><text x="70" y="168">C1 0.1µF</text><text x="85" y="72" text-anchor="end">R1 10kΩ</text><text x="85" y="205" text-anchor="end">R2 4.7kΩ</text><text x="258" y="64" text-anchor="start">RC 1kΩ</text><text x="260" y="86" text-anchor="start">C3 0.1µF</text><text x="340" y="92">Vout</text><text x="215" y="205" text-anchor="end">RE 470Ω</text><text x="296" y="194" text-anchor="start">C2 1µF</text><text x="262" y="138" text-anchor="start">Q</text><text x="190" y="285">Fig.1 Common Emitter Amplifier</text></g></svg></div>
+<h3>جدول DC — قياسات النقطة الساكنة (بدون Vin)</h3>
+<div class="bb"><button data-e="rec-0">تسجيل القياس</button><button data-e="auto">تعبئة تلقائية (كل الجداول)</button><button data-e="clr">مسح</button></div>
+<div id="cet-0"></div>
+<h3>جدول AC — قياسات عند 10kHz (خطوات 3 و4 و5)</h3>
+<div class="bb"><button data-e="rec-1">تسجيل القياس</button><button data-e="auto">تعبئة تلقائية (كل الجداول)</button><button data-e="clr">مسح</button></div>
+<div id="cet-1"></div>
+<h3>جدول 1 — الاستجابة الترددية (Table 1)</h3>
+<div class="bb"><button data-e="rec-2">حساب / تسجيل</button><button data-e="auto">تعبئة تلقائية (كل الجداول)</button><button data-e="clr">مسح</button></div>
+<div id="cet-2"></div><div id="cec-2"></div>
+<div id="cemsg" class="msg"></div>
+<div id="ceans" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية وأسئلة التقرير</h3>
+<b>نقطة DC (VCC = 12V):</b> VB = 12 × 4.7/14.7 = 3.84V ؛ VE = VB − 0.7 = 3.14V ؛ IE = VE/RE = 3.14/470 = 6.7 mA ≈ IC ؛ VC = VCC − IC·RC = 12 − 6.7 = 5.3V ؛ VCE = VCC − IC(RC + RE) = 2.2V ؛ re = VT/IE = 26mV/6.7mA ≈ 3.9Ω.<br>
+<b>3) اشتقاق Av:</b> بتمثيل الإشارة الصغيرة: Vout = −gm·vπ·(RC ∥ RL) و vπ = Vin ← Av = −gm(RC ∥ RL) = −(RC ∥ RL)/re (عندما تمرّر C2 الإشارة بالكامل). وعند ترددات لا تكفي لتمرير C2: Av = −(RC ∥ RL)/(re + RE ∥ 1/jωC2).<br>
+<b>قوانين الخطوة 4:</b> iin = (Vs − Vin)/Rs ؛ io = Vout/RC ؛ Zin = Vin/iin ؛ Av = Vout/Vin ؛ Ai = io/iin. (إشارة Av سالبة: الخرج معكوس 180°.)<br>
+<b>Zout:</b> Zout ≈ RC ∥ ro ≈ 1kΩ؛ وبطريقة الخطوة 5 (مقاومة تجعل Vout نصف قيمته) تُحسب في جدول AC.<br>
+<b>1) منحنى الاستجابة والنطاق B.W:</b> يُرسم في جدول 1 على محور f لوغاريتمي؛ B.W = fH − fL حيث تنخفض Av بمقدار 3dB عن قيمة منتصف النطاق.<br>
+<b>2) تطبيقات CE:</b> مكبّر جهد وتيار للإشارات الصوتية ومراحل التكبير العامة (مكبّرات الصوت ودوائر الاستقبال)، لأن له كسباً عالياً في الجهد والتيار.<br>
+<b>4) وظيفة المتسعات:</b> C1 متسعة ربط الدخل: تمرّر إشارة AC وتمنع DC عن القاعدة فلا تتأثر نقطة الانحياز. C3 متسعة ربط الخرج: تمرّر AC إلى الحمل وتمنع DC. C2 متسعة تمرير (bypass) لـ RE: تجعل الباعث أرضاً لإشارة AC فيرتفع الكسب مع بقاء RE لتثبيت نقطة DC.<br>
+<b>5) أيهما أفضل B.W كبير أم صغير؟</b> الكبير أفضل لأنه يكبّر نطاقاً أوسع من الترددات بالتساوي دون تشويه؛ لكن زيادة الكسب تقلّل النطاق عادة (ثبات حاصل الكسب × النطاق).</div>
+</section>
+
+<section id="sw" class="zs" dir="rtl">
+<h2>التجربة 14 — الترانزستور كمفتاح (Transistor as Switch)</h2>
+<p class="hint">المكونات من البورد: Q = Q3 (BC547)، RC = R6 (1kΩ)، RB = R11 (10kΩ)، LED R (الأحمر)، VCC = المصدر B (12V)، Vin = المصدر A (0V أو 5V). الأجهزة: أميتر µA لـ IB، وmm كأميتر لـ IC، (بدون ملتيميتر على VCE حتى لا يحمّل الـ LED)؛ وتُحسب VBE وVCE وVLED من حالة الدائرة. اختر حالة Vin من قائمة «تجارب مرحلة ثانية» ثم «تسجيل القياس». الحالة Vin = 1V إضافية لحساب β في المنطقة الفعّالة.</p>
+<h3>رسم الدائرة والمفتاح المكافئ</h3><div class="ccw"><svg viewBox="0 0 330 235" class="cc" role="img" aria-label="Fig.2"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M230 20V30M230 68V78M230 94V118M40 140H70M110 140H212M230 162V200"/><polyline points="230,30 236,35 224,41 236,46 224,52 236,57 224,63 230,68"/><polyline points="70,140 76,146 81,134 87,146 93,134 99,146 104,134 110,140"/><path d="M222 78H238L230 94Z" fill="#37c871"/><line x1="221" y1="94" x2="239" y2="94"/><path d="M246 80L258 70M252 90L264 80"/><line x1="230" y1="200" x2="230" y2="205"/><line x1="221" y1="205" x2="239" y2="205"/><line x1="225" y1="209" x2="235" y2="209"/><line x1="228" y1="213" x2="232" y2="213"/><line x1="210" y1="20" x2="250" y2="20"/><line x1="212" y1="126" x2="212" y2="154"/><circle cx="222" cy="140" r="24"/><path d="M230 98V118L212 132M212 148L230 162"/><polygon points="226,158 219,156 223,150" fill="currentColor"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="230" y="12">+VCC = 12V</text><text x="262" y="55" text-anchor="start">RC 1kΩ</text><text x="270" y="97" text-anchor="start">LED</text><text x="90" y="128">RB 10kΩ</text><text x="40" y="132">Vin</text><text x="262" y="138" text-anchor="start">Q</text><text x="165" y="228">Fig.2 Switch of LED</text></g></svg><svg viewBox="0 0 170 150" class="cc" style="max-width:170px" role="img"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 14V24M60 62V80M60 108V122"/><polyline points="60,24 66,29 54,35 66,40 54,46 66,51 54,57 60,62"/><path d="M60 80L78 104"/><circle cx="60" cy="80" r="3" fill="currentColor"/><circle cx="60" cy="108" r="3" fill="currentColor"/><line x1="60" y1="122" x2="60" y2="127"/><line x1="51" y1="127" x2="69" y2="127"/><line x1="55" y1="131" x2="65" y2="131"/><line x1="58" y1="135" x2="62" y2="135"/><line x1="46" y1="14" x2="74" y2="14"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="60" y="9">+VCC</text><text x="100" y="48">RC</text><text x="76" y="80" text-anchor="start">C</text><text x="76" y="116" text-anchor="start">E</text><text x="85" y="147">(a) Cutoff — open</text></g></svg><svg viewBox="0 0 170 150" class="cc" style="max-width:170px" role="img"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 14V24M60 62V80M60 108V122"/><polyline points="60,24 66,29 54,35 66,40 54,46 66,51 54,57 60,62"/><path d="M60 80V108"/><circle cx="60" cy="80" r="3" fill="currentColor"/><circle cx="60" cy="108" r="3" fill="currentColor"/><line x1="60" y1="122" x2="60" y2="127"/><line x1="51" y1="127" x2="69" y2="127"/><line x1="55" y1="131" x2="65" y2="131"/><line x1="58" y1="135" x2="62" y2="135"/><line x1="46" y1="14" x2="74" y2="14"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="60" y="9">+VCC</text><text x="100" y="48">RC</text><text x="76" y="80" text-anchor="start">C</text><text x="76" y="116" text-anchor="start">E</text><text x="85" y="147">(b) Saturation — closed</text></g></svg></div>
+<h3>جدول 1 (Table 1)</h3>
+<div class="bb"><button data-w="rec">تسجيل القياس (الحالة المفتوحة)</button><button data-w="auto">تعبئة تلقائية (0V ، 5V ، 1V)</button><button data-w="clr">مسح</button></div>
+<div id="swt"></div><div id="swc"></div><div id="swmsg" class="msg"></div>
+<div id="swans" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية (VCC = 12V ، RC = 1kΩ ، RB = 10kΩ ، VLED ≈ 2V ، VCE(sat) ≈ 0.2V ، β = 200)</h3>
+<b>IC(sat):</b> IC(sat) = (VCC − VLED − VCE(sat))/RC = (12 − 2 − 0.2)/1k = 9.8 mA.<br>
+<b>IB(min):</b> IB(min) = IC(sat)/β = 9.8m/200 = 49 µA.<br>
+<b>Vin = 5V:</b> IB = (5 − 0.7)/10k = 430 µA ≫ IB(min) (حوالي 8.8 ضعفاً) فالترانزستور في <b>الإشباع</b>: VCE ≈ 0.2V ، IC ≈ 9.8 mA ، والـ LED مضاء (مفتاح مغلق).<br>
+<b>Vin = 0V:</b> VBE = 0 ← IB = 0 ← IC ≈ 0 ← VCE = VCC = 12V ، VLED = 0 ، فالترانزستور في <b>القطع</b> والـ LED مطفأ (مفتاح مفتوح).<br>
+<b>β (تقرير 1):</b> يُحسب في المنطقة الفعّالة عند Vin = 1V: β = IC/IB (انظر الجدول). أما في الإشباع فالنسبة IC/IB أصغر من β (β مفروضة).<br>
+<b>ملاحظة (القطع):</b> قد يقرأ VLED نحو 1.2V وVCE نحو 10.8V في الحالة العملية بسبب تيار تسرّب صغير جداً (نانو أمبير) لا يكفي لإضاءة الـ LED، بينما القيم المثالية 0V و12V؛ والحكم على الحالة يكون من IC (مطفأة عندما IC ≈ 0).<br><b>تقرير 2 و3:</b> IC(sat) ≈ 9.8 mA (محسوبة أعلاه ومقاسة في الجدول). منطقة العمل: Vin = 0 → قطع (VBE &lt; 0.7V والوصلتان معكوستان)، Vin = 5V → إشباع (الوصلتان أماميتان وIB أكبر بكثير من IB(min)).</div>
+</section>
+
+<section id="xb" class="zs" dir="rtl">
+<h2>التجربة 13 — انحياز الترانزستور، الجزء 2 (Transistor Biasing — Part 2)</h2>
+<p class="hint">المكونات من البورد: Q = Q3 (BC547). أضفتُ إلى البورد مقاومتين جديدتين في الشريط السفلي: R17 = 5.6kΩ وR18 = 33kΩ. Fig.1 (انحياز الباعث): RC = R9 (3.3kΩ)، RE = R17 (5.6kΩ)، RB = R18 (33kΩ)، VCC = +12V من المصدر A، وVEE = −12V من المصدر B (قطبه + على GND وقطبه − على RE). Fig.2 (تغذية عكسية): RC1 = R17 (5.6kΩ)، RB1 = R14 (100kΩ)، VCC = 10V من المصدر B. الأجهزة: أميتر µA لـ IB، وmm كأميتر لـ IC، وDMM2 لـ VCE؛ وتُحسب باقي القيم (IE وVB وVC وVE وVBE) من حالة الدائرة.</p>
+<h3>رسم الدائرتين</h3><div class="ccw"><svg viewBox="0 0 330 255" class="cc" role="img" aria-label="Fig.1 Emitter bias"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M230 20V35M230 85V118M212 140H150M110 140H90V150M230 162V175M230 215V235"/><polyline points="230,35 236,42 224,49 236,56 224,64 236,71 224,78 230,85"/><polyline points="150,140 144,146 139,134 133,146 127,134 121,146 116,134 110,140"/><polyline points="230,175 236,181 224,186 236,192 224,198 236,204 224,209 230,215"/><line x1="90" y1="150" x2="90" y2="155"/><line x1="81" y1="155" x2="99" y2="155"/><line x1="85" y1="159" x2="95" y2="159"/><line x1="88" y1="163" x2="92" y2="163"/><line x1="210" y1="20" x2="250" y2="20"/><line x1="210" y1="235" x2="250" y2="235"/><line x1="212" y1="126" x2="212" y2="154"/><circle cx="222" cy="140" r="24"/><path d="M230 98V118L212 132M212 148L230 162"/><polygon points="226,158 219,156 223,150" fill="currentColor"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="262" y="138" text-anchor="start">Q</text><text x="230" y="12">VCC = +12V</text><text x="262" y="64" text-anchor="start">RC 3.3kΩ</text><text x="262" y="198" text-anchor="start">RE 5.6kΩ</text><text x="230" y="248">VEE = −12V</text><text x="130" y="128">RB 33kΩ</text><text x="95" y="245">Fig.1 Emitter bias</text></g></svg><svg viewBox="0 0 330 255" class="cc" role="img" aria-label="Fig.2 Collector feedback"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M230 20V35M230 85V118M230 100H210M150 100V140H212M230 162V200"/><polyline points="230,35 236,42 224,49 236,56 224,64 236,71 224,78 230,85"/><polyline points="210,100 201,106 193,94 184,106 176,94 167,106 159,94 150,100"/><line x1="230" y1="200" x2="230" y2="205"/><line x1="221" y1="205" x2="239" y2="205"/><line x1="225" y1="209" x2="235" y2="209"/><line x1="228" y1="213" x2="232" y2="213"/><line x1="210" y1="20" x2="250" y2="20"/><circle cx="230" cy="100" r="2.5" fill="currentColor"/><line x1="212" y1="126" x2="212" y2="154"/><circle cx="222" cy="140" r="24"/><path d="M230 98V118L212 132M212 148L230 162"/><polygon points="226,158 219,156 223,150" fill="currentColor"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="262" y="138" text-anchor="start">Q</text><text x="230" y="12">VCC = 10V</text><text x="262" y="64" text-anchor="start">RC1 5.6kΩ</text><text x="180" y="92">RB1 100kΩ</text><text x="95" y="235">Fig.2 Collector feedback</text></g></svg></div>
+<h3>جدول — Fig.1 دائرة انحياز الباعث</h3>
+<div class="bb"><button data-x="rec-1">تسجيل القياس</button><button data-x="auto-1">تعبئة تلقائية</button><button data-x="clr-1">مسح</button></div>
+<div id="xbt-1"></div><div id="xbc-1"></div>
+<h3>جدول — Fig.2 دائرة التغذية العكسية من المجمّع</h3>
+<div class="bb"><button data-x="rec-2">تسجيل القياس</button><button data-x="auto-2">تعبئة تلقائية</button><button data-x="clr-2">مسح</button></div>
+<div id="xbt-2"></div><div id="xbc-2"></div>
+<div id="xbmsg" class="msg"></div>
+<div id="xbans" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية (تقرير 1 و2 و3) — VBE = 0.7V ، β = 200</h3>
+<b>Fig.1 (انحياز الباعث) حسب تقريب الورقة VE ≈ −1V:</b> IC ≈ IE = (−VEE − 1)/RE = (12 − 1)/5.6k = 1.96 mA ؛ VC = VCC − IC·RC = 12 − 1.96m × 3.3k = 5.52V ؛ VCE = VC − VE = 5.52 + 1 = 6.52V ؛ IB ≈ IC/β ≈ 9.8 µA ؛ VB = VE + VBE ≈ −0.3V.<br>
+<b>Fig.2 (تغذية عكسية):</b> IC = (VCC − VBE)/(RC + RB/β) = (10 − 0.7)/(5.6k + 100k/200) = 9.3/6.1k = 1.52 mA ؛ VCE = VCC − IC·RC = 10 − 1.52m × 5.6k = 1.46V ؛ IB = IC/β ≈ 7.6 µA ؛ VB = 0.7V ، VE = 0.<br>
+<b>خط الحمل ونقطة Q:</b> Fig.1: VCE = (VCC − VEE) − IC(RC + RE) فالقطع عند VCE = 24V والإشباع عند IC = 24/8.9k = 2.7 mA. Fig.2: VCE = VCC − IC·RC فالقطع عند 10V والإشباع عند IC = 10/5.6k = 1.79 mA. تقع Q على الخط عند (VCE, IC) المقاسة.<br>
+<b>βDC (خطوة 5):</b> βDC = IC/IB لكل دائرة (في عمود βDC). انحياز الباعث أقل حساسية لـ β من الدوائر الأخرى؛ والتغذية العكسية تثبّت Q جزئياً لأن زيادة IC تخفض VC فيقل IB.</div>
+</section>
+
+
+<section id="bz" class="zs" dir="rtl">
+<h2>التجربة 12 — انحياز الترانزستور، الجزء 1 (Transistor Biasing — Part 1)</h2>
+<p class="hint">المكونات من البورد: Q1 = Q3 (BC547)، المصدر B = VCC (10V). Fig.1: RB = R14 (100kΩ)، RC = R3 (330Ω). Fig.2: R1 = R11 (10kΩ)، R2 = R10 (4.7kΩ)، RC = R6 (1kΩ)، RE = R4 (470Ω). ملاحظة: في الورقة قيمة R2 مكتوبة 4.7Ω وهي 4.7kΩ. الأجهزة: أميتر µA لـ IB، وmm كأميتر لـ IC، وDMM2 لـ VCE؛ وتُحسب باقي القيم (IE وVB وVC وVE وVBE) من حالة الدائرة. اختر الدائرة من قائمة «تجارب مرحلة ثانية» ثم «تسجيل القياس».</p>
+<h3>رسم الدائرتين</h3><div class="ccw"><svg viewBox="0 0 330 250" class="cc" role="img" aria-label="Fig.1"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M70 30H230V50M230 100V118M70 30V45M70 105V140H212"/><polyline points="70,45 76,54 64,62 76,71 64,79 76,88 64,96 70,105"/><polyline points="230,50 236,57 224,64 236,71 224,79 236,86 224,93 230,100"/><path d="M230 162V195"/><line x1="230" y1="195" x2="230" y2="200"/><line x1="221" y1="200" x2="239" y2="200"/><line x1="225" y1="204" x2="235" y2="204"/><line x1="228" y1="208" x2="232" y2="208"/><line x1="212" y1="126" x2="212" y2="154"/><circle cx="222" cy="140" r="24"/><path d="M230 98V118L212 132M212 148L230 162"/><polygon points="226,158 219,156 223,150" fill="currentColor"/><line x1="150" y1="20" x2="150" y2="30"/><line x1="130" y1="20" x2="170" y2="20"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="150" y="12">VCC = 10V</text><text x="262" y="138" text-anchor="start">Q1</text><text x="4" y="78" text-anchor="start">RB 100kΩ</text><text x="255" y="78" text-anchor="start">RC 330Ω</text><text x="165" y="243">Fig.1 Base bias</text></g></svg><svg viewBox="0 0 330 250" class="cc" role="img" aria-label="Fig.2"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 30H230V50M230 100V118M60 30V45M60 95V140H212M60 140V150M60 190V205H230V195M230 162V170M230 200V205"/><polyline points="60,45 66,52 54,59 66,66 54,74 66,81 54,88 60,95"/><polyline points="60,150 66,156 54,161 66,167 54,173 66,179 54,184 60,190"/><polyline points="230,50 236,57 224,64 236,71 224,79 236,86 224,93 230,100"/><polyline points="230,170 236,174 224,179 236,183 224,187 236,191 224,196 230,200"/><line x1="145" y1="205" x2="145" y2="210"/><line x1="136" y1="210" x2="154" y2="210"/><line x1="140" y1="214" x2="150" y2="214"/><line x1="143" y1="218" x2="147" y2="218"/><line x1="212" y1="126" x2="212" y2="154"/><circle cx="222" cy="140" r="24"/><path d="M230 98V118L212 132M212 148L230 162"/><polygon points="226,158 219,156 223,150" fill="currentColor"/><line x1="150" y1="20" x2="150" y2="30"/><line x1="130" y1="20" x2="170" y2="20"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="150" y="12">VCC = 10V</text><text x="262" y="138" text-anchor="start">Q1</text><text x="4" y="75" text-anchor="start">R1 10kΩ</text><text x="4" y="173" text-anchor="start">R2 4.7kΩ</text><text x="255" y="78" text-anchor="start">RC 1kΩ</text><text x="255" y="188" text-anchor="start">RE 470Ω</text><text x="165" y="243">Fig.2 Voltage-divider bias</text></g></svg></div>
+<h3>جدول — Fig.1 دائرة انحياز القاعدة</h3>
+<div class="bb"><button data-z="rec-1">تسجيل القياس</button><button data-z="auto-1">تعبئة تلقائية</button><button data-z="clr-1">مسح</button></div>
+<div id="bzt-1"></div><div id="bzc-1"></div>
+<h3>جدول — Fig.2 دائرة مقسّم الجهد</h3>
+<div class="bb"><button data-z="rec-2">تسجيل القياس</button><button data-z="auto-2">تعبئة تلقائية</button><button data-z="clr-2">مسح</button></div>
+<div id="bzt-2"></div><div id="bzc-2"></div>
+<div id="bzmsg" class="msg"></div>
+<div id="bzans" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية (تقرير 1 و2 و3) — VBE = 0.7V ، β = 200</h3>
+<b>Fig.1 (انحياز القاعدة):</b> IB = (VCC − VBE)/RB = (10 − 0.7)/100k = 93 µA ؛ IC = β·IB = 200 × 93µ = 18.6 mA ؛ IE ≈ IC + IB ؛ VCE = VCC − IC·RC = 10 − 18.6m × 330 = 3.86V ؛ VE = 0 ، VB = 0.7V ، VC = VCE.<br>
+<b>Fig.2 (مقسّم الجهد):</b> VB = [R2/(R1 + R2)]·VCC = 4.7/14.7 × 10 = 3.20V ؛ VE = VB − VBE = 2.50V ؛ IC ≈ IE = VE/RE = 2.50/470 = 5.31 mA ؛ VCE = VCC − IC(RC + RE) = 10 − 5.31m × 1470 = 2.19V ؛ VC = VCC − IC·RC = 4.69V ؛ IB ≈ IC/β ≈ 27 µA (أصغر بكثير من تيار المقسّم ≈ 0.68 mA).<br>
+<b>خط الحمل ونقطة Q:</b> Fig.1: IC(sat) = VCC/RC = 10/330 = 30.3 mA عند VCE = 0 ، وVCE(cut) = 10V عند IC = 0. Fig.2: IC(sat) = VCC/(RC + RE) = 10/1470 = 6.8 mA. تقع Q على خط الحمل عند (VCE, IC) المقاسة (الرسم أعلاه).<br>
+<b>βDC:</b> βDC = IC/IB (خطوة 3). في Fig.1 تتغيّر Q مع β مباشرة؛ أما في مقسّم الجهد فنقطة Q شبه ثابتة لأنها تعتمد على VB وRE.</div>
+</section>
+
+<section id="bt" class="zs" dir="rtl">
+<h2>التجربة 11 — خصائص الترانزستور (Transistor Characteristics، قاعدة CE)</h2>
+<p class="hint">المكونات من البورد: ترانزستور NPN‏ Q3 (BC547)، RB = R11 (10kΩ)، RC = R1 (100Ω)، المصدر A = VBB والمصدر B = VCC (سالباهما على GND)، وثلاثة مقاييس: أميتر µA لـ IB، وملتيميتر لـ VBE (أو IC بنطاق mA)، وملتيميتر ثانٍ لـ VCE. غيّر VBB/VCC ثم «تسجيل القياس» في المجموعة المختارة (3 مجموعات لكل جدول).</p>
+<h3>رسم الدائرتين</h3><div class="ccw"><svg viewBox="0 0 340 185" class="cc" role="img" aria-label="Fig.1"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M25 60H50M80 60H95M115 60H140V90H170M25 60V96M25 112V150H300V112M300 96V35M190 150V110L170 98M170 82L190 70V35"/><path d="M190 35H210M250 35H300"/><polyline points="50,60 54,66 59,54 63,66 67,54 71,66 76,54 80,60"/><polyline points="210,35 216,41 221,29 227,41 233,29 239,41 244,29 250,35"/><circle cx="105" cy="60" r="10"/><text x="105" y="64" fill="currentColor" stroke="none" text-anchor="middle" font-size="10">IB</text><path d="M140 90V115M140 135V150"/><circle cx="140" cy="125" r="10"/><text x="140" y="129" fill="currentColor" stroke="none" text-anchor="middle" font-size="10">V</text><line x1="170" y1="75" x2="170" y2="105"/><circle cx="178" cy="90" r="28"/><path d="M190 55H245V80M245 105V150"/><circle cx="245" cy="92" r="10"/><text x="245" y="96" fill="currentColor" stroke="none" text-anchor="middle" font-size="10">V</text><line x1="16" y1="100" x2="34" y2="100"/><line x1="20" y1="108" x2="30" y2="108"/><path d="M13 116L37 92"/><line x1="291" y1="100" x2="309" y2="100"/><line x1="295" y1="108" x2="305" y2="108"/><path d="M288 116L312 92"/><polygon points="185,107 178,106 182,100" fill="currentColor"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="65" y="50">RB 10kΩ</text><text x="230" y="25">RC 100Ω</text><text x="36" y="118" text-anchor="start">VBB</text><text x="322" y="110">VCC</text><text x="268" y="95">VCE</text><text x="222" y="72">Q3</text><text x="122" y="128" text-anchor="end">VBE</text><text x="170" y="178">Fig.1 Input characteristics</text></g></svg><svg viewBox="0 0 340 185" class="cc" role="img" aria-label="Fig.2"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M25 60H50M80 60H95M115 60H140V90H170M25 60V96M25 112V150H300V112M300 96V35M190 150V110L170 98M170 82L190 70V35"/><path d="M190 35H215M235 35H245M285 35H300"/><polyline points="50,60 54,66 59,54 63,66 67,54 71,66 76,54 80,60"/><polyline points="245,35 251,41 256,29 262,41 268,29 274,41 279,29 285,35"/><circle cx="105" cy="60" r="10"/><text x="105" y="64" fill="currentColor" stroke="none" text-anchor="middle" font-size="10">IB</text><circle cx="225" cy="35" r="10"/><text x="225" y="39" fill="currentColor" stroke="none" text-anchor="middle" font-size="10">IC</text><line x1="170" y1="75" x2="170" y2="105"/><circle cx="178" cy="90" r="28"/><path d="M190 55H245V80M245 105V150"/><circle cx="245" cy="92" r="10"/><text x="245" y="96" fill="currentColor" stroke="none" text-anchor="middle" font-size="10">V</text><line x1="16" y1="100" x2="34" y2="100"/><line x1="20" y1="108" x2="30" y2="108"/><path d="M13 116L37 92"/><line x1="291" y1="100" x2="309" y2="100"/><line x1="295" y1="108" x2="305" y2="108"/><path d="M288 116L312 92"/><polygon points="185,107 178,106 182,100" fill="currentColor"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="65" y="50">RB 10kΩ</text><text x="230" y="25">RC 100Ω</text><text x="36" y="118" text-anchor="start">VBB</text><text x="322" y="110">VCC</text><text x="268" y="95">VCE</text><text x="222" y="72">Q3</text><text x="170" y="178">Fig.2 Output characteristics</text></g></svg></div>
+<h3>جدول 1 — خصائص الدخل (IB مقابل VBE عند VCE ثابت)</h3>
+<div class="bb"><span id="bgs-in" class="bb"></span><button data-b="rec-in">تسجيل القياس</button><button data-b="auto-in">تعبئة تلقائية</button><button data-b="clr-in">مسح</button></div>
+<div id="btt-in"></div><div id="btc-in"></div>
+<h3>جدول 2 — خصائص الخرج (IC مقابل VCE عند IB ثابت)</h3>
+<div class="bb"><span id="bgs-out" class="bb"></span><button data-b="rec-out">تسجيل القياس</button><button data-b="auto-out">تعبئة تلقائية</button><button data-b="clr-out">مسح</button></div>
+<div id="btt-out"></div><div id="btc-out"></div>
+<div id="btres" class="zr"></div><p id="btmsg" class="msg"></p>
+<div id="btans" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية (RB = 10kΩ ، RC = 100Ω ، β ≈ 200)</h3>
+<b>الدخل:</b> VBE ≈ 0.7V ، IB = (VBB − VBE)/RB. مثال: VBB = 2V ← IB = (2 − 0.7)/10k = 130 µA ؛ وإذا VBB &lt; 0.7V فالترانزستور في القطع (IB ≈ 0). المقاومة الديناميكية ri ≈ VT/IB (VT ≈ 26mV).<br>
+<b>الخرج:</b> IC = β·IB ، VCE = VCC − IC·RC. مثال: IB = 40µA ← IC = 200 × 40µ = 8 mA ← VCE = 10 − 8m × 100 = 9.2V (منطقة فعّالة). الإشباع: VCE(sat) ≈ 0.2V و IC(sat) = (VCC − 0.2)/RC. ro = ΔVCE/ΔIC (تأثير إيرلي).<br>
+القيم النظرية لكل عمود في الصفوف الأخيرة من كل جدول.
+<h3>أسئلة التقرير</h3><b>1) سبب التشابه مع خصائص الدايود الأمامي:</b> وصلة القاعدة–الباعث وصلة pn منحازة أمامياً فيتبع IB جهد VBE علاقة أُسّية مثل الدايود، ولذلك يثبت VBE تقريباً (≈0.7V) بينما يزداد IB بسرعة.<br><b>2 و3) رسم المنحنيات:</b> تُرسم تلقائياً من الجدولين: ثلاثة منحنيات دخل (IB–VBE) وثلاثة منحنيات خرج (IC–VCE).</div>
+</section>
+
+
+<section id="zn" class="zs" dir="rtl">
+<h2>التجربة 10 — تنظيم الجهد باستخدام دايود الزينر (Voltage Regulation Using Zener Diodes)</h2>
+<p class="hint">المكونات من البورد: Rin = R2 (220Ω)، الزينر ZD1 (5.6V) معكوس الانحياز، RL متغيّر من الشريط السفلي (اضغطه لتبديل 200Ω ← 1k ← 2.2k ← 10k)، المصدر A = Vin. الأجهزة: أميتر = Iin، ملتيميتر = Iz، ملتيميتر ثانٍ = IL، أفومتر (10V) = Vz. اختر نطاق 200m للتيارات فوق 20mA و20m للصغيرة (التعبئة التلقائية تختار النطاق).</p>
+<h3>رسم الدائرتين</h3><div class="ccw"><svg viewBox="0 0 300 175" class="cc" role="img" aria-label="Fig.1a"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 35H62M98 35H250V55M250 110V140H30V100M30 78V35M150 35V80M150 100V140"/><polyline points="62,35 66,42 70,28 74,42 78,28 82,42 86,28 90,42 94,28 98,35"/><polyline points="250,55 257,61 243,67 257,73 243,79 257,86 243,92 257,98 243,104 250,110"/><path d="M142 100H158L150 84Z" fill="currentColor"/><path d="M141,80L141,84L159,84L159,88"/><line x1="20" y1="78" x2="40" y2="78"/><line x1="25" y1="88" x2="35" y2="88"/><path d="M18 102L42 74"/><path d="M42 74l-7 2M42 74l-1 7"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="80" y="24">Rin 220Ω</text><text x="170" y="95">ZD1</text><text x="278" y="85">RL</text><text x="12" y="72">+</text><text x="12" y="112">Vin</text><text x="150" y="168">(a) Variable Input Voltage</text></g></svg><svg viewBox="0 0 300 175" class="cc" role="img" aria-label="Fig.1b"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 35H62M98 35H250V55M250 110V140H30V100M30 78V35M150 35V80M150 100V140"/><polyline points="62,35 66,42 70,28 74,42 78,28 82,42 86,28 90,42 94,28 98,35"/><polyline points="250,55 257,61 243,67 257,73 243,79 257,86 243,92 257,98 243,104 250,110"/><path d="M142 100H158L150 84Z" fill="currentColor"/><path d="M141,80L141,84L159,84L159,88"/><line x1="20" y1="78" x2="40" y2="78"/><line x1="25" y1="88" x2="35" y2="88"/><path d="M238 96L262 68"/><path d="M262 68l-7 2M262 68l-1 7"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="80" y="24">Rin 220Ω</text><text x="170" y="95">ZD1</text><text x="278" y="85">RL</text><text x="12" y="72">+</text><text x="12" y="112">Vin</text><text x="150" y="168">(b) Variable Load Resistor</text></g></svg></div>
+<h3>جدول 1 — جهد دخل متغيّر (RL = 2.2kΩ)</h3>
+<div class="bb"><button data-n="rec-a">تسجيل القياس</button><button data-n="auto-a">تعبئة تلقائية</button><button data-n="clr-a">مسح</button></div>
+<div id="znt-a"></div><div id="znc-a"></div>
+<h3>جدول 2 — حمل متغيّر (Vin = 10V)</h3>
+<div class="bb"><button data-n="rec-b">تسجيل القياس</button><button data-n="auto-b">تعبئة تلقائية</button><button data-n="clr-b">مسح</button></div>
+<div id="znt-b"></div><div id="znc-b"></div>
+<div id="znres" class="zr"></div><p id="znmsg" class="msg"></p>
+<div id="znans" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحل النظري (مناقشة 2) — زينر مثالي Vz = 5.6V ، Rin = 220Ω</h3>
+<b>عند الاختبار:</b> نحسب جهد الحمل بدون الزينر: Vo = Vin·RL/(Rin + RL). إذا Vo &lt; 5.6V فالزينر مفتوح: Vz = Vo ، Iz = 0 ، IL = Vo/RL ، Iin = Vin/(Rin + RL).<br>
+<b>وإذا Vo ≥ 5.6V (تنظيم):</b> Vz = 5.6V ، Iin = (Vin − 5.6)/220 ، IL = 5.6/RL ، Iz = Iin − IL.<br>
+<b>بداية التنظيم:</b> Fig.1a: Vin = 5.6 × (220 + 2200)/2200 = 6.16V ؛ Fig.1b (Vin = 10V): RL ≥ Vz·Rin/(Vin − Vz) = 5.6 × 220/4.4 = 280Ω.<br>
+<b>مثال Fig.1a عند Vin = 10V:</b> Iin = (10 − 5.6)/220 = 20 mA ، IL = 5.6/2.2k = 2.55 mA ، Iz = 17.5 mA.<br>
+القيم النظرية لكل خطوة في الصفوف الأخيرة من كل جدول؛ ومناقشة 1 (بداية التنظيم عملياً) تظهر تحت الجدولين.</div>
+</section>
+
+
+<section id="zc" class="zs" dir="rtl">
+<h2>التجربة 9 — خصائص دايود الزينر (Zener Diode Characteristics)</h2>
+<p class="hint">المكونات من البورد: R = R6 (1kΩ)، دايود الزينر ZD1 (5.6V)، المصدر A = Vs، أميتر (mA) لقياس Iz، وملتيميتر على الزينر لقياس Vz. من قائمة «تجارب مرحلة ثانية» اختر الحالة فيجهّز الدائرة تلقائياً. أمامي: Vs من 0.2 إلى 1 بخطوة 0.2 ثم من 2 إلى 10 بخطوة 2. عكسي: Vs من 1 إلى 10 بخطوة 1.</p>
+<h3>رسم الدائرتين والدائرة المكافئة</h3><div class="ccw"><svg viewBox="0 0 310 175" class="cc" role="img" aria-label="Fig.2a"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 30H88M132 30H230V70M230 86V140H142M118 140H30V90M30 80V30"/><polyline points="88,30 93,37 98,23 103,37 108,23 112,37 117,23 122,37 127,23 132,30"/><path d="M222 70H238L230 86Z" fill="currentColor"/><path d="M221,82L221,86L239,86L239,90"/><path d="M230 55H270V73M230 115H270V97M230 70V55M230 86V115"/><circle cx="270" cy="85" r="12"/><circle cx="130" cy="140" r="12"/><line x1="20" y1="80" x2="40" y2="80"/><line x1="25" y1="90" x2="35" y2="90"/></g><g fill="currentColor" font-size="12" text-anchor="middle"><text x="270" y="89">V</text><text x="130" y="144">A</text><text x="110" y="15">R = 1kΩ</text><text x="14" y="75">+</text><text x="14" y="125">Vs</text><text x="252" y="45">ZD1</text><text x="155" y="168">Fig.2(a) Forward Biased</text></g></svg><svg viewBox="0 0 310 175" class="cc" role="img" aria-label="Fig.2b"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 30H88M132 30H230V70M230 86V140H142M118 140H30V90M30 80V30"/><polyline points="88,30 93,37 98,23 103,37 108,23 112,37 117,23 122,37 127,23 132,30"/><path d="M222 86H238L230 70Z" fill="currentColor"/><path d="M221,66L221,70L239,70L239,74"/><path d="M230 55H270V73M230 115H270V97M230 70V55M230 86V115"/><circle cx="270" cy="85" r="12"/><circle cx="130" cy="140" r="12"/><line x1="20" y1="80" x2="40" y2="80"/><line x1="25" y1="90" x2="35" y2="90"/></g><g fill="currentColor" font-size="12" text-anchor="middle"><text x="270" y="89">V</text><text x="130" y="144">A</text><text x="110" y="15">R = 1kΩ</text><text x="14" y="75">+</text><text x="14" y="125">Vs</text><text x="252" y="45">ZD1</text><text x="155" y="168">Fig.2(b) Reverse Biased</text></g></svg><svg viewBox="0 0 300 90" class="cc" role="img" aria-label="equivalent"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M10 45H50M110 45H150M150 33V57M158 39V51M158 45H200"/><polyline points="50,45 59,53 67,37 76,53 84,37 93,53 101,37 110,45"/></g><g fill="currentColor" font-size="12" text-anchor="middle"><text x="80" y="25">rz</text><text x="154" y="28">Vz</text><text x="150" y="80">الدائرة المكافئة العملية (انهيار)</text></g></svg></div>
+<h3>جدول 1 — انحياز أمامي (Table 1)</h3>
+<div class="bb"><button data-q="rec-f">تسجيل القياس</button><button data-q="auto-f">تعبئة تلقائية</button><button data-q="clr-f">مسح</button></div>
+<div id="zct-f"></div><div id="zcc-f"></div>
+<h3>جدول 2 — انحياز عكسي (Table 2)</h3>
+<div class="bb"><button data-q="rec-r">تسجيل القياس</button><button data-q="auto-r">تعبئة تلقائية</button><button data-q="clr-r">مسح</button></div>
+<div id="zct-r"></div><div id="zcc-r"></div>
+<div id="zcres" class="zr"></div><p id="zcmsg" class="msg"></p>
+<div id="zcans" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية (Vz = 5.6V ، R = 1kΩ)</h3>
+<b>أمامي:</b> يعمل كدايود عادي: إذا Vs &lt; 0.7V فـ VF = Vs و IF = 0، وإذا Vs ≥ 0.7V فـ VF = 0.7V و IF = (Vs − 0.7)/R. مثال: Vs = 10V ← IF = 9.3 mA.<br>
+<b>عكسي:</b> إذا Vs &lt; Vz فالزينر مفتوح: VR = Vs و Iz = 0. وإذا Vs ≥ Vz يدخل الانهيار: Vz = 5.6V و Iz = (Vs − Vz)/R. مثال: Vs = 10V ← Iz = (10 − 5.6)/1k = 4.4 mA ؛ Vs = 8V ← Iz = 2.4 mA.<br>
+القيم النظرية لكل خطوة في الصفين الأخيرين من كل جدول.
+<h3>أسئلة التقرير</h3><b>1) الدائرة المكافئة العملية:</b> في الانهيار (عكسياً) يكافئ الزينر مصدر جهد Vz على التوالي مع مقاومة صغيرة rz = ΔVz/ΔIz (انظر الرسم)؛ وفي الانحياز الأمامي بطارية 0.7V مع مقاومة أمامية صغيرة؛ وعكسياً دون Vz دائرة مفتوحة تقريباً.<br><b>2) رسم المنحنى:</b> يُرسم تلقائياً على محورين (VF يميناً وVR يساراً، IF للأعلى وIR للأسفل).</div>
+</section>
+
+<section id="rc" class="zs" dir="rtl">
+<h2>التجربة 5 — مقوّم نصف الموجة والموجة الكاملة (Half-wave and Full-wave Rectifier)</h2>
+<p class="hint">المكونات من البورد: مصدر 12V AC (T1/T2)، دايود D1 لنصف الموجة، والقنطرة BR1 (D1–D4) للموجة الكاملة، وحمل RL = R11 (10kΩ)، والأوسيلسكوب (CH1 على الحمل وCH2 على المدخل). IRL = VRL/RL. صف Vin للقنطرة يؤخذ من المصدر لأن المصدر عائم.</p>
+<h3>رسم الدائرتين</h3><div class="ccw"><svg viewBox="0 0 300 175" class="cc" role="img" aria-label="Fig.1"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M40 40H105M135 40H230V60M230 100V125M40 76V40M40 104V150H110"/><polyline points="230,60 237,64 223,69 237,73 223,78 237,82 223,87 237,91 223,96 230,100"/><circle cx="40" cy="90" r="14"/><path d="M33 90q3.5-8 7 0t7 0" /><path d="M105 32V48L127 40Z" fill="currentColor"/><line x1="128" y1="32" x2="128" y2="48"/><line x1="230" y1="125" x2="230" y2="131"/><line x1="221" y1="131" x2="239" y2="131"/><line x1="225" y1="135" x2="235" y2="135"/><line x1="228" y1="139" x2="232" y2="139"/><line x1="110" y1="150" x2="110" y2="156"/><line x1="101" y1="156" x2="119" y2="156"/><line x1="105" y1="160" x2="115" y2="160"/><line x1="108" y1="164" x2="112" y2="164"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="62" y="128" text-anchor="start">Vin (AC)</text><text x="118" y="28">D1</text><text x="262" y="85">RL</text><text x="252" y="52">+ Vout</text><text x="200" y="168">Fig.1 Half-wave</text></g></svg><svg viewBox="0 0 340 185" class="cc" role="img" aria-label="Fig.2"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M110 95L160 55L210 95L160 135Z"/><g transform="translate(135 75) rotate(-38.7)"><path d="M-8 -6V6L6 0Z" fill="currentColor"/><line x1="6" y1="-6" x2="6" y2="6"/></g><g transform="translate(185 75) rotate(218.7)"><path d="M-8 -6V6L6 0Z" fill="currentColor"/><line x1="6" y1="-6" x2="6" y2="6"/></g><g transform="translate(135 115) rotate(-141.3)"><path d="M-8 -6V6L6 0Z" fill="currentColor"/><line x1="6" y1="-6" x2="6" y2="6"/></g><g transform="translate(185 115) rotate(-38.7)"><path d="M-8 -6V6L6 0Z" fill="currentColor"/><line x1="6" y1="-6" x2="6" y2="6"/></g><path d="M50 69V20H240V44A6 6 0 0 1 240 56V95H210"/><path d="M50 97V95H110"/><circle cx="50" cy="83" r="14"/><path d="M43 83q3.5-8 7 0t7 0"/><path d="M160 55H300V68"/><polyline points="300,68 307,72 293,77 307,81 293,86 307,90 293,95 307,99 293,104 300,108"/><path d="M300 108V125M160 135V148"/><line x1="300" y1="125" x2="300" y2="131"/><line x1="291" y1="131" x2="309" y2="131"/><line x1="295" y1="135" x2="305" y2="135"/><line x1="298" y1="139" x2="302" y2="139"/><line x1="160" y1="148" x2="160" y2="154"/><line x1="151" y1="154" x2="169" y2="154"/><line x1="155" y1="158" x2="165" y2="158"/><line x1="158" y1="162" x2="162" y2="162"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="50" y="115">Vin (AC)</text><text x="118" y="68">D1</text><text x="205" y="68">D2</text><text x="115" y="128">D3</text><text x="208" y="128">D4</text><text x="325" y="92">RL</text><text x="180" y="48">+ Vout</text><text x="170" y="178">Fig.2 Full-wave bridge</text></g></svg></div>
+<h3>جدول 1 — مقوّم نصف الموجة (Fig.1)</h3>
+<div class="bb"><button data-r="rec">تسجيل القياس (الحالة المفتوحة)</button><button data-r="auto">تعبئة تلقائية (الدائرتان)</button><button data-r="clr">مسح</button></div>
+<div id="rt-h"></div>
+<h3>جدول 1 — مقوّم الموجة الكاملة (Fig.2)</h3>
+<div class="bb"><button data-r="rec">تسجيل القياس (الحالة المفتوحة)</button><button data-r="auto">تعبئة تلقائية (الدائرتان)</button><button data-r="clr">مسح</button></div>
+<div id="rt-f"></div>
+<div id="rres" class="zr"></div><p id="rmsg" class="msg"></p>
+<div id="rans" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية (Vp = 12·√2 = 16.97V ، RL = 10kΩ)</h3>
+<b>نصف الموجة (دايود واحد):</b> Vout(peak) = Vp − 0.7 = 16.27V ، Vout(RMS) = Vout(peak)/2 = 8.14V ، Vout(DC) = Vout(peak)/π = 5.18V ؛ IRL(peak) = 1.63 mA ، IRL(RMS) = 0.81 mA ، IRL(DC) = 0.52 mA ؛ f(out) = f(in) = 50Hz.<br>
+<b>الموجة الكاملة (قنطرة، دايودان في كل نصف دورة):</b> Vout(peak) = Vp − 1.4 = 15.57V ، Vout(RMS) = Vout(peak)/√2 = 11.01V ، Vout(DC) = 2·Vout(peak)/π = 9.91V ؛ IRL(peak) = 1.56 mA ، IRL(RMS) = 1.10 mA ، IRL(DC) = 0.99 mA ؛ f(out) = 2·f(in) = 100Hz.<br>
+<b>المدخل:</b> Vin(peak) = 16.97V ، Vin(RMS) = 12V ، DC = 0 ، f = 50Hz.
+<h3>أسئلة التقرير</h3><b>1) فائدة المقوّم الموجة الكاملة:</b> يستغل نصفي الموجة فيعطي قيمة DC أعلى (2Vp/π مقابل Vp/π) وتموّجاً أقل وتردداً أعلى فيسهل ترشيحه.<br><b>2) التردد:</b> في نصف الموجة fout = fin، وفي الموجة الكاملة fout = 2·fin.<br><b>3) موجة مربعة (تجربة «سؤال 3»):</b> الخرج يتبع النصف الموجب فقط (≈ Vp − 0.7V) ويساوي صفراً في النصف السالب.<br><b>4) الدايود معكوس (تجربة «سؤال 4»):</b> الخرج نبضات نصف موجة سالبة، إذ يوصّل الدايود النصف السالب ويحجب الموجب.</div>
+</section>
+
+<section id="dc" class="zs" dir="rtl">
+<h2>التجربة 4 — عمل الدايود في دوائر التيار المستمر (Diode Operation in DC Circuits)</h2>
+<p class="hint">المكونات من البورد: Fig.1: R1 = R6 (1kΩ)، R2 = R15 (1kΩ)، V1 = المصدر A (5V)، V2 = المصدر B (8V)، D1. Fig.2: R3 = R6 (1kΩ)، R4 = R8 (2.2kΩ)، R5 = R10 (4.7kΩ)، R6 = R9 (3.3kΩ)، V3 = المصدر A (12V)، D2. الأميتر (mA) لقياس ID والملتيميتر لقياس VD. افتح كل حالة من قائمة «تجارب مرحلة ثانية» ثم اضغط «تسجيل القياس».</p>
+<h3>رسم الدائرتين</h3><div class="ccw"><svg viewBox="0 0 300 175" class="cc" role="img" aria-label="Fig.1"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 40H60M100 40H190M230 40H270V80M270 100V140H30V100M30 80V40M150 40V84M150 100V140"/><polyline points="60,40 64,47 69,33 73,47 78,33 82,47 87,33 91,47 96,33 100,40"/><polyline points="190,40 194,47 199,33 203,47 208,33 212,47 217,33 221,47 226,33 230,40"/><path d="M142 100H158L150 84Z" fill="currentColor"/><line x1="141" y1="84" x2="159" y2="84"/><line x1="21" y1="85" x2="39" y2="85"/><line x1="25" y1="95" x2="35" y2="95"/><line x1="261" y1="85" x2="279" y2="85"/><line x1="265" y1="95" x2="275" y2="95"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="80" y="28">R1 1kΩ</text><text x="210" y="28">R2 1kΩ</text><text x="168" y="95">D1</text><text x="12" y="92">V1</text><text x="12" y="105">5V</text><text x="290" y="92">V2</text><text x="290" y="105">8V</text><text x="150" y="165">Fig.1</text></g></svg><svg viewBox="0 0 300 175" class="cc" role="img" aria-label="Fig.2"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 30H60M100 30H140V45M140 75V90M140 90V100M140 135V150H30V100M30 80V30M140 90H165M205 90H250V105M250 121V150H140"/><polyline points="60,30 64,37 69,23 73,37 78,23 82,37 87,23 91,37 96,23 100,30"/><polyline points="140,45 147,49 133,54 147,58 133,62 147,66 133,71 140,75"/><polyline points="140,100 147,105 133,110 147,115 133,120 147,125 133,130 140,135"/><polyline points="165,90 169,97 174,83 178,97 183,83 187,97 192,83 196,97 201,83 205,90"/><path d="M242 105H258L250 121Z" fill="currentColor"/><line x1="241" y1="121" x2="259" y2="121"/><line x1="21" y1="85" x2="39" y2="85"/><line x1="25" y1="95" x2="35" y2="95"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="80" y="18">R3 1kΩ</text><text x="192" y="56">R4 2.2kΩ</text><text x="192" y="122">R6 3.3kΩ</text><text x="185" y="80">R5 4.7kΩ</text><text x="275" y="115">D2</text><text x="12" y="92">V3</text><text x="12" y="105">12V</text><text x="150" y="168">Fig.2</text></g></svg></div>
+<h3>جدول 1 (Table 1)</h3>
+<div class="bb"><button data-c="rec">تسجيل القياس (الحالة المفتوحة)</button><button data-c="auto">تعبئة تلقائية (4 حالات)</button><button data-c="clr">مسح</button></div>
+<div id="ct"></div><p id="cmsg" class="msg"></p>
+<div class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية (تقرير 1 و2) — نموذج دايود 0.7V</h3>
+<b>Fig.1 — توصيل أصلي (D1 معكوس الانحياز):</b> الدايود مفتوح، العقدة X: VX = (V1/R1 + V2/R2)/(1/R1 + 1/R2) = (5 + 8)/2 = 6.5V ← VD = −6.5V ، ID = 0 (Reverse).<br>
+<b>Fig.1 — قطبية معكوسة (D1 أمامي):</b> VD = 0.7V ، I1 = (5 − 0.7)/1k = 4.3 mA ، I2 = (8 − 0.7)/1k = 7.3 mA ← ID = I1 + I2 = 11.6 mA (Forward).<br>
+<b>Fig.2 — توصيل أصلي (D2 أمامي):</b> مكافئ ثيفنن عند الفرع: Vth = 12 × 3.3/(1 + 2.2 + 3.3) = 6.09V ، Rth = (1k + 2.2k) ‖ 3.3k = 1.62k ← ID = (6.09 − 0.7)/(1.62k + 4.7k) = 0.85 mA ، VD = 0.7V (Forward).<br>
+<b>Fig.2 — قطبية معكوسة (D2 معكوس):</b> الدايود مفتوح: ID = 0 ، VD = −Vth = −6.09V (Reverse).<br>
+القيم النظرية موجودة أيضاً في الجدول أعلاه بجانب المقاسة.</div>
+</section>
+
+<section id="dd" class="zs" dir="rtl">
+<h2>التجربة 3 — خصائص الدايود (Semiconductor Diode Characteristics)</h2>
+<p class="hint">المكونات المطلوبة من البورد: R = R6 (1kΩ)، دايود D1 (1N4007)، المصدر A = Vs، أميتر (mA للأمامي، µA للعكسي)، وملتيميتر على الدايود. من قائمة «تجارب مرحلة ثانية» اختر الحالة فيجهّز الدائرة تلقائياً.</p>
+<h3 style="margin-top:12px">رسم الدائرة</h3>
+<div class="ccw"><svg viewBox="0 0 310 175" class="cc" role="img" aria-label="Fig.1"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 30H88M132 30H230V70M230 86V140H142M118 140H30V90M30 80V30"/><polyline points="88,30 94,20 102,40 110,20 118,40 126,20 132,30"/><path d="M222 70H238L230 86Z" fill="currentColor"/><polyline points="221,86 239,86"/><path d="M230 55H270V73M230 115H270V97"/><path d="M230 70V55M230 86V115" /><circle cx="270" cy="85" r="12"/><circle cx="130" cy="140" r="12"/><line x1="20" y1="80" x2="40" y2="80"/><line x1="25" y1="90" x2="35" y2="90"/></g><g fill="currentColor" font-size="12" text-anchor="middle"><text x="270" y="89">V</text><text x="130" y="144">A</text><text x="110" y="15">R = 1kΩ</text><text x="14" y="75">+</text><text x="14" y="125">Vs</text><text x="250" y="45">D1</text><text x="155" y="168">Fig.1 Forward Bias</text></g></svg><svg viewBox="0 0 310 175" class="cc" role="img" aria-label="Fig.2"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 30H88M132 30H230V70M230 86V140H142M118 140H30V90M30 80V30"/><polyline points="88,30 94,20 102,40 110,20 118,40 126,20 132,30"/><path d="M222 86H238L230 70Z" fill="currentColor"/><polyline points="221,70 239,70"/><path d="M230 55H270V73M230 115H270V97"/><path d="M230 70V55M230 86V115" /><circle cx="270" cy="85" r="12"/><circle cx="130" cy="140" r="12"/><line x1="20" y1="80" x2="40" y2="80"/><line x1="25" y1="90" x2="35" y2="90"/></g><g fill="currentColor" font-size="12" text-anchor="middle"><text x="270" y="89">V</text><text x="130" y="144">A</text><text x="110" y="15">R = 1kΩ</text><text x="14" y="75">+</text><text x="14" y="125">Vs</text><text x="250" y="45">D1</text><text x="155" y="168">Fig.2 Reverse Bias</text></g></svg></div>
+<h3>جدول 1 — انحياز أمامي (Table 1)</h3>
+<div class="bb"><button data-d="rec-f">تسجيل القياس</button><button data-d="auto-f">تعبئة تلقائية</button><button data-d="clr-f">مسح</button></div>
+<div id="dt-f"></div><div id="dc-f"></div>
+<h3>جدول 2 — انحياز عكسي (Table 2)</h3>
+<div class="bb"><button data-d="rec-r">تسجيل القياس</button><button data-d="auto-r">تعبئة تلقائية</button><button data-d="clr-r">مسح</button></div>
+<div id="dt-r"></div><div id="dc-r"></div>
+<div id="dres" class="zr"></div><p id="dmsg" class="msg"></p>
+<div id="dth" class="zr" style="font:13px var(--ui);line-height:1.9;direction:rtl;text-align:right"><h3>الحسابات النظرية (نموذج هبوط الجهد 0.7V)</h3>
+<b>أمامي:</b> إذا Vs &lt; 0.7V فالدايود مغلق: VF = Vs و IF = 0. وإذا Vs ≥ 0.7V: VF = 0.7V و IF = (Vs − 0.7)/R.<br>
+مثال: Vs = 5V ← IF = (5 − 0.7)/1kΩ = 4.3 mA ؛ Vs = 10V ← IF = 9.3 mA.<br>
+<b>عكسي:</b> الدايود مفتوح: IR ≈ 0 و VR = Vs (حتى جهد الانهيار VBR).<br>
+القيم النظرية لكل خطوة موجودة في الصفين الأخيرين من كل جدول.
+<h3>أسئلة التقرير</h3><b>1) لماذا لا يزداد VD عند زيادة VF؟</b> بعد تجاوز جهد الحاجز (≈0.7V لدايود السيليكون) تنخفض مقاومة الدايود الديناميكية كثيراً، فيزداد التيار بسرعة بينما يتغير VD لوغاريتمياً وببطء، ويظهر معظم الفرق في جهد المصدر على المقاومة R (VR = I·R).<br><b>2) رسم المنحنى:</b> يُرسم تلقائياً من الجدولين (IF–VF للأمامي وIR–VR للعكسي).</div>
+</section>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const T=new Map(),COMPS=[];let jacksSvg='',bodySvg='';
+const RV=[100,220,330,470,680,1000,1500,2200,3300,4700,10000,22000,47000,100000,1000,10000];
+const fmtR=v=>v>=1e6?+(v/1e6).toFixed(2)+'MΩ':v>=1000?+(v/1000).toFixed(2)+'kΩ':+v.toFixed(1)+'Ω';
+const CC=['#111','#7a3b10','#d22','#f80','#fd0','#2a2','#23c','#82c','#888','#fff'];
+function bands(v){let e=0;while(v>=100){v/=10;e++}const d=Math.round(v);return[CC[d/10|0],CC[d%10],CC[e]]}
+function jack(id,x,y,ring,grp){T.set(id,{x,y});jacksSvg+=`<g class="jack${grp?' off':''}"${grp?` data-g="${grp}"`:''} data-j="${id}" transform="translate(${x} ${y})"><circle r="10" fill="${ring}" stroke="transparent"/><circle r="4.2" fill="#161616" pointer-events="none"/><circle r="17" fill="transparent"/></g>`}
+const tx=(x,y,s,c='t',a='middle',id='')=>`<text ${id?`id="${id}" `:''}x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+
+/* shared state */
+const SI={Is:2e-10,n:1.5};
+const SUP={A:{x:20,v:6,ilim:2,on:true},B:{x:1290,v:9,ilim:2,on:true}};
+const MM={mode:'dcv'}, FG={w:'sine',f:100,amp:5}, AC12={on:true,f:50,amp:16.97}, AM2={ac:false};
+const SC={t:5,v1:5,v2:5,on1:true,on2:true,px:0,p1:0,p2:0};
+const TB=[1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,1e-2,2e-2,5e-2], VD=[.1,.2,.5,1,2,5,10];
+const RX={show:false};
+const E12=[10,12,15,18,22,27,33,39,47,56,68,82];
+const rollRx=()=>E12[Math.random()*12|0]*[10,100,1000,10000][Math.random()*4|0];
+
+/* knob helper */
+function knob(id,cx,cy,r,min,max,label,o={}){
+  const c=o.dark?'t':'tp';let s='';
+  for(let i=0;i<=10;i++){const a=(-135+i*27)*Math.PI/180;s+=`<line x1="${cx+(r+4)*Math.sin(a)}" y1="${cy-(r+4)*Math.cos(a)}" x2="${cx+(r+9)*Math.sin(a)}" y2="${cy-(r+9)*Math.cos(a)}" stroke="${o.dark?'#99a':'#555'}" stroke-width="2"/>`}
+  s+=`<g class="knob" data-knob="${id}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.dark?'#4a4f55':'#2b2b2b'}" stroke="#111" stroke-width="3"/>
+   <circle cx="${cx}" cy="${cy}" r="${r*.78}" fill="${o.dark?'#5d636a':'#3a3a3a'}"/><line id="kn-${id}" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r*.9}" stroke="#fff" stroke-width="${r<25?3:4}" stroke-linecap="round"/></g>`;
+  const ly=cy+r+(r<25?16:28);
+  s+=tx(cx,ly,label,c);
+  if(o.val)s+=tx(cx,ly+14,'',c,'middle','kv-'+id);
+  if(min)s+=tx(cx-r-8,cy+r+4,min,c,'end');if(max)s+=tx(cx+r+8,cy+r+4,max,c,'start');
+  return s}
+
+/* ---------- board ---------- */
+bodySvg+=`<rect x="330" y="30" width="940" height="890" rx="10" fill="#1f8a45" stroke="#0e5a2b" stroke-width="4"/>
+<rect x="340" y="40" width="920" height="870" rx="6" fill="none" stroke="#2fa85a" stroke-width="1.5"/>`;
+bodySvg+=tx(350,54,'EML 003  ·  CIRCUIT TRAINER','ts','start');
+[['PA',75,'#e74c3c','BUS A+'],['PB',115,'#f39c12','BUS B+'],['G',155,'#5a5a5a','GND']].forEach(([n,y,c,l])=>{
+  bodySvg+=`<rect x="415" y="${y-3}" width="${7*36+30}" height="6" rx="3" fill="#e9f5e9" opacity=".55"/>`+tx(350,y+4,l,'t','start');
+  for(let k=0;k<8;k++)jack(n+k,430+k*36,y,c)});
+const DEV=[
+ {id:'D1',lab:'D1',sub:'1N4007',m:SI},{id:'D2',lab:'D2',sub:'1N4007',m:SI},{id:'D3',lab:'D3',sub:'1N4007',m:SI},{id:'D4',lab:'D4',sub:'1N4007',m:SI},
+ {id:'ZD1',lab:'ZD1',sub:'5.6V',m:{Is:2e-10,n:1.5,Bv:5.6}},{id:'ZD2',lab:'ZD2',sub:'8.2V',m:{Is:2e-10,n:1.5,Bv:8.2}},
+ {id:'LEDR',lab:'LED R',sub:'red',led:'#ff2a2a',m:{Is:1.15e-18,n:2}},{id:'LEDG',lab:'LED G',sub:'green',led:'#2aff5a',m:{Is:2.3e-20,n:2}}];
+DEV.forEach((d,i)=>{
+  const cx=760+i*64,ya=80,yk=170,z=d.id[0]==='Z',l=!!d.led;
+  d.a=d.id+'a';d.k=d.id+'k';d.type='D';COMPS.push(d);
+  let s=`<g data-comp="${d.id}">`;
+  if(l)s+=`<circle id="glow-${d.id}" cx="${cx}" cy="122" r="34" fill="${d.led}" opacity="0"/>`;
+  s+=`<line x1="${cx}" y1="${ya}" x2="${cx}" y2="108" stroke="#e9f5e9" stroke-width="3"/><line x1="${cx}" y1="136" x2="${cx}" y2="${yk}" stroke="#e9f5e9" stroke-width="3"/>
+  <polygon points="${cx-13},108 ${cx+13},108 ${cx},134" fill="${l?d.led:'#e9f5e9'}" fill-opacity="${l?.55:.15}" stroke="#e9f5e9" stroke-width="2.5"/>`;
+  s+=z?`<polyline points="${cx-14},128 ${cx-12},134 ${cx+12},134 ${cx+14},140" fill="none" stroke="#e9f5e9" stroke-width="3"/>`
+      :`<line x1="${cx-13}" y1="134" x2="${cx+13}" y2="134" stroke="#e9f5e9" stroke-width="3"/>`;
+  if(l)s+=`<path d="M${cx+14} 104l9-9m-3 0h3v3M${cx+20} 114l9-9m-3 0h3v3" stroke="#e9f5e9" stroke-width="1.8" fill="none"/>`;
+  s+=tx(cx,196,d.lab,'t')+tx(cx,210,d.sub,'ts')+tx(cx+19,ya+4,'A','ts','start')+tx(cx+19,yk+4,'K','ts','start')+'</g>';
+  bodySvg+=s;jack(d.a,cx,ya,'#e74c3c');jack(d.k,cx,yk,'#444')});
+
+/* function generator */
+bodySvg+=`<rect x="350" y="235" width="250" height="136" rx="8" fill="#14341f" stroke="#2fa85a" stroke-width="1.5"/>`+tx(362,254,'FUNCTION GENERATOR','t','start')
+ +`<g class="clk" data-wave="1"><rect x="362" y="264" width="64" height="30" rx="5" fill="#e9f5e9"/><polyline id="wave-ic" points="" fill="none" stroke="#14341f" stroke-width="2.5"/></g>`+tx(394,308,'WAVE','ts')
+ +knob('FGF',470,296,16,'','','FREQ',{dark:1,val:1})+knob('FGA',538,296,16,'','','AMP',{dark:1,val:1})
+ +tx(582,282,'OUT','ts','end')+tx(582,330,'GND','ts','end');
+jack('FG',584,296-4,'#f1c40f');jack('FGG',584,344,'#2a9d4a');
+/* 12V AC transformer */
+bodySvg+=`<rect x="615" y="235" width="140" height="136" rx="8" fill="#14341f" stroke="#2fa85a" stroke-width="1.5"/>`+tx(627,254,'12V AC  50Hz','t','start')
+ +`<path d="M650 275c0-8 10-8 10 0s10 8 10 0 10-8 10 0 10 8 10 0" fill="none" stroke="#e9f5e9" stroke-width="2"/>`
+ +`<g class="clk" data-ac12="1"><rect x="640" y="294" width="46" height="24" rx="4" fill="#e9f5e9"/><rect id="ac-sw" x="644" y="298" width="18" height="16" rx="3" fill="#222"/></g>`+tx(663,332,'POWER','ts');
+jack('T1',700,336,'#c0392b');jack('T2',740,336,'#c0392b');
+/* pots */
+[['VR1',1000,775,0],['VR2',10000,905,0],['VR3',100000,1105,450]].forEach(([id,R,x0,dy])=>{
+  COMPS.push({id,type:'POT',R,t:.5,a:id+'a',w:id+'w',b:id+'b'});
+  bodySvg+=`<g data-comp="${id}"><rect x="${x0-14}" y="${238+dy}" width="128" height="52" rx="6" fill="#e9f5e9" opacity=".9"/>
+  <g class="knob" data-knob="${id}"><circle cx="${x0+50}" cy="${264+dy}" r="19" fill="#2a2a2a" stroke="#111" stroke-width="2"/><line id="kn-${id}" x1="${x0+50}" y1="${264+dy}" x2="${x0+50}" y2="${249+dy}" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></g>`
+   +tx(x0+50,232+dy,`${id}  ${fmtR(R)}`,'t');
+  jack(id+'a',x0,314+dy-(dy?30:0),'#3b82f6');jack(id+'w',x0+50,314+dy-(dy?30:0),'#f39c12');jack(id+'b',x0+100,314+dy-(dy?30:0),'#3b82f6')});
+/* switches */
+[['SW1',262],['SW2',320]].forEach(([id,y])=>{
+  COMPS.push({id,type:'SW',a:id+'a',b:id+'b',closed:false});
+  bodySvg+=`<g data-comp="${id}" class="clk" data-sw="${id}"><rect x="1074" y="${y-14}" width="56" height="28" rx="5" fill="#e9f5e9" opacity=".92"/>
+   <rect id="lever-${id}" x="1082" y="${y-8}" width="22" height="16" rx="3" fill="#222"/></g>`+tx(1102,y-20,id,'ts');
+  jack(id+'a',1052,y,'#3b82f6');jack(id+'b',1152,y,'#3b82f6')});
+/* resistors as schematic symbols (zigzag) */
+const zig=(cx,y0,y1,w,n)=>{const h=(y1-y0)/n,p=[[cx,y0]];for(let k=0;k<n;k++)p.push([cx+(k%2?w:-w),y0+(k+.5)*h]);p.push([cx,y1]);return p.map(q=>q.join(',')).join(' ')};
+for(let i=0;i<16;i++){
+  const n=i+1,cx=366+i*45;
+  COMPS.push({id:'R'+n,type:'R',R:RV[i],a:'R'+n+'a',b:'R'+n+'b'});
+  bodySvg+=`<g data-comp="R${n}"><line x1="${cx}" y1="398" x2="${cx}" y2="428" stroke="#e9f5e9" stroke-width="3"/><line x1="${cx}" y1="498" x2="${cx}" y2="528" stroke="#e9f5e9" stroke-width="3"/>
+  <polyline id="rb-R${n}" points="${zig(cx,428,498,10,6)}" fill="none" stroke="#e9f5e9" stroke-width="3.2" stroke-linejoin="round"/><rect x="${cx-16}" y="424" width="32" height="78" fill="transparent"/></g>`
+  +tx(cx,552,'R'+n,'t')+tx(cx,566,fmtR(RV[i]),'ts');
+  jack('R'+n+'a',cx,398,'#e8b923');jack('R'+n+'b',cx,528,'#e8b923')}
+/* Rx (hidden value) */
+COMPS.push({id:'RX',type:'R',R:rollRx(),a:'RXa',b:'RXb',rx:true});
+bodySvg+=`<g data-comp="RX" class="clk" data-rx="1"><line x1="1090" y1="398" x2="1090" y2="428" stroke="#9fd0ff" stroke-width="3"/><line x1="1090" y1="498" x2="1090" y2="528" stroke="#9fd0ff" stroke-width="3"/>
+ <polyline points="${zig(1090,428,498,10,6)}" fill="none" stroke="#9fd0ff" stroke-width="3.2" stroke-linejoin="round"/><path d="M1068 470l44-26" stroke="#9fd0ff" stroke-width="2.4" marker-end="none"/><polygon points="1112,444 1102,444 1108,452" fill="#9fd0ff"/><rect x="1072" y="424" width="36" height="78" fill="transparent"/></g>`
+ +tx(1090,552,'Rx','t')+tx(1090,566,'?','ts','middle','rxv');
+jack('RXa',1090,398,'#e8b923');jack('RXb',1090,528,'#e8b923');
+/* diode bridge */
+function dedge(id,x1,y1,x2,y2,a,k){
+  const mx=(x1+x2)/2,my=(y1+y2)/2,L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,px=-uy,py=ux;
+  const bx=mx-ux*9,by=my-uy*9,tx_=mx+ux*9,ty=my+uy*9;
+  COMPS.push({id,type:'D',a,k,m:SI,hidden:1});
+  return`<g data-comp="${id}"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="#e9f5e9" stroke-width="3"/><line x1="${tx_}" y1="${ty}" x2="${x2}" y2="${y2}" stroke="#e9f5e9" stroke-width="3"/>
+  <polygon points="${bx+px*9},${by+py*9} ${bx-px*9},${by-py*9} ${tx_},${ty}" fill="#e9f5e9" fill-opacity=".2" stroke="#e9f5e9" stroke-width="2.5"/>
+  <line x1="${tx_+px*10}" y1="${ty+py*10}" x2="${tx_-px*10}" y2="${ty-py*10}" stroke="#e9f5e9" stroke-width="3"/></g>`}
+const BX=1186,BT=398,BB=528,BL=1130,BR=1242,BM=463;
+bodySvg+=dedge('BR1-1',BL,BM,BX,BT,'BRL','BRP')+dedge('BR1-2',BR,BM,BX,BT,'BRR','BRP')+dedge('BR1-3',BX,BB,BL,BM,'BRN','BRL')+dedge('BR1-4',BX,BB,BR,BM,'BRN','BRR')
+ +tx(BL,447,'~','t')+tx(BR,447,'~','t')+tx(BX+16,396,'+','t','start')+tx(BX+16,545,'−','t','start')+tx(BX,566,'BR1  BRIDGE','t')+tx(BX,552,'','t');
+jack('BRL',BL,BM,'#c0392b');jack('BRR',BR,BM,'#c0392b');jack('BRP',BX,BT,'#e74c3c');jack('BRN',BX,BB,'#444');
+
+/* ---------- supplies ---------- */
+function supply(k){
+  const S=SUP[k],sc=.62,x0=S.x+(k==='B'?290*(1-sc):0),y0=30;
+  const sm=(x,y,s,st)=>`<text x="${x}" y="${y}" class="tp" text-anchor="start" style="${st}">${s}</text>`;
+  bodySvg+=`<g transform="translate(${x0} ${y0}) scale(${sc})"><rect width="290" height="760" rx="14" fill="#d9d6cc" stroke="#9a978d" stroke-width="3"/>
+  ${sm(22,34,'DAZHENG PS-1502DD','font-size:16px')}${sm(22,52,'DC POWER SUPPLY 0-15V 2A','font-size:10px;font-weight:400')}
+  ${tx(22,78,'VOLTS','tp','start')}${tx(150,78,'AMPS','tp','start')}
+  <rect x="22" y="86" width="118" height="54" rx="4" fill="#1a0505" stroke="#555"/><rect x="150" y="86" width="118" height="54" rx="4" fill="#1a0505" stroke="#555"/>
+  <text id="dv-${k}" x="130" y="127" class="dig" text-anchor="end">0.0</text><text id="da-${k}" x="258" y="127" class="dig" text-anchor="end">0.00</text>
+  <circle id="cv-${k}" cx="168" cy="158" r="6" fill="#444"/>${tx(180,162,'CV','tp','start')}<circle id="cc-${k}" cx="222" cy="158" r="6" fill="#444"/>${tx(234,162,'CC','tp','start')}
+  ${knob('V'+k,145,252,50,'0','15','VOLTAGE')}${knob('I'+k,145,424,30,'0','2A','CURRENT LIMIT')}
+  <g class="clk" data-pw="${k}"><rect x="30" y="402" width="30" height="48" rx="4" fill="#222"/><rect id="pw-${k}" x="34" y="406" width="22" height="22" rx="3" fill="#d22"/></g>${tx(45,468,'POWER','tp')}
+  ${tx(145,678,'OUTPUT','tp')}${tx(60,706,'−','tp')}${tx(145,706,'GND','tp')}${tx(230,706,'+','tp')}</g>`;
+  jack(k+'-',x0+60*sc,y0+722*sc,'#222');jack(k+'G',x0+145*sc,y0+722*sc,'#2a9d4a');jack(k+'+',x0+230*sc,y0+722*sc,'#d22')}
+supply('A');supply('B');
+/* ---------- capacitors and MOSFETs (new bottom band of the board) ---------- */
+bodySvg+=`<line x1="350" y1="664" x2="1250" y2="664" stroke="#2fa85a" stroke-width="1.5" stroke-dasharray="6 6"/>`+tx(350,682,'CAPACITORS  (electrolytic, + / −)','ts','start')+tx(790,682,'MOSFET','ts','start');
+[10,10,47,47,100,100].forEach((uF,i)=>{
+  const n=i+1,cx=372+i*52,id='C'+n;
+  COMPS.push({id,type:'C',C:uF*1e-6,v:0,a:id+'a',b:id+'b',uF});
+  bodySvg+=`<g data-comp="${id}"><line x1="${cx}" y1="700" x2="${cx}" y2="726" stroke="#e9f5e9" stroke-width="3"/>
+  <line x1="${cx-16}" y1="726" x2="${cx+16}" y2="726" stroke="#e9f5e9" stroke-width="3.4"/>
+  <path d="M${cx-16} 744Q${cx} 756 ${cx+16} 744" fill="none" stroke="#e9f5e9" stroke-width="3.4"/>
+  <line x1="${cx}" y1="750" x2="${cx}" y2="768" stroke="#e9f5e9" stroke-width="3"/>
+  <text x="${cx-22}" y="722" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#e9f5e9">+</text><rect x="${cx-20}" y="722" width="40" height="38" fill="transparent"/></g>`
+  +tx(cx,784,`${id} ${uF}µF`,'ts');
+  jack(id+'a',cx,700,'#e74c3c');jack(id+'b',cx,768,'#444')});
+/* MOSFET: N and P channel */
+[['Q1',1,830,'N-CH  IRF540'],['Q2',-1,1000,'P-CH  IRF9540']].forEach(([id,pol,cx,sub])=>{
+  COMPS.push({id,type:'MOS',pol,d:id+'d',g:id+'g',s:id+'s',sub});
+  const ar=pol>0?`${cx-9},712 ${cx-2},708 ${cx-2},716`:`${cx-2},712 ${cx-9},708 ${cx-9},716`;
+  bodySvg+=`<g data-comp="${id}"><circle id="mon-${id}" cx="${cx-8}" cy="712" r="36" fill="#7dff9a" opacity="0"/>
+  <path d="M${cx-52} 712H${cx-22}M${cx-22} 696V728M${cx-12} 692v10m0 5v10m0 5v10M${cx-12} 697H${cx}V700M${cx-12} 727H${cx}V762M${cx-12} 712H${cx}" stroke="#e9f5e9" stroke-width="3" fill="none"/>
+  <line x1="${cx}" y1="700" x2="${cx}" y2="697" stroke="#e9f5e9" stroke-width="3"/><polygon points="${ar}" fill="#e9f5e9"/></g>`
+  +tx(cx-52,702,'G','ts','end')+tx(cx+10,694,'D','ts','start')+tx(cx+10,748,'S','ts','start')+tx(cx-6,784,id+'  '+sub,'ts');
+  jack(id+'g',cx-52,712,'#3b82f6');jack(id+'d',cx,700,'#e74c3c');jack(id+'s',cx,768,'#444')});
+/* BJT band */
+bodySvg+=`<line x1="350" y1="806" x2="1250" y2="806" stroke="#2fa85a" stroke-width="1.5" stroke-dasharray="6 6"/>`+tx(350,824,'BJT TRANSISTORS  (NPN / PNP)','ts','start')+tx(1250,824,'Fig.1 / Fig.2:  RB = R11 (10kΩ)   RC = R1 (100Ω)','ts','end');
+[['Q3',1,560,'NPN  BC547',{Is:1e-14,bf:200,br:2,va:100}],['Q4',-1,860,'PNP  BC557',{Is:1e-14,bf:150,br:2,va:80}]].forEach(([id,pol,cx,sub,m])=>{
+  const cy=862,bx=cx-8,by=cy+8,ex=cx+14,ey=cy+24,ux=.809,uy=.588,px=-.588,py=.809,tp=pol>0?[ex-1,ey-.7]:[bx+1.6,by+1.1],s=pol>0?-1:1,bp=[tp[0]+s*10*ux,tp[1]+s*10*uy];
+  COMPS.push({id,type:'BJT',pol,m,sub,b:id+'b',c:id+'c',e:id+'e'});
+  bodySvg+=`<g data-comp="${id}"><circle id="bon-${id}" cx="${cx}" cy="${cy}" r="44" fill="#7dff9a" opacity="0"/><circle cx="${cx}" cy="${cy}" r="32" fill="none" stroke="#e9f5e9" stroke-width="2.5"/><path d="M${cx-70} ${cy}H${bx}M${bx} ${cy-18}V${cy+18}M${bx} ${cy-8}L${ex} ${cy-24}V${cy-44}M${bx} ${by}L${ex} ${ey}V${cy+44}" stroke="#e9f5e9" stroke-width="3" fill="none"/><polygon points="${tp} ${bp[0]+4*px},${bp[1]+4*py} ${bp[0]-4*px},${bp[1]-4*py}" fill="#e9f5e9"/></g>`
+   +tx(cx-70,cy-12,'B','ts')+tx(ex+16,cy-40,'C','ts','start')+tx(ex+16,cy+48,'E','ts','start')+tx(cx-14,cy+52,id+'  '+sub,'ts','end');
+  jack(id+'b',cx-70,cy,'#3b82f6');jack(id+'c',ex,cy-44,'#e74c3c');jack(id+'e',ex,cy+44,'#444')});
+/* variable load RL (Zener experiment) */
+COMPS.push({id:'RL',type:'R',R:2200,a:'RLa',b:'RLb'});
+bodySvg+=`<g data-comp="RL" class="clk" data-rl="1"><line x1="1170" y1="840" x2="1170" y2="856" stroke="#e9f5e9" stroke-width="3"/><line x1="1170" y1="888" x2="1170" y2="906" stroke="#e9f5e9" stroke-width="3"/>
+<polyline id="rb-RL" points="${zig(1170,856,888,10,4)}" fill="none" stroke="#e9f5e9" stroke-width="3.2" stroke-linejoin="round"/><path d="M1146 886l48-28" stroke="#e9f5e9" stroke-width="2.4"/><polygon points="1194,858 1184,858 1190,866" fill="#e9f5e9"/><rect x="1150" y="852" width="40" height="40" fill="transparent"/></g>`
+ +tx(1140,868,'RL متغيّر','ts','end')+tx(1140,884,'','t','end','rlv')+tx(1140,900,'اضغط لتغيير القيمة','ts','end');
+jack('RLa',1170,840,'#e8b923');jack('RLb',1170,906,'#e8b923');
+[['R17',5600,960,'5.6kΩ'],['R18',33000,1050,'33kΩ']].forEach(([id,Rv,cx,lab])=>{COMPS.push({id,type:'R',R:Rv,a:id+'a',b:id+'b'});
+  bodySvg+=`<g data-comp="${id}"><line x1="${cx}" y1="840" x2="${cx}" y2="856" stroke="#e9f5e9" stroke-width="3"/><line x1="${cx}" y1="888" x2="${cx}" y2="906" stroke="#e9f5e9" stroke-width="3"/><polyline id="rb-${id}" points="${zig(cx,856,888,10,4)}" fill="none" stroke="#e9f5e9" stroke-width="3.2" stroke-linejoin="round"/></g>`+tx(cx-14,868,id,'ts','end')+tx(cx-14,884,lab,'ts','end');
+  jack(id+'a',cx,840,'#e8b923');jack(id+'b',cx,906,'#e8b923')});
+[['C7',.1,372,'0.1µ'],['C8',.1,410,'0.1µ'],['C9',1,448,'1µ']].forEach(([id,uF,cx,lab])=>{COMPS.push({id,type:'C',C:uF*1e-6,v:0,a:id+'a',b:id+'b',uF});
+  bodySvg+=`<g data-comp="${id}"><line x1="${cx}" y1="840" x2="${cx}" y2="862" stroke="#e9f5e9" stroke-width="3"/><line x1="${cx-10}" y1="862" x2="${cx+10}" y2="862" stroke="#e9f5e9" stroke-width="3.2"/><path d="M${cx-10} 872Q${cx} 880 ${cx+10} 872" fill="none" stroke="#e9f5e9" stroke-width="3.2"/><line x1="${cx}" y1="877" x2="${cx}" y2="906" stroke="#e9f5e9" stroke-width="3"/><text x="${cx-14}" y="860" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#e9f5e9">+</text><rect x="${cx-12}" y="858" width="24" height="26" fill="transparent"/></g>`+tx(cx+12,856,id,'ts','start')+tx(cx+12,894,lab,'ts','start');
+  jack(id+'a',cx,840,'#e74c3c');jack(id+'b',cx,906,'#444')});
+
+/* ---------- instruments: pop-up panels opened from the top bar ---------- */
+const INS={
+ sc:{x:20,y:1100,w:700,h:640,open:false,jl:[]},
+ mm:{x:740,y:1100,w:400,h:640,open:false,jl:[]},
+ am:{x:1160,y:1100,w:400,h:640,open:false,jl:[]},
+ av:{x:20,y:1100,w:460,h:560,open:false,jl:[]},
+ m3:{x:740,y:1100,w:400,h:640,open:false,jl:[]}};
+function insWrap(k,inner){const o=INS[k];return `<g id="ins-${k}" class="ins off" transform="translate(${o.x} ${o.y})"><g class="popwrap">${inner}<rect class="drag" data-drag="${k}" x="0" y="0" width="${o.w-48}" height="30" fill="transparent"/><g class="clk" data-close="${k}"><circle cx="${o.w-24}" cy="20" r="12" fill="#0007" stroke="#fff7"/><path d="M${o.w-29} 15l10 10m0-10l-10 10" stroke="#fff" stroke-width="2.4"/></g></g></g>`}
+function insJack(k,id,lx,ly,ring){const o=INS[k];o.jl.push([id,lx,ly]);jack(id,o.x+lx,o.y+ly,ring,k)}
+/* ---------- oscilloscope ---------- */
+let g=`<g><rect width="700" height="640" rx="18" fill="#2c3036" stroke="#111" stroke-width="3"/>
+<clipPath id="scclip"><rect x="40" y="60" width="440" height="352"/></clipPath>
+${tx(32,38,'OSCILLOSCOPE  2 CH','t','start')}
+<rect x="32" y="52" width="456" height="368" rx="8" fill="#101418" stroke="#0a0c0e" stroke-width="3"/>
+<rect x="40" y="60" width="440" height="352" fill="#07140d"/>`;
+for(let i=0;i<=50;i++)if(i%5){const x=40+i*8.8;g+=`<line x1="${x}" y1="60" x2="${x}" y2="412" stroke="#2f6b45" stroke-width=".4" opacity=".4"/>`}
+for(let j=0;j<=40;j++)if(j%5){const y=60+j*8.8;g+=`<line x1="40" y1="${y}" x2="480" y2="${y}" stroke="#2f6b45" stroke-width=".4" opacity=".4"/>`}
+for(let i=0;i<=10;i++)g+=`<line x1="${40+i*44}" y1="60" x2="${40+i*44}" y2="412" stroke="#2f6b45" stroke-width="${i===5?1.8:.8}" opacity="${i===5?.9:.55}"/>`;
+for(let j=0;j<=8;j++)g+=`<line x1="40" y1="${60+j*44}" x2="480" y2="${60+j*44}" stroke="#2f6b45" stroke-width="${j===4?1.8:.8}" opacity="${j===4?.9:.55}"/>`;
+for(let j=0;j<=40;j++){const y=60+j*8.8;g+=`<line x1="${j%5?256:252}" y1="${y}" x2="${j%5?264:268}" y2="${y}" stroke="#4ea36d" stroke-width="1"/>`}
+for(let i=0;i<50;i++){const x=40+i*8.8;g+=`<line x1="${x}" y1="232" x2="${x}" y2="${i%5?238:241}" stroke="#2f6b45" stroke-width="1"/>`}
+g+=`<g clip-path="url(#scclip)"><polyline id="tr1" points="" fill="none" stroke="#ffe14d" stroke-width="2.4" stroke-linejoin="round"/><polyline id="tr2" points="" fill="none" stroke="#4dd8ff" stroke-width="2.4" stroke-linejoin="round"/></g>
+<text id="so-t" x="40" y="444" class="t" style="font-size:14px;fill:#9fe0b8"></text>
+<text id="so-1" x="40" y="466" class="t" style="font-size:14px;fill:#ffe14d;font-family:var(--mono)"></text>
+<text id="so-2" x="40" y="488" class="t" style="font-size:14px;fill:#4dd8ff;font-family:var(--mono)"></text>
+<text x="40" y="520" class="ts">CH1 = أصفر · CH2 = سماوي · وصّل مقبس GND بأرضي الدائرة</text>
+${knob('OT',595,118,28,'','','TIME/DIV',{dark:1,val:1})}
+${knob('O1',555,252,24,'','','CH1 V/DIV',{dark:1,val:1})}${knob('O2',645,252,24,'','','CH2 V/DIV',{dark:1,val:1})}
+<g class="clk" data-sc="1"><rect x="528" y="318" width="54" height="26" rx="5" fill="#ffe14d" id="sb-1"/><text x="555" y="336" text-anchor="middle" class="tp">CH1</text></g>
+<g class="clk" data-sc="2"><rect x="618" y="318" width="54" height="26" rx="5" fill="#4dd8ff" id="sb-2"/><text x="645" y="336" text-anchor="middle" class="tp">CH2</text></g>
+${tx(555,404,'CH1','t')}${tx(645,404,'CH2','t')}${tx(600,474,'GND','t')}${tx(600,556,'INPUT 1MΩ','ts')}
+${knob('OX',110,566,18,'','','X POS',{dark:1,val:1})}${knob('P1',250,566,18,'','','CH1 Y POS',{dark:1,val:1})}${knob('P2',390,566,18,'','','CH2 Y POS',{dark:1,val:1})}
+<polygon id="pm1" points="40,0 52,6 40,12" fill="#ffe14d"/><polygon id="pm2" points="40,0 52,6 40,12" fill="#4dd8ff"/></g>`;
+bodySvg+=insWrap('sc',g);
+insJack('sc','SC1',555,428,'#ffe14d');insJack('sc','SC2',645,428,'#4dd8ff');insJack('sc','SCG',600,498,'#2a2a2a');
+
+/* ---------- status panels (always visible, below the board) ---------- */
+bodySvg+=`<g transform="translate(20 936)"><rect width="780" height="146" rx="14" fill="#161c19" stroke="#3a423e" stroke-width="2"/>
+<text x="18" y="28" style="font-size:14px;font-weight:600;fill:#9fe0b8">STATUS</text><text id="st" x="18" y="54" style="font-family:var(--mono);font-size:14px;fill:#d8e6dd"></text></g>
+<g transform="translate(820 936)"><rect width="760" height="146" rx="14" fill="#161c19" stroke="#3a423e" stroke-width="2"/>
+<text x="18" y="28" style="font-size:14px;font-weight:600;fill:#9fe0b8">HOVER A COMPONENT</text><text id="hv" x="18" y="54" style="font-family:var(--mono);font-size:14px;fill:#d8e6dd"></text></g>`;
+/* ---------- UNI-T UT33D+ style digital multimeters (two instances: mm, am) ---------- */
+const POS=[
+ {lab:'OFF',t:'off'},
+ {lab:'200m',t:'dcv',u:'mV',sc:1e3,dec:1},{lab:'2000m',t:'dcv',u:'mV',sc:1e3,dec:0},{lab:'20',t:'dcv',u:'V',sc:1,dec:2},{lab:'200',t:'dcv',u:'V',sc:1,dec:1},{lab:'600',t:'dcv',u:'V',sc:1,dec:0,max:600},
+ {lab:'600',t:'acv',u:'V',sc:1,dec:0,max:600},{lab:'200',t:'acv',u:'V',sc:1,dec:1},
+ {lab:'NCV',t:'ncv'},
+ {lab:'10',t:'dca',u:'A',sc:1,dec:2,max:1000,j10:1,G:100},{lab:'200m',t:'dca',u:'mA',sc:1e3,dec:1,G:1},{lab:'20m',t:'dca',u:'mA',sc:1e3,dec:2,G:.1},{lab:'2000µ',t:'dca',u:'µA',sc:1e6,dec:0,G:.01},
+ {lab:'10',t:'aca',u:'A',sc:1,dec:2,max:1000,j10:1,G:100},{lab:'200m',t:'aca',u:'mA',sc:1e3,dec:1,G:1},{lab:'20m',t:'aca',u:'mA',sc:1e3,dec:2,G:.1},{lab:'2000µ',t:'aca',u:'µA',sc:1e6,dec:0,G:.01},
+ {lab:'dio',t:'dio',u:'V',sc:1,dec:3},
+ {lab:'200',t:'ohm',u:'Ω',sc:1,dec:1},{lab:'2000',t:'ohm',u:'Ω',sc:1,dec:0},{lab:'20k',t:'ohm',u:'kΩ',sc:1e-3,dec:2},{lab:'200k',t:'ohm',u:'kΩ',sc:1e-3,dec:1},{lab:'20M',t:'ohm',u:'MΩ',sc:1e-6,dec:2},{lab:'200M',t:'ohm',u:'MΩ',sc:1e-6,dec:1}];
+const DM={mm:{pos:3,hold:false,held:null,sel:false,bl:false},am:{pos:10,hold:false,held:null,sel:false,bl:false},m3:{pos:3,hold:false,held:null,sel:false,bl:false}};
+const MT=[{k:'mm',jV:'MV',j10:'M10A',jC:'MCOM'},{k:'am',jV:'M2V',j10:'M2A',jC:'M2C'},{k:'m3',jV:'M3V',j10:'M3A',jC:'M3C'}];
+const SEGC={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg','-':'g',E:'adefg',F:'aefg',' ':''};
+const DIGX=[132,184,236,288],DY=116,DW=40,DH=68,TH=7;
+function segPts(x,y){
+  const t=TH,m=t/2,H=DH/2,w=DW;
+  const hz=cy=>`${x+t},${cy} ${x+t+m},${cy-m} ${x+w-t-m},${cy-m} ${x+w-t},${cy} ${x+w-t-m},${cy+m} ${x+t+m},${cy+m}`;
+  const vt=(cx,y0,y1)=>`${cx},${y0+m} ${cx+m},${y0+t} ${cx+m},${y1-t} ${cx},${y1-m} ${cx-m},${y1-t} ${cx-m},${y0+t}`;
+  return{a:hz(y+m),g:hz(y+H),d:hz(y+DH-m),b:vt(x+w-m,y,y+H),c:vt(x+w-m,y+H,y+DH),f:vt(x+m,y,y+H),e:vt(x+m,y+H,y+DH)}}
+function sun(x,y){let s=`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#fff" stroke-width="2"/>`;for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<line x1="${x+8*Math.cos(a)}" y1="${y+8*Math.sin(a)}" x2="${x+12*Math.cos(a)}" y2="${y+12*Math.sin(a)}" stroke="#fff" stroke-width="2"/>`}return s}
+const dcSym=(x,y,l)=>`<text x="${x-4}" y="${y}" class="mw" style="font-size:17px" text-anchor="middle">${l}</text><line x1="${x+6}" y1="${y-9}" x2="${x+20}" y2="${y-9}" stroke="#fff" stroke-width="2"/><line x1="${x+6}" y1="${y-4}" x2="${x+20}" y2="${y-4}" stroke="#fff" stroke-width="2" stroke-dasharray="3 2"/>`;
+function buildMeter(k){
+  let s=`<rect width="400" height="640" rx="54" fill="#d8271c" stroke="#7e130d" stroke-width="4"/><rect x="8" y="8" width="384" height="624" rx="48" fill="none" stroke="#f06a5e" stroke-width="2" opacity=".6"/>
+<rect x="26" y="26" width="348" height="588" rx="38" fill="#27292c"/>
+<rect x="44" y="46" width="64" height="22" rx="3" fill="#d8271c"/><text x="76" y="62" class="mw" text-anchor="middle" style="font-size:13px">UNI-T</text>
+<path d="M194 48l6-9 6 9z" fill="#fff"/><text x="200" y="64" class="mw" text-anchor="middle" style="font-size:12px">NCV</text><text x="356" y="64" class="mw" text-anchor="end" style="font-size:15px">UT33D+</text>
+<rect x="44" y="78" width="312" height="134" rx="12" fill="#3b3e42"/><rect id="lcdg-${k}" x="56" y="90" width="288" height="110" rx="5" fill="#b9c3b0"/>
+<text id="apo-${k}" x="64" y="110" class="lc" style="font-size:11px">APO</text><text id="ann-${k}" x="64" y="144" class="lc" style="font-size:17px">DC</text>
+<text id="bp-${k}" x="64" y="168" class="lc" style="font-size:13px">)))</text><text id="hd-${k}" x="64" y="192" class="lc" style="font-size:12px">H</text>
+<text id="un-${k}" x="200" y="110" class="lc" style="font-size:16px">V</text><text id="dg-${k}" x="300" y="110" class="lc" style="font-size:14px">►|</text>
+<g transform="translate(0 150) skewX(-6) translate(0 -150)"><polygon id="neg-${k}" points="104,148 126,148 126,156 104,156" class="lc" />`;
+  DIGX.forEach((x,i)=>{const p=segPts(x,DY);for(const c in p)s+=`<polygon id="sg-${k}-${i}-${c}" points="${p[c]}" class="lcs"/>`;
+    if(i<3)s+=`<circle id="dp-${k}-${i}" cx="${x+DW+7}" cy="${DY+DH-2}" r="3.4" class="lcs"/>`});
+  s+=`</g>
+<text x="44" y="238" class="mw" style="font-size:12px">HOLD/SELECT</text>
+<g class="clk" data-hold="${k}"><rect x="46" y="246" width="72" height="28" rx="9" fill="#f2a024" stroke="#a8680e" stroke-width="2"/></g>
+${sun(338,240)}<g class="clk" data-bl="${k}"><rect x="282" y="248" width="72" height="28" rx="9" fill="#3a8fd9" stroke="#1c5a96" stroke-width="2"/></g>
+<circle cx="200" cy="404" r="122" fill="#1d1f22" opacity=".55"/>`;
+  POS.forEach((p,i)=>{const a=i*(360/POS.length)*Math.PI/180,x=200+112*Math.sin(a),y=404-112*Math.cos(a);
+    s+=`<g class="clk" data-pos="${k}:${i}"><circle cx="${x}" cy="${y}" r="15" fill="transparent"/>`+
+      (p.t==='dio'?`<g id="pl-${k}-${i}" class="pl" fill="#fff" stroke="#fff"><path d="M${x-9} ${y-5}l9 5-9 5zM${x+2} ${y-5}v10" stroke-width="2"/><path d="M${x+6} ${y-7}q4 7 0 14m4-16q6 9 0 18" fill="none" stroke-width="1.6"/></g>`
+        :`<text id="pl-${k}-${i}" x="${x}" y="${y+4}" class="mw pl" text-anchor="middle" style="font-size:${p.lab.length>3?10:12}px">${p.lab}</text>`)+`</g>`});
+  const pp=(a,r)=>[200+r*Math.sin(a*Math.PI/180),404-r*Math.cos(a*Math.PI/180)],tt=(q,l,fs)=>`<text x="${q[0]}" y="${q[1]+6}" class="mw" style="font-size:${fs}px" text-anchor="middle">${l}</text>`;
+  let q=pp(50,152);s+=dcSym(q[0]-4,q[1]+6,'V');q=pp(100,152);s+=tt(q,'V~',17);q=pp(157,150);s+=dcSym(q[0]-4,q[1]+4,'A');q=pp(216,150);s+=tt(q,'A~',17);q=pp(307,150);s+=tt(q,'Ω',19);
+  s+=`
+<g class="knob" data-dial="${k}"><circle cx="200" cy="404" r="64" fill="#151515" stroke="#000" stroke-width="3"/><circle cx="200" cy="404" r="55" fill="none" stroke="#333" stroke-width="2"/>
+<g id="dial-${k}" transform="translate(200 404)"><rect x="-17" y="-62" width="34" height="124" rx="17" fill="#1f1f1f" stroke="#454545" stroke-width="3"/><rect x="-9" y="-54" width="18" height="48" rx="9" fill="#101010"/><line x1="0" y1="-58" x2="0" y2="-40" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/></g></g>
+<text x="95" y="568" class="mw" text-anchor="middle" style="font-size:12px">10A MAX</text><text x="200" y="568" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#ff9a2e">COM</text><text x="305" y="568" class="mw" text-anchor="middle" style="font-size:13px">VΩmA</text>
+<text x="95" y="610" class="ts" text-anchor="middle" style="font-size:8px;fill:#bbb">FUSED 250V</text><text x="200" y="610" class="ts" text-anchor="middle" style="font-size:8px;fill:#bbb">600V CAT II</text><text x="305" y="610" class="ts" text-anchor="middle" style="font-size:8px;fill:#bbb">200mA/250V</text>`;
+  return s}
+bodySvg+=insWrap('mm',buildMeter('mm'))+insWrap('am',buildMeter('am'))+insWrap('m3',buildMeter('m3'));
+insJack('mm','M10A',95,590,'#d22');insJack('mm','MCOM',200,590,'#111');insJack('mm','MV',305,590,'#d22');
+insJack('am','M2A',95,590,'#d22');insJack('am','M2C',200,590,'#111');insJack('am','M2V',305,590,'#d22');
+insJack('m3','M3A',95,590,'#d22');insJack('m3','M3C',200,590,'#111');insJack('m3','M3V',305,590,'#d22');
+/* ---------- AVO analog multimeter: movement Rm = 2 kΩ, Im = 50 µA ---------- */
+const RM=2000,IM=50e-6,AV={pos:2,z:.35};
+const AVP=[{lab:'OFF',t:'off'},
+ {lab:'2.5',t:'dcv',r:2.5,sc:250,m:.01,u:'V'},{lab:'10',t:'dcv',r:10,sc:10,m:1,u:'V'},{lab:'50',t:'dcv',r:50,sc:50,m:1,u:'V'},{lab:'250',t:'dcv',r:250,sc:250,m:1,u:'V'},{lab:'1000',t:'dcv',r:1000,sc:10,m:100,u:'V'},
+ {lab:'10',t:'acv',r:10,sc:10,m:1,u:'V'},{lab:'50',t:'acv',r:50,sc:50,m:1,u:'V'},{lab:'250',t:'acv',r:250,sc:250,m:1,u:'V'},{lab:'1000',t:'acv',r:1000,sc:10,m:100,u:'V'},
+ {lab:'50µ',t:'dca',r:50e-6,sc:50,m:1,u:'µA'},{lab:'2.5m',t:'dca',r:2.5e-3,sc:250,m:.01,u:'mA'},{lab:'25m',t:'dca',r:25e-3,sc:250,m:.1,u:'mA'},{lab:'250m',t:'dca',r:.25,sc:250,m:1,u:'mA'},
+ {lab:'×1',t:'ohm',Rc:30,mult:1},{lab:'×10',t:'ohm',Rc:300,mult:10},{lab:'×100',t:'ohm',Rc:3000,mult:100},{lab:'×1k',t:'ohm',Rc:30000,mult:1000}];
+function buildAvo(){
+  const pt=(r,f)=>{const a=(-45+90*f)*Math.PI/180;return[230+r*Math.sin(a),262-r*Math.cos(a)]};
+  const scale=(id,r,fn,maj,min,lab,col)=>{
+    const a=pt(r,0),b=pt(r,1);
+    let s=`<g id="avs-${id}"><path d="M${a[0]} ${a[1]}A${r} ${r} 0 0 1 ${b[0]} ${b[1]}" fill="none" stroke="${col}" stroke-width="1.6"/>`;
+    min.forEach(v=>{const f=fn(v),p=pt(r,f),q=pt(r-5,f);s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="1"/>`});
+    maj.forEach(v=>{const f=fn(v),p=pt(r,f),q=pt(r-10,f),t=pt(r-22,f);
+      s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="2"/><text x="${t[0]}" y="${t[1]+3}" text-anchor="middle" style="font-size:10px;font-weight:700;fill:${col}">${lab(v)}</text>`});
+    return s+'</g>'};
+  const rng=(a,b,st)=>{const o=[];for(let v=a;v<=b+1e-9;v+=st)o.push(+v.toFixed(3));return o};
+  let s=`<rect width="460" height="560" rx="26" fill="#3a4047" stroke="#1b1f23" stroke-width="4"/>
+<text x="230" y="22" class="t" text-anchor="middle" style="font-size:13px">AVO  ANALOG MULTIMETER</text>
+<rect x="28" y="34" width="404" height="238" rx="14" fill="#f2eedc" stroke="#15191c" stroke-width="4"/>`;
+  s+=scale('ohm',214,R=>1/(1+R/30),[0,5,10,20,30,50,100,200,500,Infinity],[1,2,3,4,15,25,40,70,150,300,1000],v=>v===Infinity?'∞':v,'#1a2b55');
+  s+=scale('250',186,v=>v/250,rng(0,250,50),rng(0,250,10),v=>v,'#16191c');
+  s+=scale('50',158,v=>v/50,rng(0,50,10),rng(0,50,2),v=>v,'#16191c');
+  s+=scale('10',130,v=>v/10,rng(0,10,1),rng(0,10,.2),v=>v,'#a3121f');
+  s+=`<text x="46" y="236" style="font-size:12px;font-weight:700;fill:#16191c">Rm = 2 kΩ</text><text x="46" y="254" style="font-size:12px;font-weight:700;fill:#16191c">Im = 50 µA</text>
+<text x="414" y="236" text-anchor="end" style="font-size:12px;font-weight:700;fill:#16191c">20 kΩ/V DC</text><text x="414" y="254" text-anchor="end" style="font-size:12px;font-weight:700;fill:#16191c">9 kΩ/V AC</text>
+<g id="av-needle" style="transform-origin:230px 262px;transform:rotate(-45deg);transition:transform .55s cubic-bezier(.25,1.6,.45,.95)"><line x1="230" y1="290" x2="230" y2="68" stroke="#c0172b" stroke-width="2.4" stroke-linecap="round"/></g>
+<circle cx="230" cy="262" r="11" fill="#22262a" stroke="#000" stroke-width="2"/><circle cx="230" cy="262" r="4" fill="#777"/>
+<rect x="28" y="34" width="404" height="238" rx="14" fill="#fff" opacity=".05"/>
+<circle cx="230" cy="400" r="108" fill="#2b3036" opacity=".55"/>`;
+  AVP.forEach((p,i)=>{const a=i*20*Math.PI/180,x=230+80*Math.sin(a),y=400-80*Math.cos(a);
+    s+=`<g class="clk" data-avp="${i}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><text id="avl-${i}" x="${x}" y="${y+3}" class="mw" text-anchor="middle" style="font-size:${p.lab.length>3?8:9.5}px">${p.lab}</text></g>`});
+  [['DC V',60],['AC V',150],['DC mA',230],['Ω',310]].forEach(([l,a])=>{const r=a*Math.PI/180;s+=`<text x="${230+114*Math.sin(r)}" y="${400-114*Math.cos(r)+4}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#f2c14e">${l}</text>`});
+  s+=`<g class="knob" data-adial="1"><circle cx="230" cy="400" r="44" fill="#16191c" stroke="#000" stroke-width="3"/><circle cx="230" cy="400" r="37" fill="none" stroke="#3a4047" stroke-width="2"/>
+<g id="av-sel" transform="translate(230 400)"><rect x="-9" y="-46" width="18" height="52" rx="6" fill="#d9d9d9" stroke="#777"/><line x1="0" y1="-43" x2="0" y2="-22" stroke="#d8271c" stroke-width="4" stroke-linecap="round"/></g></g>
+${knob('AZ',64,352,20,'','','ZERO Ω',{dark:1})}
+<text x="150" y="552" class="mw" text-anchor="middle" style="font-size:12px">+ (RED)</text><text x="310" y="552" class="mw" text-anchor="middle" style="font-size:12px">COM</text>`;
+  return s}
+bodySvg+=insWrap('av',buildAvo());
+insJack('av','AVP',150,525,'#d22');insJack('av','AVC',310,525,'#111');
+/* ---------- solver: nodal analysis, Newton (diodes, MOSFETs), backward-Euler capacitors, time sampling ---------- */
+let wires=[],RES=null,tSim=0;
+const KM=0.5,VTH=3;
+const wave=(w,ph)=>{ph-=Math.floor(ph);return w==='sine'?Math.sin(2*Math.PI*ph):w==='square'?(ph<.5?1:-1):(ph<.25?4*ph:ph<.75?2-4*ph:4*ph-4)};
+function dio(m,v){
+  const nv=m.n*0.02585,e=v/nv,ex=Math.exp(Math.min(e,60));
+  let i=m.Is*(ex-1),g=m.Is*ex/nv;
+  if(e>60)i+=g*(v-60*nv);
+  if(m.Bv){const eb=Math.min((-v-m.Bv)/0.05,40),x=Math.exp(eb);i-=1e-3*x;g+=1e-3*x/0.05}
+  return[i,g+1e-12]}
+function mosF(vgs,vds){const vov=vgs-VTH;
+  if(vov<=0)return[0,0,1e-9];
+  if(vds<vov)return[KM*(vov*vds-vds*vds/2),KM*vds,KM*(vov-vds)+1e-9];
+  return[.5*KM*vov*vov,KM*vov,1e-9]}
+function mos(pol,vgs,vds){
+  vgs*=pol;vds*=pol;let r;
+  if(vds>=0)r=mosF(vgs,vds);else{const q=mosF(vgs-vds,-vds);r=[-q[0],-q[1],q[1]+q[2]]}
+  return[pol*r[0],r[1],r[2]]}
+function bjt(pol,m,vbe,vbc){
+  vbe*=pol;vbc*=pol;const Vt=.02585,ef=Math.exp(Math.min(vbe/Vt,60)),er=Math.exp(Math.min(vbc/Vt,60)),
+  IF=m.Is*(ef-1),IR=m.Is*(er-1),gF=m.Is*ef/Vt+1e-12,gR=m.Is*er/Vt+1e-12,q=Math.max(.2,1-vbc/m.va);
+  return[pol*((IF-IR)*q-IR/m.br),pol*(IF/m.bf+IR/m.br),gF*q,-gR*q-(IF-IR)/m.va-gR/m.br,gF/m.bf,gR/m.br]}
+function gauss(A,b,n){
+  for(let c=0;c<n;c++){
+    let p=c,mx=Math.abs(A[c][c]);
+    for(let r=c+1;r<n;r++){const v=Math.abs(A[r][c]);if(v>mx){mx=v;p=r}}
+    if(mx<1e-30)continue;
+    if(p!==c){[A[p],A[c]]=[A[c],A[p]];[b[p],b[c]]=[b[c],b[p]]}
+    const d=A[c][c];
+    for(let r=c+1;r<n;r++){const f=A[r][c]/d;if(!f)continue;const Ar=A[r],Ac=A[c];for(let k=c;k<n;k++)Ar[k]-=f*Ac[k];b[r]-=f*b[c]}}
+  const x=new Array(n).fill(0);
+  for(let r=n-1;r>=0;r--){let s=b[r];for(let k=r+1;k<n;k++)s-=A[r][k]*x[k];x[r]=Math.abs(A[r][r])<1e-30?0:s/A[r][r]}
+  return x}
+function makeP(){
+  const par=new Map();for(const id of T.keys())par.set(id,id);
+  const f=a=>{while(par.get(a)!==a){par.set(a,par.get(par.get(a)));a=par.get(a)}return a};
+  const u=(a,b)=>{a=f(a);b=f(b);if(a!==b)par.set(a,b)};
+  ['PA','PB','G'].forEach(n=>{for(let k=1;k<8;k++)u(n+'0',n+k)});
+  u('AG','BG');u('AG','FGG');
+  wires.forEach(w=>u(w.a,w.b));
+  const gnd=f('AG'),live=new Set(),idx=new Map();
+  wires.forEach(w=>{live.add(f(w.a));live.add(f(w.b))});
+  let n=0;live.forEach(r=>{if(r!==gnd)idx.set(r,n++)});
+  return{n,ni:id=>{const r=f(id);return r===gnd?-1:(idx.has(r)?idx.get(r):-2)}}}
+const ok2=(a,b)=>a>-2&&b>-2;
+function build(P,ohmLike){
+  const ni=P.ni,lin=[],dios=[],srcs=[],act=[],caps=[],fets=[],bjts=[],V0=(x,j)=>j>=0?x[j]:0;
+  COMPS.forEach(c=>{
+    if(c.type==='R'){const a=ni(c.a),b=ni(c.b),g=1/c.R;if(ok2(a,b)){lin.push([a,b,g]);act.push({c,f:x=>{const v=V0(x,a)-V0(x,b);return[v,v*g]}})}}
+    else if(c.type==='SW'){const a=ni(c.a),b=ni(c.b);if(c.closed&&ok2(a,b)){lin.push([a,b,100]);act.push({c,f:x=>{const v=V0(x,a)-V0(x,b);return[v,v*100]}})}}
+    else if(c.type==='POT'){const a=ni(c.a),w=ni(c.w),b=ni(c.b),g1=1/Math.max(1,c.R*c.t),g2=1/Math.max(1,c.R*(1-c.t));
+      if(w>-2){if(a>-2)lin.push([a,w,g1]);if(b>-2)lin.push([w,b,g2]);
+        if(a>-2||b>-2)act.push({c,f:x=>[V0(x,a)-V0(x,b),a>-2?(V0(x,a)-V0(x,w))*g1:(V0(x,w)-V0(x,b))*g2]})}
+      else if(ok2(a,b)){lin.push([a,b,1/c.R]);act.push({c,f:x=>{const v=V0(x,a)-V0(x,b);return[v,v/c.R]}})}}
+    else if(c.type==='C'){const a=ni(c.a),b=ni(c.b);if(ok2(a,b)){const cp={c,a,b,C:c.C,v:c.v,pv:c.v,G:0};caps.push(cp);
+      act.push({c,f:x=>{const v=V0(x,a)-V0(x,b);return[v,cp.G*(v-cp.pv)]}})}}
+    else if(c.type==='MOS'){const d=ni(c.d),s=ni(c.s);let g=ni(c.g);if(g===-2)g=-1;
+      if(ok2(d,s)){fets.push({d,g,s,pol:c.pol,vgs:0,vds:0});
+        const a=c.pol>0?s:d,k=c.pol>0?d:s;dios.push({a,b:k,m:SI,vd:0});
+        act.push({c,f:x=>{const vgs=V0(x,g)-V0(x,s),vds=V0(x,d)-V0(x,s);return[vds,mos(c.pol,vgs,vds)[0],vgs]}})}}
+    else if(c.type==='BJT'){const b=ni(c.b),cc=ni(c.c),e=ni(c.e);
+      if(b>-2&&cc>-2&&e>-2){bjts.push({b,c:cc,e,pol:c.pol,m:c.m,vbe:0,vbc:0});
+        act.push({c,f:x=>{const vb=V0(x,b),ve=V0(x,e),vc=V0(x,cc),r=bjt(c.pol,c.m,vb-ve,vb-vc);return[vc-ve,r[0],vb-ve,r[1]]}})}
+      else if(b>-2&&e>-2)dios.push({a:c.pol>0?b:e,b:c.pol>0?e:b,m:{Is:c.m.Is,n:1},vd:0})}
+    else{const a=ni(c.a),k=ni(c.k);if(ok2(a,k)){dios.push({a,b:k,m:c.m,vd:0});act.push({c,f:x=>{const v=V0(x,a)-V0(x,k);return[v,dio(c.m,v)[0]]}})}}});
+  if(!ohmLike){
+    ['A','B'].forEach(k=>{const s=SUP[k];if(!s.on)return;const p=ni(k+'+'),m=ni(k+'-');if(ok2(p,m))srcs.push({k,p,m,G:20,fn:()=>s.v,ilim:s.ilim,cc:false})});
+    const p=ni('FG');if(p>-2)srcs.push({k:'FG',p,m:-1,G:.02,fn:t=>FG.amp*wave(FG.w,FG.f*t),ac:true,f:FG.f});
+    const t1=ni('T1'),t2=ni('T2');if(AC12.on&&ok2(t1,t2))srcs.push({k:'T',p:t1,m:t2,G:.5,fn:t=>AC12.amp*Math.sin(2*Math.PI*AC12.f*t),ac:true,f:AC12.f})}
+  return{lin,dios,srcs,act,caps,fets,bjts,inj:null}}
+const loadCaps=E=>E.caps.forEach(cp=>{cp.v=cp.c.v;cp.pv=cp.v});
+function step(P,E,t,dt){
+  const n=P.n;let x=[],conv=false;
+  const V=j=>j>=0?x[j]:0,cl=(v,m)=>Math.max(-m,Math.min(m,v));
+  for(const cp of E.caps)cp.G=dt>0?cp.C/dt:1e3;
+  for(let rep=0;rep<4;rep++){
+    conv=false;
+    for(let it=0;it<200;it++){
+      const A=Array.from({length:n},()=>new Array(n).fill(0)),B=new Array(n).fill(0);
+      const G=(a,b,g)=>{if(a>=0)A[a][a]+=g;if(b>=0)A[b][b]+=g;if(a>=0&&b>=0){A[a][b]-=g;A[b][a]-=g}};
+      const I=(a,b,i)=>{if(a>=0)B[a]-=i;if(b>=0)B[b]+=i};
+      for(let k=0;k<n;k++)A[k][k]+=1e-9;
+      E.lin.forEach(e=>G(e[0],e[1],e[2]));
+      for(const j of E.inj)I(j[0],j[1],j[2]);
+      for(const cp of E.caps){G(cp.a,cp.b,cp.G);I(cp.a,cp.b,-cp.G*cp.v)}
+      for(const s of E.srcs){if(s.cc)I(s.m,s.p,s.ilim);else{G(s.p,s.m,s.G);I(s.m,s.p,s.fn(t)*s.G)}}
+      for(const d of E.dios){const[i,g]=dio(d.m,d.vd);G(d.a,d.b,g);I(d.a,d.b,i-g*d.vd)}
+      for(const f of E.fets){const[id,gm,gds]=mos(f.pol,f.vgs,f.vds),ie=id-gm*f.vgs-gds*f.vds;
+        G(f.d,f.s,gds);
+        if(f.d>=0){if(f.g>=0)A[f.d][f.g]+=gm;if(f.s>=0)A[f.d][f.s]-=gm;B[f.d]-=ie}
+        if(f.s>=0){if(f.g>=0)A[f.s][f.g]-=gm;A[f.s][f.s]+=gm;B[f.s]+=ie}}
+      for(const q of E.bjts){const[ic,ib,a,b,c,d]=bjt(q.pol,q.m,q.vbe,q.vbc);
+        for(const[k,i0,gbe,gbc]of [[q.c,ic,a,b],[q.b,ib,c,d],[q.e,-ic-ib,-a-c,-b-d]]){if(k<0)continue;
+          if(q.b>=0)A[k][q.b]+=gbe+gbc;if(q.e>=0)A[k][q.e]-=gbe;if(q.c>=0)A[k][q.c]-=gbc;
+          B[k]+=gbe*q.vbe+gbc*q.vbc-i0}}
+      x=gauss(A,B,n);
+      let err=0;
+      for(const d of E.dios){const vn=V(d.a)-V(d.b);err=Math.max(err,Math.abs(vn-d.vd));d.vd+=cl(vn-d.vd,.2)}
+      for(const f of E.fets){const vg=V(f.g)-V(f.s),vd=V(f.d)-V(f.s);err=Math.max(err,Math.abs(vg-f.vgs),Math.abs(vd-f.vds));f.vgs+=cl(vg-f.vgs,.5);f.vds+=cl(vd-f.vds,1)}
+      for(const q of E.bjts){const n1=V(q.b)-V(q.e),n2=V(q.b)-V(q.c);err=Math.max(err,Math.abs(n1-q.vbe),Math.abs(n2-q.vbc));q.vbe+=cl(n1-q.vbe,.1);q.vbc+=cl(n2-q.vbc,.1)}
+      if(err<1e-6){conv=true;break}}
+    let ch=false;
+    for(const s of E.srcs){if(s.ilim==null)continue;const vt=V(s.p)-V(s.m),vs=s.fn(t);
+      if(!s.cc){if((vs-vt)*s.G>s.ilim+1e-6){s.cc=true;ch=true}}else if(vt>vs+1e-6){s.cc=false;ch=true}}
+    if(!ch)break}
+  for(const cp of E.caps){cp.pv=cp.v;if(dt>0)cp.v=V(cp.a)-V(cp.b)}
+  return{x,V,conv}}
+const stat=a=>{let s=0,q=0;for(const v of a){s+=v;q+=v*v}const n=a.length||1,mean=s/n;return{mean,rms:Math.sqrt(Math.max(0,q/n)),ac:Math.sqrt(Math.max(0,q/n-mean*mean))}};
+function measure(arr){
+  let mn=Infinity,mx=-Infinity;for(const v of arr){if(v<mn)mn=v;if(v>mx)mx=v}
+  const vpp=mx-mn;let fr=null;
+  if(arr.length>10&&vpp>0.02){const mid=(mn+mx)/2,c=[];
+    for(let i=1;i<arr.length;i++)if(arr[i-1]<mid&&arr[i]>=mid)c.push(i-1+(mid-arr[i-1])/(arr[i]-arr[i-1]));
+    if(c.length>=2)fr=(c.length-1)/((c[c.length-1]-c[0])*10*TB[SC.t]/(arr.length-1))}
+  return{vpp,f:fr}}
+function formatDisp(t,p,x,force){
+  if(t==='off')return{off:1,d:[' ',' ',' ',' '],dp:-1,unit:'',ann:''};
+  if(t==='ncv')return{d:[' ','E','F',' '],dp:-1,unit:'',ann:''};
+  const cont=t==='cont',sc=cont?1:p.sc,dec=cont?1:p.dec,max=cont?1999:(p.max||1999),unit=cont?'Ω':p.u;
+  const counts=Math.round(Math.abs(x)*sc*Math.pow(10,dec)),ol=force||!isFinite(x)||counts>max;
+  let d;
+  if(ol)d=['1',' ',' ',' '];
+  else{const s=String(counts).padStart(4,'0');d=[s[0]==='1'?'1':' '];
+    for(let i=1;i<4;i++)d.push(i<3-dec&&/^0*$/.test(s.slice(0,i+1))?' ':s[i])}
+  return{d,dp:dec?3-dec:-1,unit,neg:!ol&&x<0&&counts>0,ol,beep:cont&&!ol&&x<30,dio:t==='dio',ann:(t==='dcv'||t==='dca')?'DC':(t==='acv'||t==='aca')?'AC':''}}
+function solveCircuit(adv=0){
+  const P=makeP(),ni=P.ni;
+  const mt=MT.map(M=>{const d=DM[M.k],p=POS[d.pos];let t=p.t;if(t==='dio'&&d.sel)t='cont';
+    const mV=ni(M.jV),m10=ni(M.j10),mC=ni(M.jC),jI=p.j10?m10:mV,cur=t==='dca'||t==='aca';
+    return{...M,d,p,t,mV,jI,mC,cur,qm:[],peak:0,ohm:(t==='ohm'||t==='dio'||t==='cont')&&ok2(mV,mC)}});
+  const ap=ni('AVP'),acn=ni('AVC'),avp=AVP[AV.pos],avOn=INS.av.open&&avp.t!=='off'&&ok2(ap,acn),avOhm=avOn&&avp.t==='ohm';
+  const ohmLike=mt.some(m=>m.ohm)||avOhm,E=build(P,ohmLike);E.inj=[];
+  let avG=0;
+  if(avOn){avG=avp.t==='dcv'?IM/avp.r:avp.t==='acv'?IM/(.45*avp.r):avp.t==='dca'?avp.r/(RM*IM):1/avp.Rc;
+    E.lin.push([ap,acn,avG]);if(avOhm)E.inj.push([ap,acn,1.5/avp.Rc])}
+  const avq=[];
+  const c1=ni('SC1'),c2=ni('SC2'),sg=ni('SCG');
+  mt.forEach(m=>{
+    if((m.t==='dcv'||m.t==='acv')&&ok2(m.mV,m.mC))E.lin.push([m.mV,m.mC,1e-7]);
+    if(m.cur&&ok2(m.jI,m.mC))E.lin.push([m.jI,m.mC,m.p.G||1]);
+    if(m.ohm)E.inj.push([m.mC,m.mV,1e-3])});
+  const acs=E.srcs.filter(s=>s.ac),acOn=acs.length>0,mem=E.caps.length>0;
+  const fmax=acOn?Math.max(...acs.map(s=>s.f)):0,fmin=acOn?Math.min(...acs.map(s=>s.f)):0;
+  let moving=true;
+  if(mem&&adv>0){
+    const dcap=Math.min(1e-3,fmax?1/(48*fmax):1e-3);let nst=Math.ceil(adv/dcap),dt;
+    if(nst>80){nst=80;dt=dcap}else dt=adv/nst;
+    loadCaps(E);for(let k=0;k<nst;k++){step(P,E,tSim,dt);tSim+=dt}
+    let mx=0;E.caps.forEach(cp=>{mx=Math.max(mx,Math.abs(cp.v-cp.c.v));cp.c.v=cp.v});moving=mx>1e-4}
+  let Nm=1,Tw=0;
+  if(acOn){Tw=1/fmin;Nm=Math.min(800,Math.max(128,Math.ceil(32*fmax/fmin)))}
+  const na=E.act.length,acc=E.act.map(()=>({v:[],i:[],g:[],h:[],p:0})),supAcc={A:{v:[],i:[]},B:{v:[],i:[]}};
+  let conv=true;
+  loadCaps(E);
+  for(let k=0;k<Nm;k++){
+    const t=tSim+(Nm>1?k/Nm*Tw:0),{x,V,conv:cv}=step(P,E,t,Nm>1?Tw/Nm:0);conv=conv&&cv;
+    for(let j=0;j<na;j++){const r=E.act[j].f(x);acc[j].v.push(r[0]);acc[j].i.push(r[1]);if(r[2]!==undefined)acc[j].g.push(r[2]);if(r[3]!==undefined)acc[j].h.push(r[3]);acc[j].p+=r[0]*r[1]/Nm}
+    for(const s of E.srcs)if(s.ilim!=null){const vt=V(s.p)-V(s.m),i=s.cc?s.ilim:(s.fn(t)-vt)*s.G;supAcc[s.k].v.push(vt);supAcc[s.k].i.push(i)}
+    for(const m of mt){const a=m.cur?m.jI:m.mV,vm=V(a)-V(m.mC),q=m.cur?vm*(m.p.G||1):vm;
+      m.qm.push(ok2(a,m.mC)?q:0);m.peak=Math.max(m.peak,Math.abs(q))}
+    if(avOn){const vm=V(ap)-V(acn);avq.push(avp.t==='dcv'?vm/avp.r:avp.t==='dca'?vm/(RM*IM):avp.t==='acv'?Math.max(0,vm*avG)/IM:1+vm/1.5)}}
+  const cur={};
+  E.act.forEach((e,j)=>{const sv=stat(acc[j].v),si=stat(acc[j].i);
+    cur[e.c.id]={v:acOn?sv.rms:sv.mean,i:acOn?si.rms:si.mean,p:Math.abs(acc[j].p),act:true,vgs:acc[j].g.length?stat(acc[j].g).mean:0,ib:acc[j].h.length?stat(acc[j].h).mean:0}});
+  COMPS.forEach(c=>{if(!cur[c.id])cur[c.id]={v:0,i:0,p:0,act:false,vgs:0}});
+  const sup={};
+  ['A','B'].forEach(k=>{const S=SUP[k],sa=supAcc[k],on=sa.v.length>0;
+    sup[k]={on:S.on,v:on?stat(sa.v).mean:0,i:on?stat(sa.i).mean:0,mode:!S.on?'off':on&&E.srcs.find(s=>s.k===k).cc?'cc':'cv'}});
+  const meters={};let warn='';
+  mt.forEach(m=>{const qs=stat(m.qm),t=m.t;let x=0,force=false;
+    if(t==='dcv'||t==='dca')x=qs.mean;else if(t==='acv'||t==='aca')x=qs.ac;
+    else if(t==='ohm')x=m.ohm?qs.mean/1e-3:Infinity;else if(t==='cont')x=m.ohm?qs.mean/1e-3:Infinity;else if(t==='dio')x=m.ohm?qs.mean:Infinity;
+    if(m.cur&&!m.p.j10&&m.peak>0.2){force=true;warn='فيوز مقبس mA يتحمل 200mA فقط، استخدم النطاق 10A وضع الطرف في مقبس 10A'}
+    if((t==='dcv'||t==='acv')&&m.peak>600)force=true;
+    meters[m.k]=formatDisp(t,m.p,x,force);meters[m.k].raw=x});
+  let avf=0;
+  if(avOn){avf=stat(avq).mean;if(avOhm)avf*=.8+.4*AV.z;
+    if(Math.abs(avf)>3)warn=warn||'حمل زائد على الأفومتر — اختر مدىً أكبر'}
+  const W=10*TB[SC.t],N=400;let s1,s2;
+  if(!(acOn||mem)){const{V}=step(P,E,tSim,0),g0=V(sg);s1=[V(c1)-g0];s2=[V(c2)-g0]}
+  else{
+    const span=acOn?3*N:2*N,dt=W/N,a1=[],a2=[];loadCaps(E);
+    for(let k=0;k<span;k++){const{V}=step(P,E,tSim+k*dt,dt),g0=V(sg);a1.push(V(c1)-g0);a2.push(V(c2)-g0)}
+    let base=0;
+    if(acOn){base=N;const ref=(SC.on1||!SC.on2)?a1:a2;let mn=Infinity,mx=-Infinity;for(let k=N;k<2*N;k++){const v=ref[k];if(v<mn)mn=v;if(v>mx)mx=v}
+      if(mx-mn>0.02){const mid=(mn+mx)/2;for(let k=N+1;k<2*N;k++)if(ref[k-1]<mid&&ref[k]>=mid){base=k;break}}}
+    const st0=Math.max(0,Math.min(span-N,base-Math.round(SC.px*N/10)));
+    s1=a1.slice(st0,st0+N);s2=a2.slice(st0,st0+N)}
+  const sc={s1,s2,m1:s1.length>10?measure(s1):{vpp:0,f:null},m2:s2.length>10?measure(s2):{vpp:0,f:null}};
+  RES={avo:{f:avf,on:avOn,p:avp},cur,sup,meters,warn,sc,ok:conv,ac:acOn,mem,moving,srcs:E.srcs.map(s=>s.k)}}
+/* ---------- UI, wires, knobs ---------- */
+const svg=$('#lab');
+svg.innerHTML=bodySvg+'<defs><mask id="wm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="8000"><rect width="1600" height="8000" fill="#fff"/><g id="wmk" fill="#000"></g></mask></defs><g id="insl"></g><g id="wires" mask="url(#wm)"></g>'+jacksSvg+'<g id="plugs" pointer-events="none"></g><path id="prev" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 6" pointer-events="none" opacity="0"/>';
+svg.querySelectorAll('.ins').forEach(g=>$('#insl').appendChild(g));
+const COLORS=['#e53935','#222222','#fdd835','#43a047','#1e88e5','#f5f5f5','#fb8c00','#8e63d6','#26c6da','#ec6ca8'];
+const NAMES=['أحمر','أسود','أصفر','أخضر','أزرق','أبيض','برتقالي','بنفسجي','سماوي','وردي'];
+let curColor=COLORS[3],straight=false,pend=null,pendDown=null,wid=1,hist=[],redo=[],hov=null,sched=false;
+$('#sws').innerHTML=COLORS.map((c,i)=>`<button class="sw${c===curColor?' sel':''}" data-c="${c}" style="background:${c}" aria-label="${NAMES[i]}"></button>`).join('');
+$('#sws').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;curColor=b.dataset.c;document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('sel',s===b))};
+const snap=()=>JSON.stringify(wires);
+const schedule=()=>{if(!sched){sched=true;requestAnimationFrame(()=>{sched=false;update()})}};
+function commit(fn){hist.push(snap());if(hist.length>100)hist.shift();redo=[];fn();update()}
+const jcol=(a,b,c)=>(a==='MV'||b==='MV'||a==='M10A'||b==='M10A'||a==='M2P'||b==='M2P'||a==='M3V'||b==='M3V'||a==='M3A'||b==='M3A')?'#d22':(a==='MCOM'||b==='MCOM'||a==='M2N'||b==='M2N'||a==='M3C'||b==='M3C')?'#111':c;
+function addWire(a,b){
+  if(a===b||wires.some(w=>(w.a===a&&w.b===b)||(w.a===b&&w.b===a)))return;
+  commit(()=>wires.push({id:wid++,a,b,color:jcol(a,b,curColor)}))}
+$('#undo').onclick=()=>{if(!hist.length)return;redo.push(snap());wires=JSON.parse(hist.pop());update()};
+$('#redo').onclick=()=>{if(!redo.length)return;hist.push(snap());wires=JSON.parse(redo.pop());update()};
+$('#clear').onclick=()=>{if(wires.length)commit(()=>wires=[])};
+$('#straight').onclick=e=>{straight=!straight;e.currentTarget.classList.toggle('on',straight);paintWires()};
+function path(a,b){
+  const p=T.get(a),q=T.get(b);
+  if(straight)return`M${p.x} ${p.y}L${q.x} ${q.y}`;
+  const d=Math.hypot(q.x-p.x,q.y-p.y),sag=Math.min(160,24+d*.22);
+  return`M${p.x} ${p.y}Q${(p.x+q.x)/2} ${(p.y+q.y)/2+sag} ${q.x} ${q.y}`}
+function paintWires(){
+  $('#wires').innerHTML=wires.map(w=>{const d=path(w.a,w.b);
+    return`<g class="wire" data-w="${w.id}"><path d="${d}" fill="none" stroke="transparent" stroke-width="16"/><path d="${d}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="8.5" stroke-linecap="round"/><path class="wc" d="${d}" fill="none" stroke="${w.color}" stroke-width="5.5" stroke-linecap="round"/></g>`}).join('');
+  $('#plugs').innerHTML=wires.map(w=>[w.a,w.b].map(id=>{const t=T.get(id);return`<circle cx="${t.x}" cy="${t.y}" r="7" fill="${w.color}" stroke="#000" stroke-opacity=".5" stroke-width="2"/>`}).join('')).join('');
+  const used=new Set();wires.forEach(w=>{used.add(w.a);used.add(w.b)});
+  svg.querySelectorAll('.jack').forEach(j=>j.classList.toggle('used',used.has(j.dataset.j)))}
+function svgPt(e){const m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m)}
+const pot=id=>COMPS.find(c=>c.id===id),WAVES=['sine','square','triangle'];
+function previewOff(){if(pend===null)$('#prev').setAttribute('opacity','0')}
+function pendPaint(){svg.querySelectorAll('.jack').forEach(j=>j.classList.toggle('pend',pend!==null&&j.dataset.j===pend));$('#msg').textContent=pend!==null?'تم اختيار نقطة البداية: اضغط النقطة الثانية لإتمام التوصيل (أو اضغط النقطة نفسها/Esc للإلغاء)':''}
+svg.addEventListener('pointerdown',e=>{
+  const j=e.target.closest('[data-j]');
+  if(j){const id=j.dataset.j;
+    if(pend===null){pend=id;pendDown={x:e.clientX,y:e.clientY}}
+    else{if(pend!==id)addWire(pend,id);pend=null}
+    previewOff();pendPaint();return}
+  const dr=e.target.closest('[data-drag]');if(dr){startDrag(e,dr.dataset.drag);return}
+  const cl=e.target.closest('[data-close]');if(cl){setIns(cl.dataset.close,false);return}
+  const w=e.target.closest('[data-w]');if(w){const id=+w.dataset.w;commit(()=>wires=wires.filter(x=>x.id!==id));return}
+  const k=e.target.closest('[data-knob]');if(k){startKnob(e,k);return}
+  const hb=e.target.closest('[data-hold]');if(hb){holdPress(hb.dataset.hold);return}
+  const dl=e.target.closest('[data-dial]');if(dl){startDial(e,dl.dataset.dial);return}
+  const av=e.target.closest('[data-avp]');if(av){setAv(+av.dataset.avp);return}
+  const ad=e.target.closest('[data-adial]');if(ad){startAdial(e);return}
+  const d=e.target.closest('[data-sw],[data-pw],[data-pos],[data-bl],[data-wave],[data-ac12],[data-sc],[data-rx],[data-rl]');
+  if(!d)return;const ds=d.dataset;
+  if(ds.sw){const c=pot(ds.sw);c.closed=!c.closed}
+  else if(ds.pw)SUP[ds.pw].on=!SUP[ds.pw].on;
+  else if(ds.pos){const[k,i]=ds.pos.split(':');return setPos(k,+i)}
+  else if(ds.bl)DM[ds.bl].bl=!DM[ds.bl].bl;
+  else if(ds.wave)FG.w=WAVES[(WAVES.indexOf(FG.w)+1)%3];
+  else if(ds.ac12)AC12.on=!AC12.on;
+  else if(ds.sc)SC['on'+ds.sc]=!SC['on'+ds.sc];
+  else if(ds.rl){const c=pot('RL'),L=[200,1000,2200,10000];c.R=L[(L.indexOf(c.R)+1)%4]}
+  else if(ds.rx){if(RX.show)pot('RX').R=rollRx();RX.show=!RX.show}
+  update()});
+svg.addEventListener('pointermove',e=>{
+  if(pend===null)return;const q=svgPt(e),p=T.get(pend),pr=$('#prev');
+  pr.setAttribute('d',`M${p.x} ${p.y}L${q.x} ${q.y}`);pr.setAttribute('opacity','1')});
+svg.addEventListener('pointerup',e=>{
+  if(pend===null||!pendDown)return;
+  if(Math.hypot(e.clientX-pendDown.x,e.clientY-pendDown.y)<8){pendDown=null;return}
+  const el=document.elementFromPoint(e.clientX,e.clientY),j=el&&el.closest&&el.closest('[data-j]');
+  if(j&&j.dataset.j!==pend)addWire(pend,j.dataset.j);
+  pend=null;previewOff();pendPaint()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){pend=null;previewOff();pendPaint()}});
+svg.addEventListener('pointerover',e=>{const c=e.target.closest('[data-comp]');if(c){hov=c.dataset.comp;paintHover()}});
+
+/* knobs: t in 0..1 */
+const K={
+ VA:{g:()=>SUP.A.v/15,s:t=>SUP.A.v=Math.round(t*150)/10},VB:{g:()=>SUP.B.v/15,s:t=>SUP.B.v=Math.round(t*150)/10},
+ IA:{g:()=>SUP.A.ilim/2,s:t=>SUP.A.ilim=Math.max(.05,Math.round(t*40)/20)},IB:{g:()=>SUP.B.ilim/2,s:t=>SUP.B.ilim=Math.max(.05,Math.round(t*40)/20)},
+ VR3:{g:()=>pot('VR3').t,s:t=>pot('VR3').t=Math.max(.01,Math.min(.99,t))},
+ VR1:{g:()=>pot('VR1').t,s:t=>pot('VR1').t=Math.max(.01,Math.min(.99,t))},VR2:{g:()=>pot('VR2').t,s:t=>pot('VR2').t=Math.max(.01,Math.min(.99,t))},
+ FGF:{g:()=>(Math.log10(FG.f)-1)/3,s:t=>FG.f=Math.round(10**(1+3*t))},FGA:{g:()=>FG.amp/10,s:t=>FG.amp=Math.round(t*100)/10},
+ OX:{g:()=>SC.px/10+.5,s:t=>SC.px=Math.round((t-.5)*100)/10},P1:{g:()=>SC.p1/8+.5,s:t=>SC.p1=Math.round((t-.5)*80)/10},P2:{g:()=>SC.p2/8+.5,s:t=>SC.p2=Math.round((t-.5)*80)/10},
+ AZ:{g:()=>AV.z,s:t=>AV.z=Math.round(t*100)/100},
+ OT:{g:()=>SC.t/8,s:t=>SC.t=Math.round(t*8),st:1/8},O1:{g:()=>SC.v1/6,s:t=>SC.v1=Math.round(t*6),st:1/6},O2:{g:()=>SC.v2/6,s:t=>SC.v2=Math.round(t*6),st:1/6}};
+const clamp01=t=>Math.max(0,Math.min(1,t));
+function startKnob(e,k){
+  e.preventDefault();const id=k.dataset.knob,r=k.querySelector('circle').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const mv=ev=>{const a=Math.atan2(ev.clientX-cx,-(ev.clientY-cy))*180/Math.PI;K[id].s(clamp01((a+135)/270));schedule()};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);mv(e)}
+svg.addEventListener('wheel',e=>{const k=e.target.closest('[data-knob]');if(!k)return;e.preventDefault();
+  const o=K[k.dataset.knob];o.s(clamp01(o.g()+(e.deltaY<0?1:-1)*(o.st||.02)));schedule()},{passive:false});
+
+/* ---------- instrument pop-ups ---------- */
+const INAMES={mm:['ملتيميتر','UT33D+'],sc:['أوسيلسكوب','2 CH'],am:['أميتر','UT33D+'],m3:['ملتيميتر ثانٍ','UT33D+'],av:['أفومتر','AVO analog · Rm 2k · Im 50µA']};
+const SCR={mm:[0,0,400,235],m3:[0,0,400,235],am:[0,0,400,235],sc:[28,40,470,440],av:[0,0,460,285]};
+function updMask(){$('#wmk').innerHTML=Object.keys(INS).filter(k=>INS[k].open).map(k=>{const o=INS[k],m=SCR[k];return `<rect x="${o.x+m[0]}" y="${o.y+m[1]}" width="${m[2]}" height="${m[3]}"/>`}).join('')}
+function fitView(){updMask();let H=1100;for(const k in INS)if(INS[k].open)H=Math.max(H,INS[k].y+INS[k].h+24);svg.setAttribute('viewBox',`0 0 1600 ${Math.ceil(H)}`)}
+function syncMenu(){document.querySelectorAll('#devList button').forEach(b=>b.querySelector('.chk').textContent=INS[b.dataset.ins].open?'✓':'')}
+const IORD=['sc','mm','am','m3','av'];
+function placeIns(){
+  const placed=Object.keys(INS).filter(k=>INS[k].open&&INS[k].moved).map(k=>INS[k]);
+  for(const k of IORD){const o=INS[k];if(!o.open||o.moved)continue;
+    const hit=(x,y)=>placed.some(q=>x<q.x+q.w+10&&x+o.w+10>q.x&&y<q.y+q.h+10&&y+o.h+10>q.y);
+    out:for(let y=1100;y<5000;y+=40)for(let x=20;x<=1600-o.w;x+=20)if(!hit(x,y)){o.x=x;o.y=y;break out}
+    moveIns(k);placed.push(o)}}
+function setIns(k,on){
+  const o=INS[k];if(o.open===on)return;o.open=on;if(on)placeIns();
+  const g=$('#ins-'+k),jk=svg.querySelectorAll(`[data-g="${k}"]`);
+  if(on){g.classList.remove('off','pop-out');void g.getBoundingClientRect();g.classList.add('pop-in');jk.forEach(j=>j.classList.remove('off'));$('#insl').appendChild(g)}
+  else{jk.forEach(j=>j.classList.add('off'));g.classList.remove('pop-in');g.classList.add('pop-out');setTimeout(()=>{if(!o.open)g.classList.add('off')},210);
+    const ids=new Set(o.jl.map(j=>j[0]));
+    if(wires.some(w=>ids.has(w.a)||ids.has(w.b))){commit(()=>wires=wires.filter(w=>!ids.has(w.a)&&!ids.has(w.b)));fitView();syncMenu();return}}
+  fitView();syncMenu();update()}
+function moveIns(k){
+  const o=INS[k];$('#ins-'+k).setAttribute('transform',`translate(${o.x} ${o.y})`);
+  o.jl.forEach(([id,lx,ly])=>{T.set(id,{x:o.x+lx,y:o.y+ly});svg.querySelector(`[data-j="${id}"]`).setAttribute('transform',`translate(${o.x+lx} ${o.y+ly})`)});
+  paintWires();fitView()}
+function startDrag(e,k){
+  e.preventDefault();const o=INS[k],p0=svgPt(e),x0=o.x,y0=o.y;o.moved=true;$('#insl').appendChild($('#ins-'+k));
+  const mv=ev=>{const p=svgPt(ev);o.x=Math.max(0,Math.min(1600-o.w,x0+p.x-p0.x));o.y=Math.max(1100,y0+p.y-p0.y);moveIns(k)};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)}
+$('#devList').innerHTML=Object.keys(INAMES).map(k=>`<button data-ins="${k}"><span class="chk"></span>${INAMES[k][0]}<small>${INAMES[k][1]}</small></button>`).join('');
+$('#devBtn').onclick=()=>{$('#devList').hidden=!$('#devList').hidden;$('#expList').hidden=true};
+$('#devList').onclick=e=>{const b=e.target.closest('button');if(!b)return;setIns(b.dataset.ins,!INS[b.dataset.ins].open)};
+
+/* ---------- AVO controls ---------- */
+function setAv(i){AV.pos=((i%AVP.length)+AVP.length)%AVP.length;update()}
+function startAdial(e){
+  e.preventDefault();const r=e.target.closest('[data-adial]').querySelector('circle').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const mv=ev=>{let a=Math.atan2(ev.clientX-cx,-(ev.clientY-cy))*180/Math.PI;if(a<0)a+=360;const i=Math.round(a/20)%AVP.length;if(i!==AV.pos)setAv(i)};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)}
+svg.addEventListener('wheel',e=>{if(!e.target.closest('[data-adial]'))return;e.preventDefault();setAv(AV.pos+(e.deltaY>0?1:-1))},{passive:false});
+/* ---------- UT33D+ controls ---------- */
+function setPos(k,i){const d=DM[k];d.pos=((i%POS.length)+POS.length)%POS.length;d.hold=false;d.held=null;d.sel=false;update()}
+function holdPress(k){
+  let fired=false;const tm=setTimeout(()=>{fired=true;const d=DM[k];d.sel=!d.sel;d.hold=false;d.held=null;update()},550);
+  const up=()=>{clearTimeout(tm);removeEventListener('pointerup',up);if(!fired){const d=DM[k];d.hold=!d.hold;d.held=d.hold?JSON.parse(JSON.stringify(RES.meters[k])):null;update()}};
+  addEventListener('pointerup',up)}
+function startDial(e,k){
+  e.preventDefault();const r=e.target.closest('[data-dial]').querySelector('circle').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const mv=ev=>{let a=Math.atan2(ev.clientX-cx,-(ev.clientY-cy))*180/Math.PI;if(a<0)a+=360;const i=Math.round(a/(360/POS.length))%POS.length;if(i!==DM[k].pos)setPos(k,i)};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)}
+svg.addEventListener('wheel',e=>{const dl=e.target.closest('[data-dial]');if(!dl)return;e.preventDefault();const k=dl.dataset.dial;setPos(k,DM[k].pos+(e.deltaY>0?1:-1))},{passive:false});
+
+svg.addEventListener('dblclick',e=>{const kn=e.target.closest('[data-knob]');if(!kn)return;const id=kn.dataset.knob;if(id==='OX')SC.px=0;else if(id==='P1')SC.p1=0;else if(id==='P2')SC.p2=0;else return;update()});
+/* ---------- paint ---------- */
+const fmtA=i=>Math.abs(i)<1?(i*1000).toFixed(Math.abs(i)<0.01?3:2)+' mA':i.toFixed(3)+' A';
+const fmtF=f=>f>=1000?(f/1000).toFixed(2)+' kHz':f.toFixed(1)+' Hz';
+const fmtT=t=>t>=1?t+' s':(t*1000)+' ms';
+function wIcon(w){const p=[];for(let k=0;k<=60;k++){const x=370+k*.8,v=wave(w,k/60*1.5);p.push(`${x},${279-v*10}`)}return p.join(' ')}
+function paintHover(){
+  const c=COMPS.find(x=>x.id===hov),r=RES&&RES.cur[hov],el=$('#hv');
+  if(!c||!r){el.innerHTML='';return}
+  const unk=c.rx&&!RX.show,ac=RES.ac&&r.act;
+  let l=[c.id+(c.type==='POT'||c.type==='R'?'  '+(unk?'غير معروفة':fmtR(c.R)):c.sub?'  '+c.sub:c.uF?'  '+c.uF+'µF':'')];
+  if(c.type==='SW')l=[c.id+'  '+(c.closed?'CLOSED':'OPEN')];
+  if(c.type==='POT')l[0]+='   wiper '+Math.round(c.t*100)+'%';
+  l.push((c.type==='MOS'?'Vds = ':c.type==='BJT'?'Vce = ':ac?'Vrms = ':'V = ')+r.v.toFixed(3)+' V',(ac?'Irms = ':'I = ')+fmtA(r.i),'P = '+(r.p*1000).toFixed(1)+' mW');
+  if(c.type==='MOS')l.push('Vgs = '+r.vgs.toFixed(2)+' V  '+(Math.abs(r.vgs)<3?'OFF':Math.abs(r.v)<Math.abs(r.vgs)-3?'TRIODE':'SATURATION'));
+  if(c.type==='BJT'){const s=c.pol;l.push('Vbe = '+r.vgs.toFixed(3)+' V','Ib = '+(r.ib*1e6).toFixed(1)+' µA',Math.abs(r.ib)>2e-8?'β = '+(r.i/r.ib).toFixed(0):'β = --',s*r.vgs<.5?'CUTOFF':s*r.v<.25?'SATURATION':'ACTIVE')}
+  if(c.type==='C')l.push('stored: '+c.v.toFixed(3)+' V');
+  if(c.type==='D'&&!ac){l.push('state: '+(r.v>0.3&&r.i>1e-5?'CONDUCTING':(c.m.Bv&&r.i<-1e-4?'BREAKDOWN':'BLOCKING')))}
+  el.innerHTML=l.map((s,i)=>`<tspan x="18" dy="${i?22:0}">${s}</tspan>`).join('')}
+function trace(arr,vd,on,pos){
+  if(!on)return'';const N=arr.length,y=v=>Math.max(40,Math.min(430,236-(v/vd+pos)*44));
+  return N===1?`40,${y(arr[0])} 480,${y(arr[0])}`:arr.map((v,k)=>`${(40+k/(N-1)*440).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}
+const dispText=x=>x.ncv||(x.d[1]==='E'&&x.d[2]==='F')?'EF':x.off?'OFF':(x.neg?'-':'')+x.d.map((c,i)=>c+(x.dp===i?'.':'')).join('').trim()+' '+x.unit;
+const mtxt=k=>{if(!INS[k].open)return'closed';const d=DM[k];return dispText(d.hold&&d.held?d.held:RES.meters[k])};
+const SG={};
+function sgs(k){if(!SG[k])SG[k]=[0,1,2,3].map(i=>{const o={};for(const c of 'abcdefg')o[c]=document.getElementById(`sg-${k}-${i}-${c}`);return o});return SG[k]}
+function paintMeter(k){
+  const d=DM[k],disp=d.hold&&d.held?d.held:RES.meters[k],off=!!disp.off,seg=sgs(k),op=(id,v)=>document.getElementById(id).setAttribute('opacity',v);
+  document.getElementById('lcdg-'+k).setAttribute('fill',d.bl?'#d4f2b4':'#b9c3b0');
+  for(let i=0;i<4;i++){const on=SEGC[disp.d[i]||' ']||'';for(const c of 'abcdefg')seg[i][c].setAttribute('opacity',on.includes(c)?1:.07)}
+  for(let i=0;i<3;i++)op(`dp-${k}-${i}`,disp.dp===i?1:.07);
+  op('neg-'+k,disp.neg?1:.07);op('apo-'+k,off?.07:1);op('hd-'+k,d.hold?1:.07);op('bp-'+k,disp.beep?1:.07);op('dg-'+k,disp.dio?1:0);
+  document.getElementById('ann-'+k).textContent=off?'':disp.ann;document.getElementById('un-'+k).textContent=off?'':disp.unit;
+  document.getElementById('dial-'+k).setAttribute('transform',`translate(200 404) rotate(${d.pos*360/POS.length})`);
+  POS.forEach((p,i)=>{const e=document.getElementById(`pl-${k}-${i}`),c=i===d.pos?'#ffb347':'';e.style.fill=c;if(e.tagName==='g')e.style.stroke=c})}
+function avRead(){
+  const a=RES.avo,p=a.p;if(!INS.av.open)return'closed';if(p.t==='off')return'OFF';if(!a.on)return p.lab+' · غير موصول';
+  if(p.t==='ohm'){const f=a.f;return f<.004?'∞ Ω':fmtR(p.mult*30*(1/f-1))}
+  const v=a.f*p.sc*p.m,u=p.u;return (Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+' '+u}
+function paintAvo(){
+  const a=RES.avo,p=a.p,f=a.on?Math.max(-.1,Math.min(1.12,a.f)):0;
+  $('#av-needle').style.transform=`rotate(${-45+90*f}deg)`;
+  const act=p.t==='ohm'?'ohm':p.t==='off'?'':String(p.sc);
+  ['ohm','250','50','10'].forEach(k=>$('#avs-'+k).setAttribute('opacity',k===act?1:.3));
+  $('#av-sel').setAttribute('transform',`translate(230 400) rotate(${AV.pos*20})`);
+  AVP.forEach((q,i)=>{const e=$('#avl-'+i);e.style.fill=i===AV.pos?'#ffb347':''})}
+function paint(){
+  const R=RES;if(wDirty){paintWires();wDirty=false}
+  for(const k of ['A','B']){const s=R.sup[k];
+    $('#dv-'+k).textContent=s.v.toFixed(1);$('#da-'+k).textContent=s.i.toFixed(2);
+    $('#cv-'+k).setAttribute('fill',s.mode==='cv'?'#ff9f1a':'#444');$('#cc-'+k).setAttribute('fill',s.mode==='cc'?'#ff3b30':'#444');
+    $('#pw-'+k).setAttribute('fill',SUP[k].on?'#e0262a':'#6b6b6b')}
+  svg.querySelectorAll('[id^="kn-"]').forEach(l=>{const o=K[l.id.slice(3)];l.setAttribute('transform',`rotate(${-135+o.g()*270} ${l.getAttribute('x1')} ${l.getAttribute('y1')})`)});
+  const kv=(id,s)=>{$('#kv-'+id).textContent=s};
+  kv('FGF',fmtF(FG.f));kv('FGA',FG.amp.toFixed(1)+' Vp');kv('OT',fmtT(TB[SC.t])+'/div');kv('O1',VD[SC.v1]+' V/div');kv('O2',VD[SC.v2]+' V/div');const sg=v=>(v>0?'+':'')+v.toFixed(1)+' div';kv('OX',sg(SC.px));kv('P1',sg(SC.p1));kv('P2',sg(SC.p2));
+  $('#wave-ic').setAttribute('points',wIcon(FG.w));
+  $('#ac-sw').setAttribute('x',AC12.on?664:644);
+  COMPS.forEach(c=>{const r=R.cur[c.id];
+    if(c.led)$('#glow-'+c.id).setAttribute('opacity',Math.min(.85,Math.max(0,r.i)/0.02*.7));
+    if(c.type==='R'&&!c.rx)$('#rb-'+c.id).setAttribute('stroke',r.p>0.25?'#ff6a3d':'#e9f5e9');
+    if(c.type==='MOS')$('#mon-'+c.id).setAttribute('opacity',Math.min(.6,Math.abs(r.i)/0.02*.4));
+    if(c.type==='BJT')$('#bon-'+c.id).setAttribute('opacity',Math.min(.6,Math.abs(r.i)/0.01*.4));
+    if(c.type==='SW')$('#lever-'+c.id).setAttribute('x',c.closed?1108:1082)});
+  $('#rlv').textContent=fmtR(pot('RL').R);$('#rxv').textContent=RX.show?fmtR(pot('RX').R):'?';
+  ['mm','am','m3'].forEach(paintMeter);paintAvo();
+  /* scope */
+  const sc=R.sc;
+  $('#tr1').setAttribute('points',trace(sc.s1,VD[SC.v1],SC.on1,SC.p1));$('#tr2').setAttribute('points',trace(sc.s2,VD[SC.v2],SC.on2,SC.p2));
+  [['1',SC.p1,SC.on1],['2',SC.p2,SC.on2]].forEach(([n,p,on])=>{const m=$('#pm'+n);m.setAttribute('transform',`translate(0 ${Math.max(62,Math.min(406,236-p*44))-6})`);m.setAttribute('opacity',on?1:0)});
+  $('#sb-1').setAttribute('opacity',SC.on1?1:.3);$('#sb-2').setAttribute('opacity',SC.on2?1:.3);
+  $('#so-t').textContent='TIME  '+fmtT(TB[SC.t])+'/div';
+  const rd=(n,m,s,on)=>!on?`CH${n}  OFF`:s.length>1?`CH${n}  Vpp ${m.vpp.toFixed(2)} V   f ${m.f?fmtF(m.f):'--'}`:`CH${n}  DC ${s[0].toFixed(2)} V`;
+  $('#so-1').textContent=rd(1,sc.m1,sc.s1,SC.on1);$('#so-2').textContent=rd(2,sc.m2,sc.s2,SC.on2);
+  /* status */
+  const st=[],sl=k=>{const s=R.sup[k];return `SUPPLY ${k}  `+(SUP[k].on?`${s.v.toFixed(2)} V  ${(s.i*1000).toFixed(1)} mA  ${s.mode.toUpperCase()}`:'OFF')};
+  st.push(sl('A'),sl('B'));
+  st.push(`GEN  ${FG.w} ${fmtF(FG.f)} ${FG.amp.toFixed(1)}Vp ${R.srcs.includes('FG')?'(wired)':''}   |   12V AC  ${AC12.on?'ON':'OFF'} ${R.srcs.includes('T')?'(wired)':''}`);
+  st.push(`DMM  ${mtxt('mm')}   |   AMMETER ${mtxt('am')}   |   DMM2 ${mtxt('m3')}`);
+  st.push(`AVO  ${avRead()}   |   NEEDLE ${INS.av.open&&R.avo.on?Math.round(R.avo.f*100)+'%':'--'}`);
+  $('#st').innerHTML=st.map((s,i)=>`<tspan x="18" dy="${i?22:0}">${s.replace(/ /g,'&#160;')}</tspan>`).join('');
+  const w=[];
+  if(R.warn)w.push(R.warn);
+  COMPS.forEach(c=>{const r=R.cur[c.id];
+    if(c.led&&r.i>0.03)w.push(`${c.lab}: تيار عالٍ (${(r.i*1000).toFixed(0)} mA)، أضف مقاومة`);
+    else if(c.type==='R'&&r.p>0.25)w.push(`${c.id}: حرارة زائدة (${r.p.toFixed(2)} W)`);
+    else if(c.type==='BJT'&&Math.abs(r.i)>0.1)w.push(`${c.id}: تيار المجمّع عالٍ (${(r.i*1000).toFixed(0)} mA)`);
+    else if(c.type==='C'&&c.v<-1)w.push(`${c.id}: القطبية معكوسة`);
+    else if(c.type==='C'&&c.v>16)w.push(`${c.id}: الفولطية تتجاوز 16V`);
+    else if(c.type==='D'&&!c.led&&r.i>1)w.push(`${c.id}: تيار يتجاوز 1 A`)});
+  for(const k of ['A','B'])if(R.sup[k].mode==='cc')w.push(`المصدر ${k} في حد التيار`);
+  if(!R.ok)w.push('الدائرة لم تستقر عددياً');
+  $('#msg').textContent=w.slice(0,3).join('  ·  ');
+  $('#undo').disabled=!hist.length;$('#redo').disabled=!redo.length;paintHover()}
+let wDirty=true,rafId=0,lastT=0;
+function update(adv){solveCircuit(adv||0);if(!(adv>0))wDirty=true;paint();startLoop()}
+function startLoop(){if(rafId||!(RES.mem&&(RES.ac||RES.moving)))return;lastT=performance.now();rafId=requestAnimationFrame(frame)}
+function frame(now){rafId=0;const d=Math.min(.05,(now-lastT)/1000);lastT=now;update(Math.max(d,.001))}
+$('#discharge').onclick=()=>{COMPS.forEach(c=>{if(c.type==='C')c.v=0});update()};
+
+/* ---------- experiments ---------- */
+const EXPS=[
+ {id:'dd-f',t:'التجربة 3: خصائص الدايود — انحياز أمامي (Fig.1)',s:'Vs ← R6 (1k) ← D1 ← أميتر IF ؛ الملتيميتر على D1 لقياس VF',A:1,mode:'dcv',mm:2,am:11,w:[['A+','R6a','#e53935'],['R6b','D1a','#fb8c00'],['D1k','M2V','#fdd835'],['M2C','G0','#222'],['A-','G1','#222'],['MV','D1a'],['MCOM','D1k']]},
+ {id:'dd-r',t:'التجربة 3: خصائص الدايود — انحياز عكسي (Fig.2)',s:'D1 معكوس مع R6 (1k) ؛ أميتر IR بنطاق 2000µA',A:5,mode:'dcv',mm:3,am:12,w:[['A+','R6a','#e53935'],['R6b','D1k','#fb8c00'],['D1a','M2V','#fdd835'],['M2C','G0','#222'],['A-','G1','#222'],['MV','D1k'],['MCOM','D1a']]},
+ {id:'dc-1o',t:'التجربة 4: عمل الدايود في دوائر DC — Fig.1 توصيل أصلي',s:'V1=5V←R1 ، V2=8V←R2 ، D1 (مهبطه عند العقدة)',A:5,B:8,mode:'dcv',mm:3,am:11,w:[['A+','R6a','#e53935'],['R6b','D1k','#fb8c00'],['B+','R15a','#e53935'],['R15b','D1k','#fb8c00'],['D1a','M2V','#fdd835'],['M2C','G0','#222'],['A-','G1','#222'],['B-','G2','#222'],['MV','D1a'],['MCOM','D1k']]},
+ {id:'dc-1r',t:'التجربة 4: Fig.1 قطبية معكوسة',s:'نفس الدائرة مع عكس D1',A:5,B:8,mode:'dcv',mm:3,am:11,w:[['A+','R6a','#e53935'],['R6b','D1a','#fb8c00'],['B+','R15a','#e53935'],['R15b','D1a','#fb8c00'],['D1k','M2V','#fdd835'],['M2C','G0','#222'],['A-','G1','#222'],['B-','G2','#222'],['MV','D1a'],['MCOM','D1k']]},
+ {id:'dc-2o',t:'التجربة 4: Fig.2 توصيل أصلي',s:'V3=12V←R3←R4 ، R6 مقسّم ، R5←D2',A:12,B:8,mode:'dcv',mm:3,am:11,w:[['A+','R6a','#e53935'],['R6b','R8a','#fb8c00'],['R8b','R9a','#fb8c00'],['R9b','G0','#222'],['R9a','R10a','#1e88e5'],['R10b','D2a','#fdd835'],['D2k','M2V','#fdd835'],['M2C','G1','#222'],['A-','G2','#222'],['MV','D2a'],['MCOM','D2k']]},
+ {id:'dc-2r',t:'التجربة 4: Fig.2 قطبية معكوسة',s:'نفس الدائرة مع عكس D2',A:12,B:8,mode:'dcv',mm:3,am:11,w:[['A+','R6a','#e53935'],['R6b','R8a','#fb8c00'],['R8b','R9a','#fb8c00'],['R9b','G0','#222'],['R9a','R10a','#1e88e5'],['R10b','D2k','#fdd835'],['D2a','M2V','#fdd835'],['M2C','G1','#222'],['A-','G2','#222'],['MV','D2a'],['MCOM','D2k']]},
+ {id:'rc-h',t:'التجربة 5: مقوّم نصف الموجة (Fig.1)',s:'12V AC ← D1 ← RL=R11 (10k) ؛ CH1 على الحمل وCH2 على المدخل',mode:'dcv',sc:{t:5,v1:5,v2:5,on1:true,on2:true},w:[['T1','D1a','#fb8c00'],['D1k','R11a','#e53935'],['R11b','AG','#222'],['T2','AG','#222'],['SC1','D1k','#fdd835'],['SC2','T1','#26c6da'],['SCG','AG','#222']]},
+ {id:'rc-f',t:'التجربة 5: مقوّم الموجة الكاملة بالقنطرة (Fig.2)',s:'12V AC ← BR1 ← RL=R11 (10k) ؛ CH1 على الخرج',mode:'dcv',sc:{t:5,v1:5,v2:5,on1:true,on2:false},w:[['T1','BRL','#fb8c00'],['T2','BRR','#fb8c00'],['BRP','R11a','#e53935'],['R11b','BRN','#222'],['BRN','AG','#222'],['SC1','BRP','#fdd835'],['SCG','AG','#222']]},
+ {id:'rc-sq',t:'التجربة 5: نصف موجة بموجة مربعة (سؤال 3)',s:'مولد مربع ← D1 ← R11',mode:'dcv',fg:{w:'square',f:100,amp:8},sc:{t:5,v1:4,v2:4,on1:true,on2:true},w:[['FG','D1a','#fdd835'],['D1k','R11a','#fb8c00'],['R11b','FGG','#222'],['SC1','D1k','#fdd835'],['SC2','FG','#26c6da'],['SCG','FGG','#222']]},
+ {id:'rc-rev',t:'التجربة 5: نصف موجة بدايود معكوس (سؤال 4)',s:'12V AC ← D1 معكوس ← R11',mode:'dcv',sc:{t:5,v1:5,v2:5,on1:true,on2:true},w:[['T1','D1k','#fb8c00'],['D1a','R11a','#e53935'],['R11b','AG','#222'],['T2','AG','#222'],['SC1','D1a','#fdd835'],['SC2','T1','#26c6da'],['SCG','AG','#222']]},
+ {id:'zd-f',t:'التجربة 9: خصائص دايود الزينر — انحياز أمامي (Fig.2a)',s:'Vs ← R6 (1k) ← ZD1 ← أميتر Iz ؛ الملتيميتر على الزينر',A:1,mode:'dcv',mm:2,am:11,w:[['A+','R6a','#e53935'],['R6b','ZD1a','#fb8c00'],['ZD1k','M2V','#fdd835'],['M2C','G0','#222'],['A-','G1','#222'],['MV','ZD1a'],['MCOM','ZD1k']]},
+ {id:'zd-r',t:'التجربة 9: خصائص دايود الزينر — انحياز عكسي (Fig.2b)',s:'ZD1 معكوس (منطقة الانهيار) مع R6 (1k)',A:6,mode:'dcv',mm:3,am:11,w:[['A+','R6a','#e53935'],['R6b','ZD1k','#fb8c00'],['ZD1a','M2V','#fdd835'],['M2C','G0','#222'],['A-','G1','#222'],['MV','ZD1k'],['MCOM','ZD1a']]},
+ {id:'zn-a',t:'التجربة 10: تنظيم الجهد بالزينر — جهد دخل متغيّر (Fig.1a)',s:'Vin ← Rin=R2 (220Ω) ← ZD1 ∥ RL=2.2k ؛ أميتر Iin وIz وIL ، أفومتر Vz',A:6,mode:'dca',mm:10,am:10,m3:10,av:2,rl:2200,w:[['A+','R2a','#e53935'],['R2b','M2V','#fb8c00'],['M2C','MV','#1e88e5'],['M2C','M3V','#1e88e5'],['MCOM','ZD1k','#fdd835'],['M3C','RLa','#8e63d6'],['RLb','G1','#222'],['ZD1a','G0','#222'],['A-','G2','#222'],['AVP','ZD1k'],['AVC','ZD1a']]},
+ {id:'zn-b',t:'التجربة 10: تنظيم الجهد بالزينر — حمل متغيّر (Fig.1b)',s:'Vin=10V ، غيّر RL بالضغط عليه (200Ω ،1k ،2.2k ،10k)',A:10,mode:'dca',mm:10,am:10,m3:10,av:2,rl:200,w:[['A+','R2a','#e53935'],['R2b','M2V','#fb8c00'],['M2C','MV','#1e88e5'],['M2C','M3V','#1e88e5'],['MCOM','ZD1k','#fdd835'],['M3C','RLa','#8e63d6'],['RLb','G1','#222'],['ZD1a','G0','#222'],['A-','G2','#222'],['AVP','ZD1k'],['AVC','ZD1a']]},
+ {id:'bj-in',t:'التجربة 11: خصائص الترانزستور — خصائص الدخل (Fig.1)',s:'VBB←RB=R11(10k)←أميتر IB←B ، VCC←RC=R1(100Ω)←C ؛ mm=VBE ، DMM2=VCE',A:1.5,B:6,mode:'dcv',mm:2,am:12,m3:3,w:[['A+','R11a','#e53935'],['R11b','M2V','#fb8c00'],['M2C','Q3b','#1e88e5'],['Q3e','G0','#222'],['A-','G1','#222'],['B+','R1a','#e53935'],['R1b','Q3c','#fdd835'],['B-','G2','#222'],['MV','Q3b'],['MCOM','Q3e'],['M3V','Q3c'],['M3C','Q3e']]},
+ {id:'bj-out',t:'التجربة 11: خصائص الترانزستور — خصائص الخرج (Fig.2)',s:'نفس الدائرة مع أميتر IC (mm على 20mA) بين RC والمجمّع ؛ DMM2=VCE',A:.9,B:6,mode:'dca',mm:11,am:12,m3:3,w:[['A+','R11a','#e53935'],['R11b','M2V','#fb8c00'],['M2C','Q3b','#1e88e5'],['Q3e','G0','#222'],['A-','G1','#222'],['B+','R1a','#e53935'],['R1b','MV','#fb8c00'],['MCOM','Q3c','#fdd835'],['B-','G2','#222'],['M3V','Q3c'],['M3C','Q3e']]},
+ {id:'bs-1',t:'التجربة 12: انحياز الترانزستور (الجزء 1) — انحياز القاعدة (Fig.1)',s:'VCC=10V ، RB=R14 (100k) ، RC=R3 (330Ω) ؛ أميتر IB وIC ، DMM2=VCE',B:10,mode:'dca',mm:10,am:12,m3:3,w:[['B+','R14a','#e53935'],['R14b','M2V','#fb8c00'],['M2C','Q3b','#1e88e5'],['B+','R3a','#e53935'],['R3b','MV','#fb8c00'],['MCOM','Q3c','#fdd835'],['Q3e','G0','#222'],['B-','G1','#222'],['M3V','Q3c'],['M3C','Q3e']]},
+ {id:'bs-2',t:'التجربة 12: انحياز الترانزستور (الجزء 1) — مقسّم الجهد (Fig.2)',s:'R1=R11 (10k) ، R2=R10 (4.7k) ، RC=R6 (1k) ، RE=R4 (470Ω) ؛ أميتر IB وIC ، DMM2=VCE',B:10,mode:'dca',mm:11,am:12,m3:3,w:[['B+','R11a','#e53935'],['R11b','R10a','#fb8c00'],['R10a','M2V','#fb8c00'],['M2C','Q3b','#1e88e5'],['R10b','G0','#222'],['B+','R6a','#e53935'],['R6b','MV','#fb8c00'],['MCOM','Q3c','#fdd835'],['Q3e','R4a','#8e63d6'],['R4b','G0','#222'],['B-','G1','#222'],['M3V','Q3c'],['M3C','Q3e']]},
+ {id:'eb-1',t:'التجربة 13: انحياز الترانزستور (الجزء 2) — انحياز الباعث (Fig.1)',s:'VCC=+12V (A) ، VEE=−12V (B) ، RC=R9 (3.3k) ، RE=R17 (5.6k) ، RB=R18 (33k)',A:12,B:12,mode:'dca',mm:11,am:12,m3:3,w:[['A+','R9a','#e53935'],['R9b','MV','#fb8c00'],['MCOM','Q3c','#fdd835'],['Q3e','R17a','#8e63d6'],['R17b','B-','#1e88e5'],['B+','G0','#222'],['A-','G0','#222'],['G0','R18a','#222'],['R18b','M2V','#fb8c00'],['M2C','Q3b','#1e88e5'],['M3V','Q3c'],['M3C','Q3e']]},
+ {id:'eb-2',t:'التجربة 13: انحياز الترانزستور (الجزء 2) — تغذية عكسية من المجمّع (Fig.2)',s:'VCC=10V (B) ، RC1=R17 (5.6k) ، RB1=R14 (100k) من المجمّع إلى القاعدة',B:10,mode:'dca',mm:11,am:12,m3:3,w:[['B+','R17a','#e53935'],['R17b','MV','#fb8c00'],['MCOM','Q3c','#fdd835'],['Q3c','R14a','#8e63d6'],['R14b','M2V','#fb8c00'],['M2C','Q3b','#1e88e5'],['Q3e','G0','#222'],['B-','G0','#222'],['M3V','Q3c'],['M3C','Q3e']]},
+ {id:'sw-0',t:'التجربة 14: الترانزستور كمفتاح — Vin = 0V (قطع)',s:'VCC=12V (B) ، RC=R6 (1k) ، LED R ، RB=R11 (10k) ، Vin=0V (A)',A:0,B:12,mode:'dca',mm:11,am:12,m3:3,w:[['B+','R6a','#e53935'],['R6b','LEDRa','#fb8c00'],['LEDRk','MV','#fdd835'],['MCOM','Q3c','#8e63d6'],['Q3e','G0','#222'],['B-','G0','#222'],['A+','R11a','#e53935'],['R11b','M2V','#fb8c00'],['M2C','Q3b','#1e88e5'],['A-','G0','#222']]},
+ {id:'sw-5',t:'التجربة 14: الترانزستور كمفتاح — Vin = 5V (إشباع)',s:'نفس الدائرة مع Vin = 5V',A:5,B:12,mode:'dca',mm:11,am:12,m3:3,w:[['B+','R6a','#e53935'],['R6b','LEDRa','#fb8c00'],['LEDRk','MV','#fdd835'],['MCOM','Q3c','#8e63d6'],['Q3e','G0','#222'],['B-','G0','#222'],['A+','R11a','#e53935'],['R11b','M2V','#fb8c00'],['M2C','Q3b','#1e88e5'],['A-','G0','#222']]},
+ {id:'sw-1',t:'التجربة 14: الترانزستور كمفتاح — Vin = 1V (لحساب β)',s:'Vin = 1V لتشغيل الترانزستور في المنطقة الفعّالة وحساب β',A:1,B:12,mode:'dca',mm:11,am:12,m3:3,w:[['B+','R6a','#e53935'],['R6b','LEDRa','#fb8c00'],['LEDRk','MV','#fdd835'],['MCOM','Q3c','#8e63d6'],['Q3e','G0','#222'],['B-','G0','#222'],['A+','R11a','#e53935'],['R11b','M2V','#fb8c00'],['M2C','Q3b','#1e88e5'],['A-','G0','#222']]},
+ {id:'ce-dc',t:'التجربة 15: مكبّر الباعث المشترك — قياسات DC (بدون Vin)',s:'VCC=12V ، R1=R11 ، R2=R10 ، RC=R6 ، RE=R4 ، Rs=R15 ، C1=C7 ، C2=C9 ، C3=C8',B:12,mode:'dcv',fg:{w:'sine',f:10000,amp:0},sc:{t:0,v1:3,v2:0,on1:true,on2:true},w:[['FG','R15a','#fdd835'],['R15b','C7b','#fb8c00'],['C7a','R11b','#e53935'],['R11b','R10a','#e53935'],['R11b','Q3b','#1e88e5'],['R10b','G0','#222'],['B+','R11a','#e53935'],['B+','R6a','#e53935'],['R6b','Q3c','#fdd835'],['Q3c','C8a','#8e63d6'],['C8b','R14a','#26c6da'],['R14b','G0','#222'],['Q3e','R4a','#8e63d6'],['Q3e','C9a','#8e63d6'],['R4b','G0','#222'],['C9b','G0','#222'],['B-','G0','#222'],['G0','AG','#222'],['SC1','R14a','#fdd835'],['SC2','R15b','#26c6da'],['SCG','AG','#222']]},
+ {id:'ce-ac',t:'التجربة 15: مكبّر الباعث المشترك — قياسات AC عند 10kHz',s:'نفس الدائرة مع Vs = 40mV ، 10kHz ؛ CH1 على Vout وCH2 على Vin',B:12,mode:'dcv',fg:{w:'sine',f:10000,amp:0.04},sc:{t:0,v1:3,v2:0,on1:true,on2:true},w:[['FG','R15a','#fdd835'],['R15b','C7b','#fb8c00'],['C7a','R11b','#e53935'],['R11b','R10a','#e53935'],['R11b','Q3b','#1e88e5'],['R10b','G0','#222'],['B+','R11a','#e53935'],['B+','R6a','#e53935'],['R6b','Q3c','#fdd835'],['Q3c','C8a','#8e63d6'],['C8b','R14a','#26c6da'],['R14b','G0','#222'],['Q3e','R4a','#8e63d6'],['Q3e','C9a','#8e63d6'],['R4b','G0','#222'],['C9b','G0','#222'],['B-','G0','#222'],['G0','AG','#222'],['SC1','R14a','#fdd835'],['SC2','R15b','#26c6da'],['SCG','AG','#222']]},
+ {id:'ce-fr',t:'التجربة 15: مكبّر الباعث المشترك — الاستجابة الترددية (جدول 1)',s:'نفس الدائرة ؛ Vin ثابت 10mV وتغيير التردد',B:12,mode:'dcv',fg:{w:'sine',f:10000,amp:0.01},sc:{t:0,v1:3,v2:0,on1:true,on2:true},w:[['FG','R15a','#fdd835'],['R15b','C7b','#fb8c00'],['C7a','R11b','#e53935'],['R11b','R10a','#e53935'],['R11b','Q3b','#1e88e5'],['R10b','G0','#222'],['B+','R11a','#e53935'],['B+','R6a','#e53935'],['R6b','Q3c','#fdd835'],['Q3c','C8a','#8e63d6'],['C8b','R14a','#26c6da'],['R14b','G0','#222'],['Q3e','R4a','#8e63d6'],['Q3e','C9a','#8e63d6'],['R4b','G0','#222'],['C9b','G0','#222'],['B-','G0','#222'],['G0','AG','#222'],['SC1','R14a','#fdd835'],['SC2','R15b','#26c6da'],['SCG','AG','#222']]},
+ {id:'cc-dc',t:'التجربة 16: مكبّر المجمّع المشترك — قياسات DC (بدون Vs)',s:'VCC=12V ، R1=R11 (10k) ، R2=R16 (10k) ، RE=R6 (1k) ، Rs=R15 ، C1=C7 ، C2=C1 (10µF)',B:12,mode:'dcv',fg:{w:'sine',f:5000,amp:0},sc:{t:0,v1:3,v2:3,on1:true,on2:true},w:[['FG','R15a','#fdd835'],['R15b','C7b','#fb8c00'],['C7a','R11b','#e53935'],['R11b','R16a','#e53935'],['R11b','Q3b','#1e88e5'],['R16b','G0','#222'],['B+','R11a','#e53935'],['B+','Q3c','#e53935'],['Q3e','R6a','#8e63d6'],['R6b','G0','#222'],['Q3e','C1a','#8e63d6'],['C1b','R14a','#26c6da'],['R14b','G0','#222'],['B-','G0','#222'],['G0','AG','#222'],['SC1','R14a','#fdd835'],['SC2','R15b','#26c6da'],['SCG','AG','#222']]},
+ {id:'cc-ac',t:'التجربة 16: مكبّر المجمّع المشترك — قياسات AC عند 5kHz',s:'نفس الدائرة مع Vs = 2V ، 5kHz ؛ CH1 على Vout وCH2 على Vin',B:12,mode:'dcv',fg:{w:'sine',f:5000,amp:2},sc:{t:0,v1:3,v2:3,on1:true,on2:true},w:[['FG','R15a','#fdd835'],['R15b','C7b','#fb8c00'],['C7a','R11b','#e53935'],['R11b','R16a','#e53935'],['R11b','Q3b','#1e88e5'],['R16b','G0','#222'],['B+','R11a','#e53935'],['B+','Q3c','#e53935'],['Q3e','R6a','#8e63d6'],['R6b','G0','#222'],['Q3e','C1a','#8e63d6'],['C1b','R14a','#26c6da'],['R14b','G0','#222'],['B-','G0','#222'],['G0','AG','#222'],['SC1','R14a','#fdd835'],['SC2','R15b','#26c6da'],['SCG','AG','#222']]},
+ {id:'cc-fr',t:'التجربة 16: مكبّر المجمّع المشترك — الاستجابة الترددية (جدول 1)',s:'نفس الدائرة ؛ Vin ثابت 1V وتغيير التردد',B:12,mode:'dcv',fg:{w:'sine',f:5000,amp:1},sc:{t:0,v1:3,v2:3,on1:true,on2:true},w:[['FG','R15a','#fdd835'],['R15b','C7b','#fb8c00'],['C7a','R11b','#e53935'],['R11b','R16a','#e53935'],['R11b','Q3b','#1e88e5'],['R16b','G0','#222'],['B+','R11a','#e53935'],['B+','Q3c','#e53935'],['Q3e','R6a','#8e63d6'],['R6b','G0','#222'],['Q3e','C1a','#8e63d6'],['C1b','R14a','#26c6da'],['R14b','G0','#222'],['B-','G0','#222'],['G0','AG','#222'],['SC1','R14a','#fdd835'],['SC2','R15b','#26c6da'],['SCG','AG','#222']]}];
+function loadExp(i,fresh){
+  const e=EXPS[i];if(!fresh){hist.push(snap());redo=[]}
+  wires=e.w.map(([a,b,c])=>({id:wid++,a,b,color:jcol(a,b,c||curColor)}));
+  if(e.A!=null)SUP.A.v=e.A;if(e.B!=null)SUP.B.v=e.B;const MP={dcv:3,acv:7,dca:10,ohm:21,off:0};DM.mm.pos=e.mm!=null?e.mm:MP[e.mode];DM.am.pos=e.am!=null?e.am:10;DM.m3.pos=e.m3!=null?e.m3:3;AV.pos=e.av!=null?e.av:2;AV.z=e.z!=null?e.z:.35;for(const k in DM){DM[k].hold=false;DM[k].held=null;DM[k].sel=false}
+  if(e.fg)Object.assign(FG,e.fg);if(e.sc)Object.assign(SC,e.sc);RX.show=false;COMPS.forEach(c=>{if(c.type==='C')c.v=0});if(e.pot)for(const k in e.pot)pot(k).t=e.pot[k];if(e.rl)pot('RL').R=e.rl;
+  const used=new Set();wires.forEach(w=>{used.add(w.a);used.add(w.b)});
+  for(const k in INS)setIns(k,INS[k].jl.some(j=>used.has(j[0]))||(k==='mm'&&fresh));
+  update()}
+$('#expList').innerHTML='<div style="padding:6px 10px;font-weight:700;color:var(--accent)">تجارب مرحلة ثانية — مادة الإلكترونيك</div>'+EXPS.map((e,i)=>`<button data-i="${i}">${e.t}<small>${e.s}</small></button>`).join('');
+$('#expBtn').onclick=()=>{$('#expList').hidden=!$('#expList').hidden};
+$('#expList').onclick=e=>{const b=e.target.closest('button');if(!b)return;loadExp(+b.dataset.i);$('#expList').hidden=true};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.menu')){$('#expList').hidden=true;$('#devList').hidden=true}});
+let ZM=1;
+function zoom(z){ZM=Math.max(1,Math.min(4,z));svg.style.width=ZM*100+'%';$('#zout').disabled=ZM<=1;$('#zin').disabled=ZM>=4}
+$('#zin').onclick=()=>zoom(ZM*1.5);$('#zout').onclick=()=>zoom(ZM/1.5);$('#zfit').onclick=()=>{zoom(1);$('#stage').scrollTo(0,0)};
+zoom(1);if(innerWidth>900)$('#help').open=true;
+wires=[];hist=[];redo=[];for(const k in INS)if(INS[k].open)setIns(k,false);RX.show=false;update();
+</script>
+
+</body></html>
+<script>
+'use strict';
+const GC=['#ffd54f','#4dd0e1','#f48fb1'],F=(v,d)=>v==null||!isFinite(v)?'—':v.toFixed(d);
+const rdm=k=>{const p=POS[DM[k].pos],m=RES.meters[k];return m.ol?NaN:Math.round(m.raw*p.sc*10**p.dec)/10**p.dec/p.sc};
+const nice=v=>{const e=10**Math.floor(Math.log10(v)),f=v/e;return e*(f<=1?1:f<=2?2:f<=5?5:10)};
+function plabs(P,dy,neg){let last=[-99,-99],s='';for(const[x,y,vx,vy]of P){if(Math.abs(x-last[0])<24&&Math.abs(y-last[1])<11)continue;last=[x,y];const f=v=>{const n=+(+v).toFixed(2);return(neg&&n?'-':'')+n};s+=`<text x="${x}" y="${y+dy}" text-anchor="middle" style="font-size:8.5px;fill:var(--fg)">(${f(vx)},${f(vy)})</text>`}return s}
+function chart(ser,xl,yl){const W=460,H=320,L=30,B=28,R=30,T0=22,all=ser.flatMap(s=>s.p);if(!all.length)return'';
+  const xm=nice(Math.max(.01,...all.map(p=>p[0]))),ym=nice(Math.max(.01,...all.map(p=>p[1]))),sx=xm/5,sy=ym/5,pw=W-L-R,ph=H-B-T0,
+  ox=L+pw/6,oy=T0+ph*5/6,X=v=>ox+v/(xm+sx)*pw,Y=v=>oy-v/(ym+sy)*ph;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="ch" role="img">`;
+  for(let i=-1;i<=5;i++){if(!i)continue;const a=sx*i,b=sy*i;
+    s+=`<line x1="${X(a)}" y1="${T0}" x2="${X(a)}" y2="${H-B}" class="gl"/><line x1="${L}" y1="${Y(b)}" x2="${W-R}" y2="${Y(b)}" class="gl"/><text x="${X(a)}" y="${oy+14}" text-anchor="middle">${+a.toPrecision(3)}</text><text x="${ox-5}" y="${Y(b)+4}" text-anchor="end">${+b.toPrecision(3)}</text>`}
+  s+=`<g stroke="currentColor" stroke-width="2" fill="currentColor" style="color:var(--fg)"><line x1="${L-6}" y1="${oy}" x2="${W-R+6}" y2="${oy}"/><line x1="${ox}" y1="${T0-8}" x2="${ox}" y2="${H-B+6}"/>`
+   +`<polygon points="${W-R+14},${oy} ${W-R+6},${oy-4} ${W-R+6},${oy+4}"/><polygon points="${L-14},${oy} ${L-6},${oy-4} ${L-6},${oy+4}"/><polygon points="${ox},${T0-16} ${ox-4},${T0-8} ${ox+4},${T0-8}"/><polygon points="${ox},${H-B+14} ${ox-4},${H-B+6} ${ox+4},${H-B+6}"/></g>`
+   +`<text x="${W-R}" y="${oy+28}" text-anchor="end">${xl} →</text><text x="${ox+8}" y="${T0-8}">↑ ${yl}</text><text x="${ox-4}" y="${oy+14}" text-anchor="end">0</text>`;
+  ser.forEach((q,n)=>{const p=[...q.p].sort((a,b)=>a[0]-b[0]),c=GC[q.ci];
+    s+=`<polyline fill="none" stroke="${c}" stroke-width="2.4" points="${p.map(a=>X(a[0])+','+Y(a[1])).join(' ')}"/>`+p.map(a=>`<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="3.4" fill="${c}"/>`).join('')+plabs(p.map(a=>[X(a[0]),Y(a[1]),a[0],a[1]]),-9)+`<text x="${W-R-6}" y="${T0+14+n*16}" text-anchor="end" style="fill:${c}">${q.l}</text>`});
+  return s+'</svg>'}
+const DD={f:[],r:[]},DN={f:19,r:10},DS={f:[.1,.2,.3,.4,.5,.6,.7,.8,.9,1,2,3,4,5,6,7,8,9,10],r:[1,2,3,4,5,6,7,8,9,10]};
+const dth=(t,x)=>t==='f'?(x<.7?{v:x,i:0}:{v:.7,i:(x-.7)}):{v:x,i:0};
+function rec3(t){const m=$('#dmsg');if(!INS.mm.open||!INS.am.open){m.textContent='افتح التجربة من قائمة «تجارب مرحلة ثانية» أولاً (يجهّز الدائرة والأجهزة)';return}
+  if(DD[t].length>=DN[t]){m.textContent='الجدول ممتلئ: امسحه أولاً';return}
+  m.textContent='';DD[t].push({x:SUP.A.v,v:rdm('mm'),i:Math.abs(rdm('am'))*(t==='f'?1e3:1e6)});draw3()}
+function vi(){const W=470,H=330,cx=235,cy=150,hx=190,hu=125,hd=140,F2=DD.f,R2=DD.r,
+  xf=nice(Math.max(.1,...F2.map(r=>r.v))),xr=nice(Math.max(1,...R2.map(r=>r.v))),yf=nice(Math.max(.1,...F2.map(r=>r.i))),yr=nice(Math.max(10,...R2.map(r=>r.i))),
+  X=v=>cx+v/xf*hx,XL=v=>cx-v/xr*hx,YU=i=>cy-i/yf*hu,YD=i=>cy+i/yr*hd;let s=`<svg viewBox="0 0 ${W} ${H}" class="ch" role="img" aria-label="V-I">`;
+  for(let k=1;k<=4;k++){const q=k/4;s+=`<line x1="${cx+q*hx}" y1="${cy-hu}" x2="${cx+q*hx}" y2="${cy+hd}" class="gl"/><line x1="${cx-q*hx}" y1="${cy-hu}" x2="${cx-q*hx}" y2="${cy+hd}" class="gl"/><line x1="${cx-hx}" y1="${cy-q*hu}" x2="${cx+hx}" y2="${cy-q*hu}" class="gl"/><line x1="${cx-hx}" y1="${cy+q*hd}" x2="${cx+hx}" y2="${cy+q*hd}" class="gl"/>`
+    +`<text x="${cx+q*hx}" y="${cy+13}" text-anchor="middle">${+(xf*q).toPrecision(2)}</text><text x="${cx-q*hx}" y="${cy-5}" text-anchor="middle">${+(xr*q).toPrecision(2)}</text><text x="${cx-5}" y="${cy-q*hu+4}" text-anchor="end">${+(yf*q).toPrecision(2)}</text><text x="${cx-5}" y="${cy+q*hd+4}" text-anchor="end">${+(yr*q).toPrecision(2)}</text>`}
+  s+=`<g stroke="currentColor" stroke-width="1.8" fill="currentColor" style="color:var(--fg)"><line x1="${cx-hx-8}" y1="${cy}" x2="${cx+hx+8}" y2="${cy}"/><line x1="${cx}" y1="${cy-hu-8}" x2="${cx}" y2="${cy+hd+8}"/>`
+   +`<polygon points="${cx+hx+14},${cy} ${cx+hx+5},${cy-4} ${cx+hx+5},${cy+4}"/><polygon points="${cx-hx-14},${cy} ${cx-hx-5},${cy-4} ${cx-hx-5},${cy+4}"/><polygon points="${cx},${cy-hu-14} ${cx-4},${cy-hu-5} ${cx+4},${cy-hu-5}"/><polygon points="${cx},${cy+hd+14} ${cx-4},${cy+hd+5} ${cx+4},${cy+hd+5}"/></g>`
+   +`<text x="${W-6}" y="${cy+30}" text-anchor="end">VF (V) →</text><text x="6" y="${cy+20}">← VR (V)</text><text x="${cx+8}" y="12">IF (mA)</text><text x="${cx+8}" y="${H-4}">IR (µA)</text>`;
+  if(F2.length){const p=[[0,0],...F2.map(r=>[r.v,r.i])].sort((a,b)=>a[0]-b[0]);s+=`<polyline fill="none" stroke="${GC[0]}" stroke-width="2.4" points="${p.map(a=>X(a[0])+','+YU(a[1])).join(' ')}"/>`+F2.map(r=>`<circle cx="${X(r.v)}" cy="${YU(r.i)}" r="3.2" fill="${GC[0]}"/>`).join('')+plabs(F2.map(r=>[X(r.v),YU(r.i),r.v,r.i]),-8)}
+  if(R2.length){const p=[[0,0],...R2.map(r=>[r.v,r.i])].sort((a,b)=>a[0]-b[0]);s+=`<polyline fill="none" stroke="${GC[1]}" stroke-width="2.4" points="${p.map(a=>XL(a[0])+','+YD(a[1])).join(' ')}"/>`+R2.map(r=>`<circle cx="${XL(r.v)}" cy="${YD(r.i)}" r="3.2" fill="${GC[1]}"/>`).join('')+plabs(R2.map(r=>[XL(r.v),YD(r.i),r.v,r.i]),14,true)}
+  return s+'</svg>'}
+function draw3(){['f','r'].forEach(t=>{const a=DD[t],n=DN[t],c=t==='f'?[['Vs (V)',1,'x'],['VF (V)',3,'v'],['IF (mA)',2,'i']]:[['Vs (V)',1,'x'],['VR (V)',2,'v'],['IR (µA)',0,'i']],xs=DS[t];
+  $('#dt-'+t).innerHTML='<div class="tw"><table>'+c.map(([l,d,k])=>`<tr><th>${l}</th>${Array.from({length:n},(_,i)=>`<td>${a[i]?F(a[i][k],d):''}</td>`).join('')}</tr>`).join('')
+   +`<tr><th>${t==='f'?'VF':'VR'} نظري</th>${xs.map(x=>`<td>${F(dth(t,x).v,2)}</td>`).join('')}</tr><tr><th>${t==='f'?'IF (mA)':'IR (µA)'} نظري</th>${xs.map(x=>`<td>${F(dth(t,x).i,2)}</td>`).join('')}</tr></table></div>`;
+  $('#dc-'+t).innerHTML=(DD.f.length||DD.r.length)?vi():''});
+  const h=[],a=DD.f.filter(r=>r.i>=1).sort((x,y)=>x.i-y.i);
+  if(a.length)h.push(`جهد الانفتاح (عند IF ≥ 1 mA): VF ≈ ${F(a[0].v,3)} V`);
+  if(a.length>=2){const x=a.at(-1),y=a.at(-2);h.push(`المقاومة الديناميكية rd = ΔVF/ΔIF = ${F((x.v-y.v)/((x.i-y.i)*1e-3),1)} Ω`)}
+  if(DD.r.length){const x=DD.r.at(-1);h.push(`التيار العكسي عند VR = ${F(x.v,2)} V : IR = ${F(x.i,0)} µA (مهمل)`)}
+  $('#dres').innerHTML=h.length?'<h3>الحسابات العملية</h3>'+h.map(s=>`<div>${s}</div>`).join(''):''}
+function sweep3(t){loadExp(EXPS.findIndex(e=>e.id==='dd-'+t));DD[t]=[];update();DS[t].forEach(v=>{SUP.A.v=v;update();rec3(t)});draw3()}
+$('#dd').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const[a,t]=b.dataset.d.split('-');
+  if(a==='rec')rec3(t);else if(a==='auto')sweep3(t);else{DD[t]=[];draw3()}});
+(function(){const _l=loadExp,MAP={'dd-f':0,'dd-r':1},SK=['dres','dmsg','dth'];
+  function show(i){const g0=MAP[EXPS[i]&&EXPS[i].id],el=document.getElementById('dd');el.hidden=g0==null;
+    if(g0!=null){let g=-1,fst=true;for(const c of el.children){if(c.tagName==='H3'){if(c.textContent.startsWith('جدول'))g++;}
+      if(c.id&&SK.includes(c.id)||g<0)continue;c.hidden=g!==g0}}}
+  loadExp=function(i,f){_l(i,f);show(i)};show(-1)})();
+draw3();
+</script>
+<script>
+'use strict';
+const DC={id:null,r:{}},DR=[['dc-1o','Fig.1','Original Connection'],['dc-1r','Fig.1','Reversed Diode Polarity'],['dc-2o','Fig.2','Original Connection'],['dc-2r','Fig.2','Reversed Diode Polarity']];
+const DTH={'dc-1o':[-6.5,0],'dc-1r':[.7,11.6],'dc-2o':[.7,(12*3.3/6.5-.7)/(3.2*3.3/6.5+4.7)],'dc-2r':[-12*3.3/6.5,0]};
+(function(){const _l=loadExp;loadExp=function(i,f){_l(i,f);DC.id=EXPS[i]&&EXPS[i].id;document.getElementById('dc').hidden=!/^dc-/.test(DC.id||'');draw4()}})();
+function rec4(id){const m=$('#cmsg');if(!DTH[id]){m.textContent='افتح إحدى حالات التجربة 4 من قائمة التجارب أولاً';return}
+  if(!INS.mm.open||!INS.am.open){m.textContent='افتح الملتيميتر والأميتر';return}
+  m.textContent='';DC.r[id]={v:rdm('mm'),i:rdm('am')*1e3};draw4()}
+function draw4(){$('#ct').innerHTML='<div class="tw"><table><tr>'+['Circuit','Diode Connection','VD (V)','ID (mA)','Bias Type','VD نظري','ID نظري','Bias نظري'].map(x=>`<th>${x}</th>`).join('')+'</tr>'
+  +DR.map(([id,c,n])=>{const r=DC.r[id],t=DTH[id];return `<tr${DC.id===id?' style="outline:2px solid var(--accent)"':''}><td>${c}</td><td>${n}</td><td>${r?F(r.v,2):''}</td><td>${r?F(r.i,2):''}</td><td>${r?(r.v>=.5?'Forward':'Reverse'):''}</td><td>${F(t[0],2)}</td><td>${F(t[1],2)}</td><td>${t[0]>0?'Forward':'Reverse'}</td></tr>`}).join('')+'</table></div>'}
+$('#dc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const a=b.dataset.c;
+  if(a==='rec')rec4(DC.id);else if(a==='clr'){DC.r={};draw4()}
+  else{DR.forEach(([id])=>{loadExp(EXPS.findIndex(x=>x.id===id));update();rec4(id)});draw4()}});
+document.getElementById('dc').hidden=true;draw4();
+</script>
+<script>
+'use strict';
+const RT={id:null,h:null,f:null};
+function wst(s,f){const N=s.length,dt=10*TB[SC.t]/400;let n=N;if(f){const ps=1/(f*dt),k=Math.floor(N/ps);if(k>=1)n=Math.round(k*ps)}
+  const a=s.slice(0,n);return{pk:Math.max(...a),rms:Math.sqrt(a.reduce((x,y)=>x+y*y,0)/n),dc:a.reduce((x,y)=>x+y,0)/n}}
+function rth(k){const P=AC12.amp,RL=pot('R11').R,o=k==='h'?{pk:P-.7,rms:(P-.7)/2,dc:(P-.7)/Math.PI}:{pk:P-1.4,rms:(P-1.4)/Math.SQRT2,dc:2*(P-1.4)/Math.PI};
+  return{vin:{pk:P,rms:P/Math.SQRT2,dc:0},vo:o,il:{pk:o.pk/RL*1e3,rms:o.rms/RL*1e3,dc:o.dc/RL*1e3}}}
+(function(){const _l=loadExp,MAP={'rc-h':0,'rc-f':1,'rc-sq':-1,'rc-rev':-1},SK=['rres','rmsg','rans'];
+  loadExp=function(i,f){_l(i,f);RT.id=EXPS[i]&&EXPS[i].id;const g0=MAP[RT.id],el=document.getElementById('rc');el.hidden=g0===undefined;
+    if(g0!==undefined){let g=-1;for(const c of el.children){if(c.tagName==='H3'&&c.textContent.startsWith('جدول'))g++;if(g<0||(c.id&&SK.includes(c.id)))continue;c.hidden=g!==g0}}}})();
+function rec5(id){const m=$('#rmsg');if(id!=='rc-h'&&id!=='rc-f'){m.textContent='افتح «مقوّم نصف الموجة» أو «مقوّم الموجة الكاملة» من قائمة التجارب أولاً';return}
+  if(!INS.sc.open||RES.sc.s1.length<10){m.textContent='افتح الأوسيلسكوب ووصّل الدائرة (يلزم مصدر 12V AC شغّال)';return}
+  m.textContent='';const sc=RES.sc,o=wst(sc.s1,sc.m1.f),RL=pot('R11').R,hh=id==='rc-h',i=hh?wst(sc.s2,sc.m2.f):{pk:AC12.amp,rms:AC12.amp/Math.SQRT2,dc:0};
+  RT[hh?'h':'f']={vin:i,vo:o,il:{pk:o.pk/RL*1e3,rms:o.rms/RL*1e3,dc:o.dc/RL*1e3},fin:hh?sc.m2.f:AC12.f,fout:sc.m1.f};draw5()}
+function draw5(){const L=[];
+  [['h','rt-h','Fig.1'],['f','rt-f','Fig.2']].forEach(([k,el,n])=>{const r=RT[k],t=rth(k);
+    $('#'+el).innerHTML='<div class="tw"><table><tr><th>Signal value</th><th>Peak value</th><th>R.M.S. value</th><th>D.C.</th><th>Peak نظري</th><th>RMS نظري</th><th>DC نظري</th></tr>'
+     +[['Vin (V)','vin'],['VRL = Vout (V)','vo'],['IRL (mA)','il']].map(([l,q])=>{const v=r&&r[q],u=t[q];return `<tr><th>${l}</th><td>${v?F(v.pk,2):''}</td><td>${v?F(v.rms,2):''}</td><td>${v?F(v.dc,2):''}</td><td>${F(u.pk,2)}</td><td>${F(u.rms,2)}</td><td>${F(u.dc,2)}</td></tr>`}).join('')+'</table></div>';
+    if(r)L.push(`${n}: f(in) = ${F(r.fin,0)} Hz ، f(out) = ${F(r.fout,0)} Hz ${r.fin&&r.fout?'( ×'+F(r.fout/r.fin,1)+' )':''}`)});
+  $('#rres').innerHTML=L.length?'<h3>مقارنة التردد</h3>'+L.map(s=>`<div>${s}</div>`).join(''):''}
+$('#rc').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const a=b.dataset.r;
+  if(a==='rec')rec5(RT.id);else if(a==='clr'){RT.h=RT.f=null;draw5()}
+  else{['rc-h','rc-f'].forEach(id=>{loadExp(EXPS.findIndex(x=>x.id===id));update();rec5(id)});draw5()}});
+document.getElementById('rc').hidden=true;draw5();
+</script>
+<script>
+'use strict';
+const ZC={f:[],r:[],id:null},ZS={f:[.2,.4,.6,.8,1,2,4,6,8,10],r:[1,2,3,4,5,6,7,8,9,10]};
+const zth=(t,x)=>t==='f'?(x<.7?{v:x,i:0}:{v:.7,i:x-.7}):(x<5.6?{v:x,i:0}:{v:5.6,i:x-5.6});
+(function(){const _l=loadExp,MAP={'zd-f':0,'zd-r':1},SK=['zcres','zcmsg','zcans'];
+  loadExp=function(i,f){_l(i,f);const g0=MAP[EXPS[i]&&EXPS[i].id],el=document.getElementById('zc');el.hidden=g0===undefined;
+    if(g0!==undefined){let g=-1;for(const c of el.children){if(c.tagName==='H3'&&c.textContent.startsWith('جدول'))g++;if(g<0||(c.id&&SK.includes(c.id)))continue;c.hidden=g!==g0}}}})();
+function rec9(t){const m=$('#zcmsg');
+  if(!INS.mm.open||!INS.am.open){m.textContent='افتح التجربة من قائمة «تجارب مرحلة ثانية» أولاً (يجهّز الدائرة والأجهزة)';return}
+  if(ZC[t].length>=10){m.textContent='الجدول ممتلئ: امسحه أولاً';return}
+  m.textContent='';ZC[t].push({x:SUP.A.v,v:rdm('mm'),i:Math.abs(rdm('am'))*1e3});draw9()}
+function viz(){const W=470,H=330,cx=235,cy=150,hx=190,hu=125,hd=140,A=ZC.f,B=ZC.r,
+  xf=nice(Math.max(.1,...A.map(r=>r.v))),xr=nice(Math.max(1,...B.map(r=>r.v))),yf=nice(Math.max(.1,...A.map(r=>r.i))),yr=nice(Math.max(1,...B.map(r=>r.i))),
+  X=v=>cx+v/xf*hx,XL=v=>cx-v/xr*hx,YU=i=>cy-i/yf*hu,YD=i=>cy+i/yr*hd;let s=`<svg viewBox="0 0 ${W} ${H}" class="ch" role="img" aria-label="V-I">`;
+  for(let k=1;k<=4;k++){const q=k/4;s+=`<line x1="${cx+q*hx}" y1="${cy-hu}" x2="${cx+q*hx}" y2="${cy+hd}" class="gl"/><line x1="${cx-q*hx}" y1="${cy-hu}" x2="${cx-q*hx}" y2="${cy+hd}" class="gl"/><line x1="${cx-hx}" y1="${cy-q*hu}" x2="${cx+hx}" y2="${cy-q*hu}" class="gl"/><line x1="${cx-hx}" y1="${cy+q*hd}" x2="${cx+hx}" y2="${cy+q*hd}" class="gl"/>`
+    +`<text x="${cx+q*hx}" y="${cy+13}" text-anchor="middle">${+(xf*q).toPrecision(2)}</text><text x="${cx-q*hx}" y="${cy-5}" text-anchor="middle">${+(xr*q).toPrecision(2)}</text><text x="${cx-5}" y="${cy-q*hu+4}" text-anchor="end">${+(yf*q).toPrecision(2)}</text><text x="${cx-5}" y="${cy+q*hd+4}" text-anchor="end">${+(yr*q).toPrecision(2)}</text>`}
+  s+=`<g stroke="currentColor" stroke-width="1.8" fill="currentColor" style="color:var(--fg)"><line x1="${cx-hx-8}" y1="${cy}" x2="${cx+hx+8}" y2="${cy}"/><line x1="${cx}" y1="${cy-hu-8}" x2="${cx}" y2="${cy+hd+8}"/>`
+   +`<polygon points="${cx+hx+14},${cy} ${cx+hx+5},${cy-4} ${cx+hx+5},${cy+4}"/><polygon points="${cx-hx-14},${cy} ${cx-hx-5},${cy-4} ${cx-hx-5},${cy+4}"/><polygon points="${cx},${cy-hu-14} ${cx-4},${cy-hu-5} ${cx+4},${cy-hu-5}"/><polygon points="${cx},${cy+hd+14} ${cx-4},${cy+hd+5} ${cx+4},${cy+hd+5}"/></g>`
+   +`<text x="${W-6}" y="${cy+30}" text-anchor="end">VF (V) →</text><text x="6" y="${cy+20}">← VR (V)</text><text x="${cx+8}" y="12">IF (mA)</text><text x="${cx+8}" y="${H-4}">IR (mA)</text>`;
+  if(A.length){const p=[[0,0],...A.map(r=>[r.v,r.i])].sort((a,b)=>a[0]-b[0]);s+=`<polyline fill="none" stroke="${GC[0]}" stroke-width="2.4" points="${p.map(a=>X(a[0])+','+YU(a[1])).join(' ')}"/>`+A.map(r=>`<circle cx="${X(r.v)}" cy="${YU(r.i)}" r="3.2" fill="${GC[0]}"/>`).join('')+plabs(A.map(r=>[X(r.v),YU(r.i),r.v,r.i]),-8)}
+  if(B.length){const p=[[0,0],...B.map(r=>[r.v,r.i])].sort((a,b)=>a[0]-b[0]);s+=`<polyline fill="none" stroke="${GC[1]}" stroke-width="2.4" points="${p.map(a=>XL(a[0])+','+YD(a[1])).join(' ')}"/>`+B.map(r=>`<circle cx="${XL(r.v)}" cy="${YD(r.i)}" r="3.2" fill="${GC[1]}"/>`).join('')+plabs(B.map(r=>[XL(r.v),YD(r.i),r.v,r.i]),14,true)}
+  return s+'</svg>'}
+function draw9(){['f','r'].forEach(t=>{const a=ZC[t],c=t==='f'?[['VF (V)',1,'x'],['Vz (V)',3,'v'],['Iz (mA)',2,'i']]:[['VR (V)',1,'x'],['Vz (V)',2,'v'],['Iz (mA)',2,'i']],xs=ZS[t];
+  $('#zct-'+t).innerHTML='<div class="tw"><table>'+c.map(([l,d,k])=>`<tr><th>${l}</th>${Array.from({length:10},(_,i)=>`<td>${a[i]?F(a[i][k],d):''}</td>`).join('')}</tr>`).join('')
+   +`<tr><th>Vz نظري</th>${xs.map(x=>`<td>${F(zth(t,x).v,2)}</td>`).join('')}</tr><tr><th>Iz (mA) نظري</th>${xs.map(x=>`<td>${F(zth(t,x).i,2)}</td>`).join('')}</tr></table></div>`;
+  $('#zcc-'+t).innerHTML=(ZC.f.length||ZC.r.length)?viz():''});
+  const h=[],f=ZC.f.filter(r=>r.i>=1).sort((x,y)=>x.i-y.i),b=ZC.r.filter(r=>r.i>=.5).sort((x,y)=>x.i-y.i);
+  if(f.length)h.push(`جهد الانفتاح الأمامي (Iz ≥ 1 mA): VF ≈ ${F(f[0].v,3)} V`);
+  if(b.length)h.push(`جهد الزينر (انهيار): Vz ≈ ${F(b.at(-1).v,2)} V عند Iz = ${F(b.at(-1).i,2)} mA`);
+  if(b.length>=2){const x=b.at(-1),y=b[0];h.push(`المقاومة الديناميكية rz = ΔVz/ΔIz = ${F((x.v-y.v)/((x.i-y.i)*1e-3),1)} Ω`)}
+  $('#zcres').innerHTML=h.length?'<h3>الحسابات العملية</h3>'+h.map(s=>`<div>${s}</div>`).join(''):''}
+function sweep9(t){loadExp(EXPS.findIndex(e=>e.id==='zd-'+t));ZC[t]=[];update();ZS[t].forEach(v=>{SUP.A.v=v;update();rec9(t)});draw9()}
+$('#zc').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const[a,t]=b.dataset.q.split('-');
+  if(a==='rec')rec9(t);else if(a==='auto')sweep9(t);else{ZC[t]=[];draw9()}});
+document.getElementById('zc').hidden=true;draw9();
+</script>
+
+<script>
+'use strict';
+const ZR={a:[],b:[]},ZX={a:[0,2,4,6,8,10,12],b:[200,1000,2200,10000]};
+function zsol(vin,rl){const vo=vin*rl/(220+rl);if(vo<5.6)return{vz:vo,iz:0,il:vo/rl*1e3,ii:vin/(220+rl)*1e3};const ii=(vin-5.6)/220*1e3,il=5.6/rl*1e3;return{vz:5.6,iz:ii-il,il,ii}}
+(function(){const _l=loadExp,MAP={'zn-a':0,'zn-b':1},SK=['znres','znmsg','znans'];
+  loadExp=function(i,f){_l(i,f);const g0=MAP[EXPS[i]&&EXPS[i].id],el=document.getElementById('zn');el.hidden=g0===undefined;
+    if(g0!==undefined){let g=-1;for(const c of el.children){if(c.tagName==='H3'&&c.textContent.startsWith('جدول'))g++;if(g<0||(c.id&&SK.includes(c.id)))continue;c.hidden=g!==g0}}}})();
+function zrec(t){const m=$('#znmsg');
+  if(!['mm','am','m3','av'].every(k=>INS[k].open)){m.textContent='افتح التجربة من قائمة «تجارب مرحلة ثانية» أولاً (تجهّز الدائرة والأجهزة الأربعة)';return}
+  if(ZR[t].length>=ZX[t].length){m.textContent='الجدول ممتلئ: امسحه أولاً';return}
+  const p=AVP[AV.pos],vz=RES.avo.on?RES.avo.f*p.sc*p.m:NaN;m.textContent='';
+  ZR[t].push({x:t==='a'?SUP.A.v:pot('RL').R,vz,iz:Math.abs(rdm('mm'))*1e3,il:rdm('m3')*1e3,ii:rdm('am')*1e3});zdraw()}
+function zdraw(){['a','b'].forEach(t=>{const a=ZR[t],xs=ZX[t],n=xs.length,th=xs.map(x=>t==='a'?zsol(x,2200):zsol(10,x)),hd=x=>t==='a'?x:fmtR(x);
+  $('#znt-'+t).innerHTML='<div class="tw"><table><tr><th>'+(t==='a'?'Vin (V)':'RL')+'</th>'+xs.map(x=>`<td>${hd(x)}</td>`).join('')+'</tr>'
+   +[['Vz (V)','vz',2],['Iz (mA)','iz',1],['IL (mA)','il',1],['Iin (mA)','ii',1]].map(([l,k,d])=>`<tr><th>${l}</th>${xs.map((x,i)=>{const r=a.find(q=>q.x===x);return `<td>${r?F(r[k],d):''}</td>`}).join('')}</tr>`).join('')
+   +[['Vz نظري','vz',2],['Iz نظري','iz',1],['IL نظري','il',1],['Iin نظري','ii',1]].map(([l,k,d])=>`<tr><th>${l}</th>${th.map(o=>`<td>${o[k].toFixed(d)}</td>`).join('')}</tr>`).join('')+'</table></div>';
+  const ax='<g stroke="currentColor" stroke-width="1.8" style="color:var(--fg)"><line x1="54" y1="250" x2="428" y2="250"/><line x1="54" y1="250" x2="54" y2="12"/></g>';
+  $('#znc-'+t).innerHTML=a.length?chart([{ci:0,l:'Vz',p:a.map(r=>[t==='a'?r.x:r.x/1000,r.vz])}],t==='a'?'Vin (V)':'RL (kΩ)','Vz (V)'):''});
+  const L=[],a=[...ZR.a].sort((x,y)=>x.x-y.x),b=[...ZR.b].sort((x,y)=>x.x-y.x),sa=a.find(r=>r.iz>.5),sb=b.find(r=>r.iz>.5),hi=a.filter(r=>r.x>=8);
+  L.push('بداية التنظيم نظرياً: Fig.1a عند Vin ≈ 6.16V ، وFig.1b عند RL ≥ 280Ω');
+  if(sa)L.push(`عملياً Fig.1a: يبدأ الزينر بالتنظيم (Iz > 0.5 mA) عند Vin = ${F(sa.x,0)} V (Vz = ${F(sa.vz,2)} V)`);
+  if(sb)L.push(`عملياً Fig.1b: يبدأ التنظيم عند RL = ${fmtR(sb.x)} (Vz = ${F(sb.vz,2)} V)`);
+  if(hi.length>=2){const x=hi.at(-1),y=hi[0];L.push(`تنظيم الدخل = ΔVz/ΔVin = ${F((x.vz-y.vz)/(x.x-y.x)*1000,1)} mV/V (Vin ${y.x}→${x.x} V)`)}
+  if(b.length>=2){const x=b.at(-1),y=b[0];L.push(`تنظيم الحمل = (Vz(${fmtR(x.x)}) − Vz(${fmtR(y.x)}))/Vz(${fmtR(x.x)}) = ${F((x.vz-y.vz)/x.vz*100,2)} %`)}
+  b.forEach(r=>L.push(`RL=${fmtR(r.x)}: Iin = ${F(r.ii,1)} mA ≈ Iz + IL = ${F(r.iz+r.il,1)} mA`));
+  $('#znres').innerHTML=(a.length||b.length)?'<h3>مناقشة (1) والحسابات العملية</h3>'+L.map(s=>`<div>${s}</div>`).join(''):''}
+function zsweep(t){loadExp(EXPS.findIndex(e=>e.id==='zn-'+t));ZR[t]=[];update();
+  const pick=()=>{update();[['am','R2'],['mm','ZD1'],['m3','RL']].forEach(([k,c])=>DM[k].pos=Math.abs(RES.cur[c].i)<.0195?11:10);update()};
+  if(t==='a')ZX.a.forEach(v=>{SUP.A.v=v;pick();zrec('a')});else ZX.b.forEach(r=>{pot('RL').R=r;pick();zrec('b')});zdraw()}
+$('#zn').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const[a,t]=b.dataset.n.split('-');
+  if(a==='rec')zrec(t);else if(a==='auto')zsweep(t);else{ZR[t]=[];zdraw()}});
+document.getElementById('zn').hidden=true;zdraw();
+</script>
+
+<script>
+'use strict';
+const XT={in:[[],[],[]],out:[[],[],[]],g:{in:0,out:0}},BV=[.5,.6,.7,.8,.9,1,1.2,1.5,1.8,2.1],BC=[.2,.4,.6,1,2,4,6,8,10,12],BI=[20,40,60],BVC=[2,5,8];
+(function(){const _l=loadExp,MAP={'bj-in':0,'bj-out':1},SK=['btres','btmsg','btans'];
+  loadExp=function(i,f){_l(i,f);const g0=MAP[EXPS[i]&&EXPS[i].id],el=document.getElementById('bt');el.hidden=g0===undefined;
+    if(g0!==undefined){let g=-1;for(const c of el.children){if(c.tagName==='H3'&&c.textContent.startsWith('جدول'))g++;if(g<0||(c.id&&SK.includes(c.id)))continue;c.hidden=g!==g0}}}})();
+function btrec(t){const a=XT[t][XT.g[t]],m=$('#btmsg');
+  if(a.length>=10){m.textContent='الجدول ممتلئ (10 قياسات): امسحه أو اختر مجموعة أخرى';return}
+  if(!['mm','am','m3'].every(k=>INS[k].open)){m.textContent='افتح التجربة من قائمة «تجارب مرحلة ثانية» أولاً (تجهّز الدائرة والأجهزة)';return}
+  const ib=rdm('am')*1e6;m.textContent='';
+  a.push(t==='in'?{a:SUP.A.v,b:rdm('mm'),c:ib,v:rdm('m3')}:{a:SUP.B.v,b:rdm('m3'),c:rdm('mm')*1e3,i:ib});btdraw()}
+function btth(t,g,x){if(t==='in')return{b:x<.7?x:.7,c:x<.7?0:(x-.7)*100};
+  const ib=(XT.out[g].length?XT.out[g].at(-1).i:BI[g]),ic=200*ib*1e-3;let vce=x-ic*.1;if(vce<.2)return{b:Math.min(x,.2),c:x<.2?0:(x-.2)/.1};return{b:vce,c:ic}}
+function bttbl(t,g){const a=XT[t][g],c=t==='in'?[['VBB (V)',2,'a'],['VBE (V)',3,'b'],['IB (µA)',0,'c']]:[['VCC (V)',2,'a'],['VCE (V)',2,'b'],['IC (mA)',2,'c']],nom=t==='in'?BV:BC;
+  const hd=t==='in'?`VCE = ${a[0]?F(a[0].v,1):'—'} V`:`IB = ${a.length?F(a.at(-1).i,0):'—'} µA`;
+  const th=Array.from({length:10},(_,i)=>btth(t,g,a[i]?a[i].a:nom[i]));
+  return `<div class="tw"><b style="display:block;font-size:13px;color:var(--accent)">${hd}</b><table>`+c.map(([l,d,k])=>`<tr><th>${l}</th>${Array.from({length:10},(_,i)=>`<td>${a[i]?F(a[i][k],d):''}</td>`).join('')}</tr>`).join('')
+   +`<tr><th>${t==='in'?'VBE':'VCE'} نظري</th>${th.map(o=>`<td>${F(o.b,t==='in'?2:2)}</td>`).join('')}</tr><tr><th>${t==='in'?'IB (µA)':'IC (mA)'} نظري</th>${th.map(o=>`<td>${F(o.c,t==='in'?0:2)}</td>`).join('')}</tr></table></div>`}
+function btcalc(){const h=[];
+  XT.in.forEach(a=>{const p=a.filter(r=>r.c>=5).sort((x,y)=>x.c-y.c);if(p.length>=2){const x=p.at(-1),y=p.at(-2);h.push(`ri (VCE=${F(a[0].v,1)} V) = ΔVBE/ΔIB = ${F((x.b-y.b)/((x.c-y.c)*1e-6),0)} Ω`)}});
+  const ac=XT.out.map(a=>a.filter(r=>r.b>1).sort((x,y)=>x.b-y.b));
+  ac.forEach(p=>{if(p.length>=2){const x=p.at(-1),y=p[0];h.push(`IB = ${F(x.i,0)} µA:  β(dc) = IC/IB = ${F(x.c*1e-3/(x.i*1e-6),0)}   ro = ΔVCE/ΔIC = ${F((x.b-y.b)/((x.c-y.c)*1e-3)/1000,1)} kΩ`)}});
+  for(let g=1;g<3;g++){const a=ac[g-1],b=ac[g];if(a.length&&b.length){const x=a.at(-1),y=b.at(-1);h.push(`β(ac) بين IB = ${F(x.i,0)} و ${F(y.i,0)} µA :  ΔIC/ΔIB = ${F((y.c-x.c)*1e-3/((y.i-x.i)*1e-6),0)}`)}}
+  $('#btres').innerHTML=h.length?'<h3>الحسابات العملية</h3>'+h.map(s=>`<div>${s}</div>`).join(''):''}
+function btdraw(){['in','out'].forEach(t=>{
+  $('#bgs-'+t).innerHTML=[0,1,2].map(g=>`<button data-b="g-${t}-${g}" class="${XT.g[t]===g?'on':''}">${t==='in'?'VCE':'IB'} ${g+1}</button>`).join('');
+  $('#btt-'+t).innerHTML=[0,1,2].map(g=>bttbl(t,g)).join('');
+  $('#btc-'+t).innerHTML=chart(XT[t].map((a,g)=>({ci:g,l:a.length?(t==='in'?`VCE=${F(a[0].v,1)} V`:`IB=${F(a.at(-1).i,0)} µA`):'',p:a.map(r=>[r.b,r.c])})).filter(s=>s.p.length),t==='in'?'VBE (V)':'VCE (V)',t==='in'?'IB (µA)':'IC (mA)')});btcalc()}
+function btsweep(t){loadExp(EXPS.findIndex(e=>e.id==='bj-'+t));XT[t]=[[],[],[]];update();
+  if(t==='in')BVC.forEach((vce,g)=>{XT.g.in=g;BV.forEach(vbb=>{SUP.A.v=vbb;for(let i=0;i<3;i++){update();SUP.B.v=+(vce+Math.abs(RES.cur.R1.i)*100).toFixed(2)}update();btrec('in')})});
+  else BI.forEach((ib,g)=>{XT.g.out=g;SUP.B.v=6;for(let i=0;i<6;i++){update();SUP.A.v=+(SUP.A.v+(ib*1e-6-RES.cur.R11.i)*1e4).toFixed(2)}BC.forEach(v=>{SUP.B.v=v;update();btrec('out')})});
+  XT.g[t]=0;btdraw()}
+$('#bt').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const[a,t,g]=b.dataset.b.split('-');
+  if(a==='rec')btrec(t);else if(a==='auto')btsweep(t);else if(a==='g'){XT.g[t]=+g;btdraw()}else{XT[t]=[[],[],[]];XT.g[t]=0;btdraw()}});
+document.getElementById('bt').hidden=true;btdraw();
+</script>
+<script>
+'use strict';
+const BZ={id:null,r:{1:null,2:null}};
+(function(){const _l=loadExp,MAP={'bs-1':0,'bs-2':1},SK=['bzmsg','bzans'];
+  loadExp=function(i,f){_l(i,f);BZ.id=EXPS[i]&&EXPS[i].id;const g0=MAP[BZ.id],el=document.getElementById('bz');el.hidden=g0===undefined;
+    if(g0!==undefined){let g=-1;for(const c of el.children){if(c.tagName==='H3'&&c.textContent.startsWith('جدول'))g++;if(g<0||(c.id&&SK.includes(c.id)))continue;c.hidden=g!==g0}}}})();
+function bzread(k){const q=RES.cur.Q3;if(!q||!q.act)return null;const ic=q.i,ib=q.ib,ie=ic+ib,RE=k===2?pot('R4').R:0,ve=ie*RE;
+  return{ib:ib*1e6,ic:ic*1e3,ie:ie*1e3,vb:ve+q.vgs,vc:ve+q.v,ve,vbe:q.vgs,vce:q.v,vcc:SUP.B.v}}
+function bzth(k){const V=SUP.B.v;if(k===1){const ib=(V-.7)/1e5*1e6,ic=200*ib/1e3;return{ib,ic,ie:ic+ib/1e3,vb:.7,vc:V-ic*.33,ve:0,vbe:.7,vce:V-ic*.33,vcc:V,isat:V/.33,rt:.33}}
+  const vb=V*4.7/14.7,ve=vb-.7,ie=ve/.47;return{ib:ie/200*1e3,ic:ie,ie,vb,vc:V-ie*1,ve,vbe:.7,vce:V-ie*1.47,vcc:V,isat:V/1.47,rt:1.47}}
+function bzrec(k){const m=$('#bzmsg');if(BZ.id!=='bs-'+k){m.textContent='افتح الدائرة المناسبة من قائمة «تجارب مرحلة ثانية» أولاً';return}
+  const r=bzread(k);if(!r||r.ic<=0){m.textContent='الدائرة غير موصولة بشكل صحيح';return}m.textContent='';BZ.r[k]=r;bzdraw()}
+function bzdraw(){[1,2].forEach(k=>{const r=BZ.r[k],t=bzth(k),C=[['IB (µA)','ib',1],['IC (mA)','ic',2],['IE (mA)','ie',2],['VB (V)','vb',2],['VC (V)','vc',2],['VE (V)','ve',2],['VBE (V)','vbe',3],['VCE (V)','vce',2]];
+  let s='<div class="tw"><table><tr><th></th>'+C.map(c=>`<th>${c[0]}</th>`).join('')+'<th>βDC</th></tr>';
+  s+=`<tr><th>مقاس</th>${C.map(([l,q,d])=>`<td>${r?F(r[q],d):''}</td>`).join('')}<td>${r?F(r.ic/(r.ib/1e3),0):''}</td></tr>`;
+  s+=`<tr><th>نظري</th>${C.map(([l,q,d])=>`<td>${F(t[q],d)}</td>`).join('')}<td>200</td></tr>`;
+  s+=`<tr><th>الفرق %</th>${C.map(([l,q])=>`<td>${r&&t[q]?F((r[q]-t[q])/t[q]*100,1):''}</td>`).join('')}<td></td></tr></table></div>`;
+  $('#bzt-'+k).innerHTML=s;
+  const V=t.vcc,ser=[{ci:0,l:'خط الحمل DC',p:[[0,t.isat],[V,0]]}];if(r)ser.push({ci:1,l:'Q (مقاسة)',p:[[r.vce,r.ic]]});ser.push({ci:2,l:'Q (نظرية)',p:[[t.vce,t.ic]]});
+  $('#bzc-'+k).innerHTML=chart(ser,'VCE (V)','IC (mA)')})}
+function bzauto(){[1,2].forEach(k=>{loadExp(EXPS.findIndex(e=>e.id==='bs-'+k));update();bzrec(k)});bzdraw()}
+$('#bz').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const[a,k]=b.dataset.z.split('-');
+  if(a==='rec')bzrec(+k);else if(a==='auto')bzauto();else{BZ.r[+k]=null;bzdraw()}});
+document.getElementById('bz').hidden=true;bzdraw();
+</script>
+
+<script>
+'use strict';
+const XB={id:null,r:{1:null,2:null}};
+(function(){const _l=loadExp,MAP={'eb-1':0,'eb-2':1},SK=['xbmsg','xbans'];
+  loadExp=function(i,f){_l(i,f);XB.id=EXPS[i]&&EXPS[i].id;const g0=MAP[XB.id],el=document.getElementById('xb');el.hidden=g0===undefined;
+    if(g0!==undefined){let g=-1;for(const c of el.children){if(c.tagName==='H3'&&c.textContent.startsWith('جدول'))g++;if(g<0||(c.id&&SK.includes(c.id)))continue;c.hidden=g!==g0}}}})();
+function xbread(k){const q=RES.cur.Q3;if(!q||!q.act)return null;const ic=q.i,ib=q.ib,ie=ic+ib,ve=k===1?-SUP.B.v+ie*pot('R17').R:0;
+  return{ib:ib*1e6,ic:ic*1e3,ie:ie*1e3,vb:ve+q.vgs,vc:ve+q.v,ve,vbe:q.vgs,vce:q.v}}
+function xbth(k){if(k===1){const V=SUP.A.v,E=SUP.B.v,ie=(E-1)/5.6,ic=ie,ib=ic/200*1e3,vc=V-ic*3.3;return{ib,ic,ie:ic+ib/1e3,vb:-.3,vc,ve:-1,vbe:.7,vce:vc+1,isat:(V+E)/8.9,vcut:V+E}}
+  const V=SUP.B.v,ic=(V-.7)/(5.6+100/200),ib=ic/200*1e3;return{ib,ic,ie:ic+ib/1e3,vb:.7,vc:V-ic*5.6,ve:0,vbe:.7,vce:V-ic*5.6,isat:V/5.6,vcut:V}}
+function xbrec(k){const m=$('#xbmsg');if(XB.id!=='eb-'+k){m.textContent='افتح الدائرة المناسبة من قائمة «تجارب مرحلة ثانية» أولاً';return}
+  const r=xbread(k);if(!r||r.ic<=0){m.textContent='الدائرة غير موصولة بشكل صحيح';return}m.textContent='';XB.r[k]=r;xbdraw()}
+function xbdraw(){[1,2].forEach(k=>{const r=XB.r[k],t=xbth(k),C=[['IB (µA)','ib',1],['IC (mA)','ic',2],['IE (mA)','ie',2],['VB (V)','vb',2],['VC (V)','vc',2],['VE (V)','ve',2],['VBE (V)','vbe',3],['VCE (V)','vce',2]];
+  let s='<div class="tw"><table><tr><th></th>'+C.map(c=>`<th>${c[0]}</th>`).join('')+'<th>βDC</th></tr>';
+  s+=`<tr><th>مقاس</th>${C.map(([l,q,d])=>`<td>${r?F(r[q],d):''}</td>`).join('')}<td>${r?F(r.ic/(r.ib/1e3),0):''}</td></tr>`;
+  s+=`<tr><th>نظري</th>${C.map(([l,q,d])=>`<td>${F(t[q],d)}</td>`).join('')}<td>200</td></tr>`;
+  s+=`<tr><th>الفرق %</th>${C.map(([l,q])=>`<td>${r&&t[q]?F((r[q]-t[q])/Math.abs(t[q])*100,1):''}</td>`).join('')}<td></td></tr></table></div>`;
+  $('#xbt-'+k).innerHTML=s;
+  const ser=[{ci:0,l:'خط الحمل DC',p:[[0,t.isat],[t.vcut,0]]}];if(r)ser.push({ci:1,l:'Q (مقاسة)',p:[[r.vce,r.ic]]});ser.push({ci:2,l:'Q (نظرية)',p:[[t.vce,t.ic]]});
+  $('#xbc-'+k).innerHTML=chart(ser,'VCE (V)','IC (mA)')})}
+function xbauto(){[1,2].forEach(k=>{loadExp(EXPS.findIndex(e=>e.id==='eb-'+k));update();xbrec(k)});xbdraw()}
+$('#xb').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const[a,k]=b.dataset.x.split('-');
+  if(a==='rec')xbrec(+k);else if(a==='auto')xbauto();else{XB.r[+k]=null;xbdraw()}});
+document.getElementById('xb').hidden=true;xbdraw();
+</script>
+<script>
+'use strict';
+const SWX={id:null,r:{}},SWL=[['sw-0','0V','قطع'],['sw-5','5V','إشباع'],['sw-1','1V (لحساب β)','فعّالة']];
+(function(){const _l=loadExp;loadExp=function(i,f){_l(i,f);SWX.id=EXPS[i]&&EXPS[i].id;document.getElementById('sw').hidden=!/^sw-/.test(SWX.id||'');swdraw()}})();
+function swth(id){const vin={'sw-0':0,'sw-5':5,'sw-1':1}[id],V=SUP.B.v,ib=vin<.7?0:(vin-.7)*100,vbe=Math.min(vin,.7),isat=V-2.2;
+  if(!ib)return{vin,ib:0,ic:0,vbe,vce:V,vled:0,reg:'قطع',on:false};const ic=200*ib/1e3;
+  if(ic>=isat)return{vin,ib,ic:isat,vbe,vce:.2,vled:2,reg:'إشباع',on:true};return{vin,ib,ic,vbe,vce:V-2-ic,vled:2,reg:'فعّالة',on:true}}
+function swrec(id){const m=$('#swmsg');if(!/^sw-/.test(id||'')){m.textContent='افتح إحدى حالات التجربة 14 من قائمة «تجارب مرحلة ثانية» أولاً';return}
+  const q=RES.cur.Q3,l=RES.cur.LEDR;if(!q||!q.act){m.textContent='الدائرة غير موصولة بشكل صحيح';return}m.textContent='';
+  const ic=q.i*1e3,vce=q.v;SWX.r[id]={ib:q.ib*1e6,ic,vbe:q.vgs,vce,vled:l?l.v:0,on:ic>1,reg:ic<.01?'قطع':vce<.4?'إشباع':'فعّالة'};swdraw()}
+function swdraw(){const dot=o=>`<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${o?'#ff2a2a':'#555'};margin-inline-end:5px"></span>${o?'ON — مضاءة':'OFF — مطفأة'}`;
+  let s='<div class="tw"><table><tr>'+['Vin','IB (µA)','IC (mA)','VBE (V)','VCE (V)','VLED (V)','State of LED','المنطقة'].map(x=>`<th>${x}</th>`).join('')+'</tr>';
+  SWL.forEach(([id,n])=>{const r=SWX.r[id];s+=`<tr${SWX.id===id?' style="outline:2px solid var(--accent)"':''}><th>${n} — مقاس</th>${r?`<td>${F(r.ib,1)}</td><td>${F(r.ic,2)}</td><td>${F(r.vbe,3)}</td><td>${F(r.vce,2)}</td><td>${F(r.vled,2)}</td><td>${dot(r.on)}</td><td>${r.reg}</td>`:'<td></td>'.repeat(7)}</tr>`});
+  SWL.forEach(([id,n])=>{const t=swth(id);s+=`<tr><th>${n} — نظري</th><td>${F(t.ib,1)}</td><td>${F(t.ic,2)}</td><td>${F(t.vbe,2)}</td><td>${F(t.vce,2)}</td><td>${F(t.vled,2)}</td><td>${dot(t.on)}</td><td>${t.reg}</td></tr>`});
+  s+='</table></div>';const g=SWX.r['sw-1'];if(g&&g.ib>0)s+=`<div class="zr"><div>β = IC/IB (عند Vin = 1V، منطقة فعّالة) = ${F(g.ic*1e-3/(g.ib*1e-6),0)}</div></div>`;
+  const s5=SWX.r['sw-5'];if(s5)s+=`<div class="zr"><div>IC(sat) المقاس = ${F(s5.ic,2)} mA ، IB(min) = IC(sat)/β ≈ ${g&&g.ib>0?F(s5.ic*g.ib/g.ic,0):'—'} µA ، IB الفعلي = ${F(s5.ib,0)} µA</div></div>`;
+  $('#swt').innerHTML=s;
+  const pts=SWL.filter(([id])=>SWX.r[id]).map(([id],i)=>({ci:i,l:id==='sw-0'?'قطع':id==='sw-5'?'إشباع':'فعّالة',p:[[SWX.r[id].vce,SWX.r[id].ic]]}));
+  $('#swc').innerHTML=pts.length?chart([{ci:0,l:'خط التشغيل',p:[[.2,9.8],[12,0]]},...pts.map((p,i)=>({...p,ci:i+1<3?i+1:2}))],'VCE (V)','IC (mA)'):''}
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
+  if(a==='rec')swrec(SWX.id);else if(a==='clr'){SWX.r={};swdraw()}
+  else{SWL.forEach(([id])=>{loadExp(EXPS.findIndex(x=>x.id===id));update();swrec(id)});swdraw()}});
+document.getElementById('sw').hidden=true;swdraw();
+</script>
+<script>
+'use strict';
+const CEX={id:null,r:[null,null,null]},CEF=[100,400,700,1e3,5e3,1e4,2e4,5e4,8e4,1e5,5e5,1e6];
+(function(){const _l=loadExp,MAP={'ce-dc':0,'ce-ac':1,'ce-fr':2},SK=['cemsg','ceans'];
+  loadExp=function(i,f){_l(i,f);CEX.id=EXPS[i]&&EXPS[i].id;const g0=MAP[CEX.id],el=document.getElementById('ce');el.hidden=g0===undefined;
+    if(g0!==undefined){let g=-1;for(const c of el.children){if(c.tagName==='H3'&&c.textContent.startsWith('جدول'))g++;if(g<0||(c.id&&SK.includes(c.id)))continue;c.hidden=g!==g0}}}})();
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+function csolve(A,B){const n=B.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.hypot(...A[r][i])>Math.hypot(...A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[B[i],B[p]]=[B[p],B[i]];
+  for(let r=i+1;r<n;r++){const m=cd(A[r][i],A[i][i]);for(let c=i;c<n;c++){const t=cm(m,A[i][c]);A[r][c]=[A[r][c][0]-t[0],A[r][c][1]-t[1]]}const t=cm(m,B[i]);B[r]=[B[r][0]-t[0],B[r][1]-t[1]]}}
+  const X=Array(n);for(let i=n-1;i>=0;i--){let s=B[i];for(let c=i+1;c<n;c++){const t=cm(A[i][c],X[c]);s=[s[0]-t[0],s[1]-t[1]]}X[i]=cd(s,A[i][i])}return X}
+const cap=id=>COMPS.find(c=>c.id===id).C;
+function ceP(){const q=RES.cur.Q3;if(!q||!q.act||q.i<=0)return null;const ic=q.i,gm=ic/.02585,cmu=4e-12;return{ic,gm,rpi:200/gm,ro:100/ic,cmu,cpi:gm/(2*Math.PI*3e8)-cmu}}
+function ceav(f,P,RLx){const w=2*Math.PI*f,g=r=>[1/r,0],jc=c=>[0,w*c],ad=(a,b)=>[a[0]+b[0],a[1]+b[1]],Y=Array.from({length:5},()=>Array.from({length:5},()=>[0,0])),B=[[0,0],[0,0],[0,0],[0,0],[0,0]];
+  const add=(p,q,y)=>{Y[p][p]=ad(Y[p][p],y);if(q>=0){Y[q][q]=ad(Y[q][q],y);Y[p][q]=ad(Y[p][q],[-y[0],-y[1]]);Y[q][p]=ad(Y[q][p],[-y[0],-y[1]])}};
+  const Rs=pot('R15').R;add(0,-1,g(Rs));B[0]=[1/Rs,0];add(0,1,jc(cap('C7')));add(1,-1,g(pot('R11').R));add(1,-1,g(pot('R10').R));add(1,2,ad(g(P.rpi),jc(P.cpi)));add(1,3,jc(P.cmu));
+  add(2,-1,g(pot('R4').R));add(2,-1,jc(cap('C9')));add(3,-1,g(pot('R6').R));add(3,2,g(P.ro));add(3,4,jc(cap('C8')));add(4,-1,g(RLx||pot('R14').R));add(4,-1,jc(250e-12));
+  Y[3][1]=ad(Y[3][1],[P.gm,0]);Y[3][2]=ad(Y[3][2],[-P.gm,0]);Y[2][1]=ad(Y[2][1],[-P.gm,0]);Y[2][2]=ad(Y[2][2],[P.gm,0]);
+  const X=csolve(Y,B);return{vo:X[4],va:X[0],av:cd(X[4],X[0])}}
+function ceth(){const V=SUP.B.v,vb=V*4.7/14.7,ve=vb-.7,ie=ve/.47;return{ib:ie/201*1e3,ic:ie,ie,vb,vc:V-ie,ve,vbe:.7,vce:V-ie*1.47,re:26/ie}}
+function ceth10k(){const t=ceth(),w=2*Math.PI*1e4,RE=470,den=1+w*RE*1e-6*w*RE*1e-6,ZE=[RE/den,-w*RE*RE*1e-6/den],Z=[t.re+ZE[0],ZE[1]],av=Math.hypot(...cd([990,0],Z)),zb=Math.hypot(...Z)*200;
+  const Zb=1/(1/10000+1/4700+1/zb),Zin=Math.hypot(Zb+0,-1/(w*1e-7));return{av,zin:Zin}}
+function cerec(k){const m=$('#cemsg'),want=['ce-dc','ce-ac','ce-fr'][k];if(CEX.id!==want){m.textContent='افتح الحالة المناسبة من قائمة «تجارب مرحلة ثانية» أولاً';return}
+  const q=RES.cur.Q3;if(!q||!q.act||q.i<=0){m.textContent='الدائرة غير موصولة أو لم تستقر بعد';return}m.textContent='';
+  if(k===0){const ic=q.i,ib=q.ib,ie=ic+ib,ve=ie*pot('R4').R;CEX.r[0]={ib:ib*1e6,ic:ic*1e3,ie:ie*1e3,vb:ve+q.vgs,vc:ve+q.v,ve,vbe:q.vgs,vce:q.v}}
+  else if(k===1){if(!RES.sc||RES.sc.s1.length<10){m.textContent='افتح الأوسيلسكوب';return}const pp=s=>(Math.max(...s)-Math.min(...s))/2,Vs=FG.amp,vin=pp(RES.sc.s2),vo=pp(RES.sc.s1),Rs=pot('R15').R,iin=(Vs-vin)/Rs,io=vo/pot('R6').R,P=ceP();
+    let zo=null;if(P){const v0=ceav(1e5,P,1e9).av,a0=Math.hypot(...v0)*1;let lo=10,hi=1e6;for(let i=0;i<40;i++){const mid=Math.sqrt(lo*hi),r=Math.hypot(...ceav(1e5,P,mid).vo)/Math.hypot(...ceav(1e5,P,1e9).vo);if(r<.5)lo=mid;else hi=mid}zo=Math.sqrt(lo*hi)}
+    CEX.r[1]={vs:Vs,vin,vo,iin:iin*1e6,io:io*1e3,zin:vin/iin,av:vo/vin,ai:io/iin,zout:zo}}
+  else{const P=ceP();if(!P){m.textContent='لا توجد نقطة DC صالحة';return}const Vin=.01,rows=CEF.map(f=>{const a=ceav(f,P),av=Math.hypot(...a.av);return{f,vo:av*Vin,av,db:20*Math.log10(av)}}),sw=[];for(let e=10;e<=1e7;e*=Math.pow(10,1/20)){const av=Math.hypot(...ceav(e,P).av);sw.push([e,20*Math.log10(av)])}
+    const mx=Math.max(...sw.map(p=>p[1])),lim=mx-3,im=sw.findIndex(p=>p[1]===mx);let fl=null,fh=null;for(let i=im;i>0;i--)if(sw[i][1]>=lim&&sw[i-1][1]<lim){fl=sw[i][0];break}for(let i=im;i<sw.length-1;i++)if(sw[i][1]>=lim&&sw[i+1][1]<lim){fh=sw[i][0];break}
+    CEX.r[2]={rows,sw,mx,fl,fh,P}}
+  cedraw()}
+const fm=f=>f>=1e6?f/1e6+'M':f>=1e3?f/1e3+'k':f+'';
+function cefch(r){const W=470,H=320,L=48,B=36,R=20,T0=22,pw=W-L-R,ph=H-B-T0,X=f=>L+(Math.log10(f)-1)/6*pw,ymax=Math.ceil((r.mx+6)/10)*10,ymin=Math.min(0,Math.floor(Math.min(...r.sw.map(p=>p[1]))/10)*10),Y=d=>T0+ph*(1-(Math.max(d,ymin)-ymin)/(ymax-ymin));let s=`<svg viewBox="0 0 ${W} ${H}" class="ch" role="img">`;
+  for(let e=1;e<=7;e++){const f=Math.pow(10,e);s+=`<line x1="${X(f)}" y1="${T0}" x2="${X(f)}" y2="${H-B}" class="gl"/><text x="${X(f)}" y="${H-B+14}" text-anchor="middle">${fm(f)}</text>`}
+  for(let d=ymin;d<=ymax;d+=10)s+=`<line x1="${L}" y1="${Y(d)}" x2="${W-R}" y2="${Y(d)}" class="gl"/><text x="${L-5}" y="${Y(d)+4}" text-anchor="end">${d}</text>`;
+  s+=`<line x1="${L}" y1="${Y(r.mx-3)}" x2="${W-R}" y2="${Y(r.mx-3)}" stroke="#e57373" stroke-dasharray="4 3"/><text x="${W-R}" y="${Y(r.mx-3)-3}" text-anchor="end" style="fill:#e57373;font-size:9px">−3dB</text>`;
+  [r.fl,r.fh].forEach(f=>{if(f)s+=`<line x1="${X(f)}" y1="${T0}" x2="${X(f)}" y2="${H-B}" stroke="#81c784" stroke-dasharray="4 3"/><text x="${X(f)}" y="${T0-6}" text-anchor="middle" style="fill:#81c784;font-size:9px">${fm(Math.round(f))}Hz</text>`});
+  s+=`<g stroke="currentColor" stroke-width="2" fill="currentColor" style="color:var(--fg)"><line x1="${L}" y1="${H-B}" x2="${W-R+6}" y2="${H-B}"/><line x1="${L}" y1="${H-B}" x2="${L}" y2="${T0-8}"/><polygon points="${W-R+14},${H-B} ${W-R+6},${H-B-4} ${W-R+6},${H-B+4}"/><polygon points="${L},${T0-14} ${L-4},${T0-6} ${L+4},${T0-6}"/></g>`
+   +`<text x="${W-R}" y="${H-6}" text-anchor="end">f (Hz) →</text><text x="${L+6}" y="12">↑ Av (dB)</text>`
+   +`<polyline fill="none" stroke="${GC[0]}" stroke-width="2.4" points="${r.sw.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`+r.rows.map(q=>`<circle cx="${X(q.f)}" cy="${Y(q.db)}" r="3.4" fill="${GC[1]}"/>`).join('')+(()=>{let last=[-99,-99],lb='';for(const q of r.rows){const x=X(q.f),y=Y(q.db);if(Math.abs(x-last[0])<24&&Math.abs(y-last[1])<11)continue;last=[x,y];lb+=`<text x="${x}" y="${y-9}" text-anchor="middle" style="font-size:8.5px;fill:var(--fg)">(${fm(q.f)},${q.db.toFixed(1)})</text>`}return lb})();return s+'</svg>'}
+function cedraw(){const t=ceth(),T=(rows)=>'<div class="tw"><table>'+rows+'</table></div>',r0=CEX.r[0],r1=CEX.r[1],r2=CEX.r[2];
+  const C=[['IB (µA)','ib',1],['IC (mA)','ic',2],['IE (mA)','ie',2],['VB (V)','vb',2],['VC (V)','vc',2],['VE (V)','ve',2],['VBE (V)','vbe',3],['VCE (V)','vce',2]];
+  $('#cet-0').innerHTML=T('<tr><th></th>'+C.map(c=>`<th>${c[0]}</th>`).join('')+`</tr><tr><th>مقاس</th>${C.map(([l,q,d])=>`<td>${r0?F(r0[q],d):''}</td>`).join('')}</tr><tr><th>نظري</th>${C.map(([l,q,d])=>`<td>${F(t[q],d)}</td>`).join('')}</tr>`);
+  const t1=ceth10k();$('#cet-1').innerHTML=T('<tr><th></th>'+['Vs (mV)','Vin (mV)','Vout (V)','iin (µA)','io (mA)','Zin (Ω)','Av','Ai','Zout (Ω)'].map(x=>`<th>${x}</th>`).join('')+`</tr><tr><th>مقاس</th>${r1?[F(r1.vs*1e3,1),F(r1.vin*1e3,1),F(r1.vo,2),F(r1.iin,1),F(r1.io,2),F(r1.zin,0),'−'+F(r1.av,1),F(r1.ai,0),F(r1.zout,0)].map(v=>`<td>${v}</td>`).join(''):'<td></td>'.repeat(9)}</tr><tr><th>نظري (10kHz)</th><td></td><td></td><td></td><td></td><td></td><td>${F(t1.zin,0)}</td><td>−${F(t1.av,1)}</td><td></td><td>≈1000</td></tr>`);
+  if(r2){const F2=r2.rows;$('#cet-2').innerHTML=T('<tr><th>F (Hz)</th>'+F2.map(q=>`<th>${fm(q.f)}</th>`).join('')+'</tr><tr><th>Vout (V) عند Vin = 10mV</th>'+F2.map(q=>`<td>${F(q.vo,3)}</td>`).join('')+'</tr><tr><th>Av</th>'+F2.map(q=>`<td>${F(q.av,1)}</td>`).join('')+'</tr><tr><th>Av (dB)</th>'+F2.map(q=>`<td>${F(q.db,1)}</td>`).join('')+'</tr>')
+    +`<div class="zr"><div>Av(mid) = ${F(Math.pow(10,r2.mx/20),1)} (${F(r2.mx,1)} dB) ، fL = ${r2.fl?fm(Math.round(r2.fl))+'Hz':'—'} ، fH = ${r2.fh?fm(Math.round(r2.fh))+'Hz':'—'} ← B.W = ${r2.fl&&r2.fh?fm(Math.round(r2.fh-r2.fl))+'Hz':'—'} ؛ Av نظري (منتصف النطاق) = RC/re ≈ ${F(1000/t.re,0)}</div></div>`;$('#cec-2').innerHTML=cefch(r2)}else{$('#cet-2').innerHTML='';$('#cec-2').innerHTML=''}}
+function cesettle(){for(let i=0;i<40;i++)update(.05);update()}
+$('#ce').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const[a,k]=b.dataset.e.split('-');
+  if(a==='rec'){cesettle();cerec(+k)}else if(a==='clr'){CEX.r=[null,null,null];cedraw()}
+  else{['ce-dc','ce-ac','ce-fr'].forEach((id,i)=>{loadExp(EXPS.findIndex(x=>x.id===id));cesettle();cerec(i)})}});
+document.getElementById('ce').hidden=true;cedraw();
+</script>
+
+<script>
+'use strict';
+const CCX={id:null,r:[null,null,null]};
+(function(){const _l=loadExp,MAP={'cc-dc':0,'cc-ac':1,'cc-fr':2},SK=['ccmsg','ccans'];
+  loadExp=function(i,f){_l(i,f);CCX.id=EXPS[i]&&EXPS[i].id;const g0=MAP[CCX.id],el=document.getElementById('cc');el.hidden=g0===undefined;
+    if(g0!==undefined){let g=-1;for(const c of el.children){if(c.tagName==='H3'&&c.textContent.startsWith('جدول'))g++;if(g<0||(c.id&&SK.includes(c.id)))continue;c.hidden=g!==g0}}}})();
+function ccav(f,P,RLx){const w=2*Math.PI*f,g=r=>[1/r,0],jc=c=>[0,w*c],ad=(a,b)=>[a[0]+b[0],a[1]+b[1]],Y=Array.from({length:4},()=>Array.from({length:4},()=>[0,0])),B=[[0,0],[0,0],[0,0],[0,0]];
+  const add=(p,q,y)=>{Y[p][p]=ad(Y[p][p],y);if(q>=0){Y[q][q]=ad(Y[q][q],y);Y[p][q]=ad(Y[p][q],[-y[0],-y[1]]);Y[q][p]=ad(Y[q][p],[-y[0],-y[1]])}};
+  const Rs=pot('R15').R;add(0,-1,g(Rs));B[0]=[1/Rs,0];add(0,1,jc(cap('C7')));add(1,-1,g(pot('R11').R));add(1,-1,g(pot('R16').R));add(1,2,ad(g(P.rpi),jc(P.cpi)));add(1,-1,jc(P.cmu));
+  add(2,-1,g(pot('R6').R));add(2,-1,g(P.ro));add(2,3,jc(cap('C1')));add(3,-1,g(RLx||pot('R14').R));add(3,-1,jc(250e-12));
+  Y[2][1]=ad(Y[2][1],[-P.gm,0]);Y[2][2]=ad(Y[2][2],[P.gm,0]);
+  const X=csolve(Y,B);return{vo:X[3],va:X[0],av:cd(X[3],X[0])}}
+function ccth(){const V=SUP.B.v,vb=V/2,ve=vb-.7,ie=ve/1,re=26/ie;return{ib:ie/201*1e3,ic:ie,ie,vb,vc:V,ve,vbe:.7,vce:V-ve,re}}
+function ccth5k(){const t=ccth(),RL=1/(1/1000+1/100000)*1,av=RL/(t.re/1+RL),zb=200*(t.re+RL),Zb=1/(1/10000+1/10000+1/(zb)),w=2*Math.PI*5e3,Zin=Math.hypot(Zb,-1/(w*1e-7)),zout=t.re+1/(1/1000+1/10000+1/10000)/200;
+  const zinA=Zb;return{av,zin:zinA,zout,ai:av*zinA/1000}}
+function ccrec(k){const m=$('#ccmsg'),want=['cc-dc','cc-ac','cc-fr'][k];if(CCX.id!==want){m.textContent='افتح الحالة المناسبة من قائمة «تجارب مرحلة ثانية» أولاً';return}
+  const q=RES.cur.Q3;if(!q||!q.act||q.i<=0){m.textContent='الدائرة غير موصولة أو لم تستقر بعد';return}m.textContent='';
+  if(k===0){const ic=q.i,ib=q.ib,ie=ic+ib,ve=ie*pot('R6').R;CCX.r[0]={ib:ib*1e6,ic:ic*1e3,ie:ie*1e3,vb:ve+q.vgs,vc:ve+q.v,ve,vbe:q.vgs,vce:q.v}}
+  else if(k===1){if(!RES.sc||RES.sc.s1.length<10){m.textContent='افتح الأوسيلسكوب';return}const pp=s=>(Math.max(...s)-Math.min(...s))/2,Vs=FG.amp,vin=pp(RES.sc.s2),vo=pp(RES.sc.s1),Rs=pot('R15').R,iin=(Vs-vin)/Rs,io=vo/pot('R6').R,P=ceP();
+    let zo=null;if(P){let lo=.1,hi=1e6;const v0=Math.hypot(...ccav(5e3,P,1e9).vo);for(let i=0;i<50;i++){const mid=Math.sqrt(lo*hi);if(Math.hypot(...ccav(5e3,P,mid).vo)/v0<.5)lo=mid;else hi=mid}zo=Math.sqrt(lo*hi)}
+    CCX.r[1]={vs:Vs,vin,vo,iin:iin*1e6,io:io*1e3,zin:vin/iin,av:vo/vin,ai:io/iin,zout:zo}}
+  else{const P=ceP();if(!P){m.textContent='لا توجد نقطة DC صالحة';return}const Vin=1,rows=CEF.map(f=>{const av=Math.hypot(...ccav(f,P).av);return{f,vo:av*Vin,av,db:20*Math.log10(av)}}),sw=[];for(let e=10;e<=1e9;e*=Math.pow(10,1/20)){sw.push([e,20*Math.log10(Math.hypot(...ccav(e,P).av))])}
+    const mx=Math.max(...sw.map(p=>p[1])),lim=mx-3,im=sw.findIndex(p=>p[1]===mx);let fl=null,fh=null;for(let i=im;i>0;i--)if(sw[i][1]>=lim&&sw[i-1][1]<lim){fl=sw[i][0];break}for(let i=im;i<sw.length-1;i++)if(sw[i][1]>=lim&&sw[i+1][1]<lim){fh=sw[i][0];break}
+    CCX.r[2]={rows,sw,mx,fl,fh}}
+  ccdraw()}
+function ccch(r){const W=470,H=320,L=48,B=36,R=20,T0=22,pw=W-L-R,ph=H-B-T0,X=f=>L+(Math.log10(f)-1)/8*pw,top=Math.ceil(Math.pow(10,r.mx/20)*1.25*5)/5,Y=a=>T0+ph*(1-a/top);let s=`<svg viewBox="0 0 ${W} ${H}" class="ch" role="img">`;
+  for(let e=1;e<=9;e++){const f=Math.pow(10,e);s+=`<line x1="${X(f)}" y1="${T0}" x2="${X(f)}" y2="${H-B}" class="gl"/><text x="${X(f)}" y="${H-B+14}" text-anchor="middle">${fm(f)}</text>`}
+  for(let a=0;a<=top+1e-9;a+=.2)s+=`<line x1="${L}" y1="${Y(a)}" x2="${W-R}" y2="${Y(a)}" class="gl"/><text x="${L-5}" y="${Y(a)+4}" text-anchor="end">${a.toFixed(1)}</text>`;
+  const m3=Math.pow(10,(r.mx-3)/20);s+=`<line x1="${L}" y1="${Y(m3)}" x2="${W-R}" y2="${Y(m3)}" stroke="#e57373" stroke-dasharray="4 3"/><text x="${W-R}" y="${Y(m3)-3}" text-anchor="end" style="fill:#e57373;font-size:9px">0.707·Av(mid)</text>`;
+  [r.fl,r.fh].forEach(f=>{if(f)s+=`<line x1="${X(f)}" y1="${T0}" x2="${X(f)}" y2="${H-B}" stroke="#81c784" stroke-dasharray="4 3"/><text x="${X(f)}" y="${T0-6}" text-anchor="middle" style="fill:#81c784;font-size:9px">${fm(Math.round(f))}Hz</text>`});
+  s+=`<g stroke="currentColor" stroke-width="2" fill="currentColor" style="color:var(--fg)"><line x1="${L}" y1="${H-B}" x2="${W-R+6}" y2="${H-B}"/><line x1="${L}" y1="${H-B}" x2="${L}" y2="${T0-8}"/><polygon points="${W-R+14},${H-B} ${W-R+6},${H-B-4} ${W-R+6},${H-B+4}"/><polygon points="${L},${T0-14} ${L-4},${T0-6} ${L+4},${T0-6}"/></g><text x="${W-R}" y="${H-6}" text-anchor="end">f (Hz) →</text><text x="${L+6}" y="12">↑ Av</text>`
+   +`<polyline fill="none" stroke="${GC[0]}" stroke-width="2.4" points="${r.sw.map(p=>X(p[0])+','+Y(Math.pow(10,p[1]/20))).join(' ')}"/>`+r.rows.map(q=>`<circle cx="${X(q.f)}" cy="${Y(q.av)}" r="3.4" fill="${GC[1]}"/>`).join('')
+   +(()=>{let last=[-99,-99],lb='';for(const q of r.rows){const x=X(q.f),y=Y(q.av);if(Math.abs(x-last[0])<24&&Math.abs(y-last[1])<11)continue;last=[x,y];lb+=`<text x="${x}" y="${y-9}" text-anchor="middle" style="font-size:8.5px;fill:var(--fg)">(${fm(q.f)},${q.av.toFixed(3)})</text>`}return lb})();return s+'</svg>'}
+function ccdraw(){const t=ccth(),T=(rows)=>'<div class="tw"><table>'+rows+'</table></div>',r0=CCX.r[0],r1=CCX.r[1],r2=CCX.r[2];
+  const C=[['IB (µA)','ib',1],['IC (mA)','ic',2],['IE (mA)','ie',2],['VB (V)','vb',2],['VC (V)','vc',2],['VE (V)','ve',2],['VBE (V)','vbe',3],['VCE (V)','vce',2]];
+  $('#cct-0').innerHTML=T('<tr><th></th>'+C.map(c=>`<th>${c[0]}</th>`).join('')+`</tr><tr><th>مقاس</th>${C.map(([l,q,d])=>`<td>${r0?F(r0[q],d):''}</td>`).join('')}</tr><tr><th>نظري</th>${C.map(([l,q,d])=>`<td>${F(t[q],d)}</td>`).join('')}</tr>`);
+  const t1=ccth5k();$('#cct-1').innerHTML=T('<tr><th></th>'+['Vs (V)','Vin (V)','Vout (V)','iin (µA)','io (mA)','Zin (Ω)','Av','Ai','Zout (Ω)'].map(x=>`<th>${x}</th>`).join('')+`</tr><tr><th>مقاس</th>${r1?[F(r1.vs,2),F(r1.vin,3),F(r1.vo,3),F(r1.iin,1),F(r1.io,3),F(r1.zin,0),F(r1.av,3),F(r1.ai,2),F(r1.zout,1)].map(v=>`<td>${v}</td>`).join(''):'<td></td>'.repeat(9)}</tr><tr><th>نظري (5kHz)</th><td></td><td></td><td></td><td></td><td></td><td>${F(t1.zin,0)}</td><td>${F(t1.av,3)}</td><td>${F(t1.ai,2)}</td><td>${F(t1.zout,1)}</td></tr>`);
+  if(r2){$('#cct-2').innerHTML=T('<tr><th>F (Hz)</th>'+r2.rows.map(q=>`<th>${fm(q.f)}</th>`).join('')+'</tr><tr><th>Vout (V) عند Vin = 1V</th>'+r2.rows.map(q=>`<td>${F(q.vo,3)}</td>`).join('')+'</tr><tr><th>Av</th>'+r2.rows.map(q=>`<td>${F(q.av,3)}</td>`).join('')+'</tr><tr><th>Av نظري (منتصف النطاق)</th>'+r2.rows.map(q=>`<td>${F(ccth5k().av,3)}</td>`).join('')+'</tr>')
+    +`<div class="zr"><div>Av(mid) = ${F(Math.pow(10,r2.mx/20),3)} ، fL = ${r2.fl?fm(Math.round(r2.fl))+'Hz':'—'} ، fH = ${r2.fh?fm(Math.round(r2.fh))+'Hz':'> 1GHz'} ← B.W ≈ ${r2.fh?fm(Math.round(r2.fh-r2.fl))+'Hz':'واسع جداً'}</div></div>`;$('#ccc-2').innerHTML=ccch(r2)}else{$('#cct-2').innerHTML='';$('#ccc-2').innerHTML=''}}
+$('#cc').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const[a,k]=b.dataset.g.split('-');
+  if(a==='rec'){cesettle();ccrec(+k)}else if(a==='clr'){CCX.r=[null,null,null];ccdraw()}
+  else{['cc-dc','cc-ac','cc-fr'].forEach((id,i)=>{loadExp(EXPS.findIndex(x=>x.id===id));cesettle();ccrec(i)})}});
+document.getElementById('cc').hidden=true;ccdraw();
+</script>

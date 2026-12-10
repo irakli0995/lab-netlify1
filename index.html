@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل الدخول — مختبر الدوائر</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0ee;--fg:#1b2420;--muted:#5d6a63;--panel:#fff;--line:#cfd6d1;--accent:#0f7a4d;--accent-fg:#fff;--danger:#b3261e;--ok:#0f7a4d}
+@media (prefers-color-scheme:dark){:root{--bg:#161a18;--fg:#e6ebe8;--muted:#9aa7a0;--panel:#222825;--line:#38413c;--accent:#3ecf8e;--accent-fg:#06281a;--danger:#ff8a80;--ok:#3ecf8e}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--fg);font:15px/1.6 'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
+.card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;box-shadow:0 10px 30px #0001}
+.logo{width:52px;height:52px;border-radius:14px;background:#1f8a45;display:grid;place-items:center;margin:0 auto 12px}
+.logo svg{width:30px;height:30px}
+h1{font-size:20px;text-align:center;margin:0 0 4px}
+.sub{color:var(--muted);text-align:center;margin:0 0 20px;font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);padding:4px;border-radius:10px;margin-bottom:18px}
+.tabs button{border:0;background:none;color:var(--muted);padding:8px;border-radius:8px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--panel);color:var(--fg);font-weight:600;box-shadow:0 1px 3px #0002}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font:inherit;direction:ltr;text-align:left}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.pw{position:relative}
+.pw button{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;font-size:12px}
+.pw input{padding-inline-end:56px}
+.go{width:100%;margin-top:18px;padding:11px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-fg);font:inherit;font-weight:600;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.msg{min-height:22px;margin-top:12px;font-size:13px;text-align:center}
+.msg.err{color:var(--danger)}.msg.ok{color:var(--ok)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#e9f5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+  <h1>مختبر الدوائر الكهربائية</h1>
+  <p class="sub">سجّل دخولك للوصول إلى المشروع</p>
+  <div class="tabs" role="tablist">
+    <button id="t-in" class="on" role="tab">تسجيل الدخول</button>
+    <button id="t-up" role="tab">إنشاء حساب</button>
+  </div>
+  <form id="f" autocomplete="on">
+    <label for="email">البريد الإلكتروني</label>
+    <input id="email" type="email" required autocomplete="username" placeholder="name@example.com">
+    <label for="pw">كلمة المرور</label>
+    <div class="pw"><input id="pw" type="password" required minlength="6" autocomplete="current-password"><button type="button" id="eye">إظهار</button></div>
+    <div id="row2" hidden>
+      <label for="pw2">تأكيد كلمة المرور</label>
+      <input id="pw2" type="password" autocomplete="new-password">
+    </div>
+    <button class="go" id="go" type="submit">دخول</button>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</main>
+<script>
+const $=s=>document.querySelector(s);let mode='in';
+const LABEL={in:'دخول',up:'إرسال طلب إنشاء الحساب',setup:'إنشاء حساب المدير'};
+const API={in:'/api/login',up:'/api/signup',setup:'/api/setup'};
+function setMode(m){mode=m;
+  $('.tabs').hidden=m==='setup';
+  $('#t-in').classList.toggle('on',m==='in');$('#t-up').classList.toggle('on',m==='up');
+  $('#row2').hidden=m==='in';$('#pw2').required=m!=='in';
+  $('#go').textContent=LABEL[m];
+  $('.sub').textContent=m==='setup'?'الإعداد الأولي: أنشئ حساب المدير للبدء':'سجّل دخولك للوصول إلى المشروع';
+  $('#pw').autocomplete=m==='in'?'current-password':'new-password';
+  $('#msg').textContent='';$('#msg').className='msg'}
+$('#t-in').onclick=()=>setMode('in');$('#t-up').onclick=()=>setMode('up');
+$('#eye').onclick=()=>{const p=$('#pw');p.type=p.type==='password'?'text':'password';$('#eye').textContent=p.type==='password'?'إظهار':'إخفاء'};
+function say(t,c){$('#msg').textContent=t;$('#msg').className='msg '+c}
+fetch('/api/me').then(r=>r.json()).then(u=>{if(u.email)location.href='/lab'}).catch(()=>{});
+fetch('/api/status').then(r=>r.json()).then(s=>{if(s.setup)setMode('setup')}).catch(()=>{});
+$('#f').onsubmit=async e=>{
+  e.preventDefault();const email=$('#email').value.trim(),password=$('#pw').value;
+  if(mode!=='in'&&password!==$('#pw2').value)return say('كلمتا المرور غير متطابقتين','err');
+  $('#go').disabled=true;
+  try{
+    const r=await fetch(API[mode],{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const d=await r.json();
+    if(!r.ok)say(d.error||'حدث خطأ','err');
+    else if(mode==='in')location.href='/lab';
+    else if(mode==='setup')location.href='/admin';
+    else{say('تم إرسال الطلب. سيتمكن حسابك من الدخول بعد موافقة المدير.','ok');$('#f').reset();}
+  }catch{say('تعذّر الاتصال بالخادم','err')}
+  $('#go').disabled=false};
+</script>
+</body>
+</html>

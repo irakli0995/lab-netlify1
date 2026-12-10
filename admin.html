@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المدير — مختبر الدوائر</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0ee;--fg:#1b2420;--muted:#5d6a63;--panel:#fff;--line:#cfd6d1;--accent:#0f7a4d;--accent-fg:#fff;--danger:#b3261e;--warn:#9a6700}
+@media (prefers-color-scheme:dark){:root{--bg:#161a18;--fg:#e6ebe8;--muted:#9aa7a0;--panel:#222825;--line:#38413c;--accent:#3ecf8e;--accent-fg:#06281a;--danger:#ff8a80;--warn:#e3b341}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;padding:16px}
+.wrap{max-width:960px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+header h1{font-size:19px;margin:0;flex:1}
+button,.lnk{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none}
+button:hover{border-color:var(--accent)}
+button.p{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button.d{color:var(--danger)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px}
+.add{display:grid;grid-template-columns:1fr 1fr 130px auto;gap:8px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+input{direction:ltr;text-align:left}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:13px}
+td.em{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.badge{padding:2px 9px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+.b-active{color:var(--accent);border-color:var(--accent)}.b-pending{color:var(--warn);border-color:var(--warn)}.b-disabled{color:var(--danger);border-color:var(--danger)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button{padding:3px 9px;font-size:13px}
+.msg{min-height:22px;font-size:13px;margin-top:8px}
+@media (max-width:700px){.add{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>لوحة المدير — إدارة المستخدمين</h1><a class="lnk" href="/lab">فتح المشروع</a><button id="out">تسجيل الخروج</button></header>
+
+<section>
+  <h2>إضافة مستخدم جديد</h2>
+  <form class="add" id="addf">
+    <input id="ne" type="email" placeholder="البريد الإلكتروني" required>
+    <input id="np" type="text" placeholder="كلمة المرور (6 أحرف فأكثر)" minlength="6" required>
+    <select id="nr"><option value="user">مستخدم</option><option value="admin">مدير</option></select>
+    <button class="p" type="submit">إضافة</button>
+  </form>
+  <div class="msg" id="msg" role="status"></div>
+</section>
+
+<section id="pend-s" hidden>
+  <h2>طلبات إنشاء حساب بانتظار الموافقة</h2>
+  <div class="tw"><table><tbody id="pend"></tbody></table></div>
+</section>
+
+<section>
+  <h2>المستخدمون</h2>
+  <div class="tw"><table>
+    <thead><tr><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th>تاريخ الإنشاء</th><th>إجراءات</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const ST={active:'فعّال',pending:'بانتظار الموافقة',disabled:'معطّل'},RL={admin:'مدير',user:'مستخدم'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me=null;
+function say(t,err){const m=$('#msg');m.textContent=t;m.style.color=err?'var(--danger)':'var(--accent)'}
+async function api(p,b){const r=await fetch('/api/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+  const d=await r.json().catch(()=>({}));if(!r.ok){say(d.error||'حدث خطأ',true);throw 0}return d}
+async function load(){
+  me=await (await fetch('/api/me')).json();
+  const us=await api('admin/users');
+  const pend=us.filter(u=>u.status==='pending');
+  $('#pend-s').hidden=!pend.length;
+  $('#pend').innerHTML=pend.map(u=>`<tr><td class="em">${esc(u.email)}</td><td>${new Date(u.created).toLocaleString('ar')}</td><td><div class="acts"><button class="p" data-a="ok" data-id="${esc(u.email)}">موافقة</button><button class="d" data-a="del" data-id="${esc(u.email)}">رفض</button></div></td></tr>`).join('');
+  $('#rows').innerHTML=us.filter(u=>u.status!=='pending').map(u=>{const self=u.email===me.email;return `<tr>
+    <td class="em">${esc(u.email)}${self?' (أنت)':''}</td><td>${RL[u.role]}</td>
+    <td><span class="badge b-${u.status}">${ST[u.status]}</span></td>
+    <td>${new Date(u.created).toLocaleDateString('ar')}</td>
+    <td><div class="acts">
+      <button data-a="pw" data-id="${esc(u.email)}">كلمة مرور</button>
+      ${self?'':`<button data-a="${u.status==='active'?'off':'ok'}" data-id="${esc(u.email)}">${u.status==='active'?'تعطيل':'تفعيل'}</button>
+      <button data-a="role" data-r="${u.role==='admin'?'user':'admin'}" data-id="${esc(u.email)}">${u.role==='admin'?'إلغاء المدير':'ترقية لمدير'}</button>
+      <button class="d" data-a="del" data-id="${esc(u.email)}">حذف</button>`}
+    </div></td></tr>`}).join('')}
+document.body.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;say('');
+  try{
+    if(a==='ok')await api('admin/status',{email:id,status:'active'});
+    else if(a==='off')await api('admin/status',{email:id,status:'disabled'});
+    else if(a==='role')await api('admin/role',{email:id,role:b.dataset.r});
+    else if(a==='del'){if(!confirm('هل أنت متأكد من الحذف؟'))return;await api('admin/delete',{email:id})}
+    else if(a==='pw'){const p=prompt('كلمة المرور الجديدة (6 أحرف فأكثر):');if(!p)return;await api('admin/password',{email:id,password:p});say('تم تغيير كلمة المرور')}
+    load()}catch{}});
+$('#addf').onsubmit=async e=>{e.preventDefault();
+  try{await api('admin/add',{email:$('#ne').value,password:$('#np').value,role:$('#nr').value});say('تمت إضافة المستخدم');$('#addf').reset();load()}catch{}};
+$('#out').onclick=()=>fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(()=>location.href='/');
+load();
+</script>
+</body>
+</html>

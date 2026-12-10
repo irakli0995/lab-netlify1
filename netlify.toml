@@ -1,0 +1,19 @@
+# المستودع كله ملفات مسطّحة بلا مجلدات.
+# أمر البناء يرتّب الملفات وقت النشر فقط:
+#   dist/               الصفحة العامة (index.html)
+#   netlify/functions/  الدالة api.mjs
+#   protected/          الصفحات المحمية (lab.html و admin.html) تُضمَّن مع الدالة ولا تُنشر كملفات عامة
+[build]
+  command = "mkdir -p dist netlify/functions protected && cp index.html dist/ && cp api.mjs netlify/functions/ && cp lab.html admin.html protected/"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["protected/**"]
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
